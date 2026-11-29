@@ -10,7 +10,7 @@ export function SubjectMonitor({ video, regions, frame }: {
   video: HTMLVideoElement | null; regions?: CameraHandle['rects']; frame?: BioFrame | null;
 }) {
   const status = useSignal('cam_status');
-  const captions = { degraded:'Tracking with reduced support', collecting: 'Collecting pulse samples', weak: 'Weak pulse signal', disagreement: 'Waiting for regions to agree', settling: 'Stabilizing pulse', locked: 'Pulse locked' };
+  const captions = { motion:'Face motion · waiting for a steady window', degraded:'Tracking with reduced support', collecting: 'Collecting pulse samples', weak: 'Weak pulse signal', disagreement: 'Waiting for regions to agree', settling: 'Stabilizing pulse', locked: 'Pulse locked' };
   const caption = status === 'tracking' ? captions[frame?.acquisition ?? 'collecting']
     : status === 'lost' || status === 'ready' ? 'Looking for face' : null;
   const preview = useSyncExternalStore(subscribePreview, getPreview);

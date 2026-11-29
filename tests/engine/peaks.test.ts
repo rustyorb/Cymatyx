@@ -14,6 +14,12 @@ describe('peaks + RMSSD', () => {
     expect(p.length).toBeLessThanOrEqual(11);
   });
 
+  it('keeps the stronger measured maximum when an optical shoulder competes with the systolic peak',()=>{
+    const signal=new Array(150).fill(0);
+    for(let i=8;i<140;i+=30){signal[i]=.55;signal[i+10]=1;}
+    expect(detectPeaks(signal,30,60)).toEqual([18,48,78,108,138]);
+  });
+
   it('RMSSD of perfectly regular beats is ~0; alternating ±25 ms beats ≈ 100 ms', () => {
     const p = detectPeaks(sig, fps);
     expect(rmssd(p, ts)).toBeLessThan(5);

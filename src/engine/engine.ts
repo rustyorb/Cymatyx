@@ -95,7 +95,7 @@ export class HeartbeatEngine {
     const frameOk = usable.length > 0;
     this.lock.push(frameOk ? best.bpm : null);
     if (this.lock.length > LOCK_FRAMES) this.lock.shift();
-    if (!frameOk) return { ...base, acquisition: best.prominence < PROMINENCE_FLOOR || best.sqi < SQI_FLOOR ? 'weak' : 'disagreement' };
+    if (!frameOk) return { ...base, acquisition: heavyMotion?'motion':best.prominence < PROMINENCE_FLOOR || best.sqi < SQI_FLOOR ? 'weak' : 'disagreement' };
     if (!follows(best) && !stablePulse(this.lock, best.bpm)) return { ...base, acquisition: 'settling' };
 
     const confidence = Math.max(0, Math.min(1, (best.sqi - SQI_FLOOR) / (SQI_FULL - SQI_FLOOR)));
@@ -103,14 +103,16 @@ export class HeartbeatEngine {
     const bpm=prior && sample.t-prior.t<1500 && Math.abs(prior.bpm-best.bpm)<8
       ? prior.bpm+(best.bpm-prior.bpm)*(1-Math.exp(-(sample.t-prior.t)/500)):best.bpm;
     this.lastPulse={t:sample.t,bpm};
-    const peaks = detectPeaks(best.waveform, fps);
-    const hrv = rmssd(peaks, this.ts);
+    const peaks = detectPeaks(best.waveform, fps,bpm);
     const times=peakTimes(peaks,this.ts);
     const expected=60000/bpm;
-    const recent=times.slice(-4);
-    const beatsValid=recent.length===4 && recent.slice(1).every((t,i)=>Math.abs(t-recent[i]-expected)<expected*.25) && sample.t-recent[3]<expected*1.5 && strong(best);
+    let begin=times.length-1;
+    while(begin>0 && Math.abs(times[begin]-times[begin-1]-expected)<expected*.25)begin--;
+    const recent=times.slice(begin);
+    const beatsValid=recent.length>=4 && sample.t-recent[recent.length-1]<expected*1.5 && strong(best);
+    const hrv=beatsValid?rmssd(peaks.slice(begin),this.ts):null;
     if(sample.t-this.lastBeatSignal>2200)this.beats.reset();
-    if(beatsValid){this.beats.add(times);this.lastBeatSignal=sample.t;}
+    if(beatsValid){this.beats.add(recent);this.lastBeatSignal=sample.t;}
 
     const intervals = this.beats.rr();
     return {
@@ -119,7 +121,7 @@ export class HeartbeatEngine {
       interval: beatsValid?intervals.at(-1):undefined,
       acquisition: strong(best) && best.agree>=2?'locked':'degraded',
       bpm: Math.round(bpm * 10) / 10,
-      hrv: beatsValid && hrv > 0 ? Math.round(hrv * 10) / 10 : null,
+      hrv: hrv!==null ? Math.round(hrv * 10) / 10 : null,
       coherence: beatsValid?coherenceFromRR(intervals):null,
       confidence: Math.round(confidence * 100) / 100,
     };

@@ -4,8 +4,8 @@
  * indices — at 30 fps an integer index would quantize R-R intervals by ±33 ms, which is larger than
  * the RMSSD being measured. Pulse-wave maxima, not ECG R-peaks.
  */
-export function detectPeaks(signal: number[], fps: number): number[] {
-  const minGap = Math.max(1, Math.round(fps / 3));
+export function detectPeaks(signal: number[], fps: number, spectralBpm?:number): number[] {
+  const minGap = Math.max(1, Math.round(fps * (spectralBpm ? Math.max(1/3,.56*60/spectralBpm) : 1/3)));
   const n = signal.length || 1;
   const m = signal.reduce((a, v) => a + v, 0) / n;
   const sd = Math.sqrt(signal.reduce((a, v) => a + (v - m) ** 2, 0) / n) || 1;
@@ -13,14 +13,17 @@ export function detectPeaks(signal: number[], fps: number): number[] {
   const peaks: number[] = [];
   let lastInt = -Infinity;
   for (let i = 1; i < signal.length - 1; i++) {
-    if (signal[i] > thr && signal[i] >= signal[i - 1] && signal[i] > signal[i + 1] && i - lastInt >= minGap) {
+    if (signal[i] > thr && signal[i] >= signal[i - 1] && signal[i] > signal[i + 1]) {
+      const competing=i-lastInt<minGap;
+      if(competing && (!spectralBpm || signal[i]<=signal[lastInt]))continue;
       const l = signal[i - 1];
       const c = signal[i];
       const r = signal[i + 1];
       const denom = l - 2 * c + r;
       let off = denom !== 0 ? (0.5 * (l - r)) / denom : 0;
       if (!Number.isFinite(off) || Math.abs(off) > 0.5) off = 0;
-      peaks.push(i + off);
+      if(competing)peaks[peaks.length-1]=i+off;
+      else peaks.push(i + off);
       lastInt = i;
     }
   }

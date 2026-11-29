@@ -20,7 +20,7 @@ export interface BioFrame {
   interval?: import('./beats').RrPoint;
   t: number;
   lighting?: 'Too dark' | 'Optimal' | 'Overexposed';
-  acquisition?: 'collecting' | 'weak' | 'disagreement' | 'settling' | 'locked' | 'degraded';
+  acquisition?: 'motion' | 'collecting' | 'weak' | 'disagreement' | 'settling' | 'locked' | 'degraded';
   regions?: {name:RoiName; bpm:number; sqi:number; weight:number}[];
   prominence?:number;
   bpm: number | null;

@@ -1,6 +1,7 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {geometries,parseProtocol,references,shapes,track,type Kind,type Protocol,type Segment,type Signal,type Track} from '../../composer/protocol';
 import {displayClock,useComposition,useScores,type Arm} from '../../composer/state';
+import {ScorePlayer,waveform} from '../../composer/synthesis';
 import {ProtocolAuthor} from './ProtocolAuthor';
 import {download} from './ExperimentLog';
 
@@ -27,6 +28,42 @@ function Numeric({label,value,change,min}:{label:string;value:number;change:(v:n
     else e.target.value=String(value);
   }} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/></label>;
 }
+function LayerWaveform({layer}:{layer:Track}) {
+  const {paths,peak}=useMemo(()=>{
+    const segment={id:'preview',name:layer.name,duration:.048,tracks:[layer]};
+    const player=new ScorePlayer({version:1,name:layer.name,sources:[],sequence:[segment.id],segments:[segment]},48000);
+    const left=new Float32Array(2304),right=new Float32Array(2304);
+    for(let offset=0;offset<left.length;offset+=128){
+      player.render(left.subarray(offset,offset+128),right.subarray(offset,offset+128),1);
+    }
+    const peak=player.peak;
+    const paths=[left,right].map((samples,index)=>{
+      const center=index?39:14;
+      const y=(v:number)=>center-11*v/(peak||1);
+      const strokes=[];
+      for(let x=0;x<192;x++){
+        const block=samples.subarray(12*x,12*x+12);
+        strokes.push('M'+x+','+y(Math.min(...block)).toFixed(2)+'V'+y(Math.max(...block)).toFixed(2));
+      }
+      return strokes.join('');
+    });
+    return {paths,peak};
+  },[layer]);
+  return <div className="mod-scope"><span>Isolated stereo · first 48 ms</span><output>Peak {peak.toFixed(3)}</output>
+    <svg viewBox="0 0 192 53" preserveAspectRatio="none" aria-label="Offline render of the selected audio layer">
+      {paths.map((d,i)=><path key={i} d={d} fill="none" stroke={i?'#f9c589':'#cd9df6'} strokeWidth=".9"/>)}</svg></div>;
+}
+function LayerMonitor({layer,change}:{layer:Track;change:(key:string,v:number)=>void}) {
+  const phase=layer.params.phase/360;
+  const points=Array.from({length:181},(_,i)=>i+','+(24-17*waveform(layer.shape,phase+i/180))).join(' ');
+  const controls=[{key:'gain',max:1,step:.01},{key:'phase',max:360,step:1},{key:'depth',max:1,step:.01}];
+  return <div className="layer-monitor">{layer.kind==='audio'?<LayerWaveform layer={layer}/>:<div className="mod-scope"><span>Modulation · one cycle</span>
+    <svg viewBox="0 0 180 48" preserveAspectRatio="none" aria-label={layer.shape+' modulation shape'}><polyline points={points} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"/></svg>
+    <output>{layer.params.rate} Hz</output></div>}<div className="layer-dials">{controls.map(({key,max,step})=><label key={key}>
+    <span className="rotary"><span className="rotary-cap" aria-hidden="true"><i style={{transform:'rotate('+(-135+270*Math.min(1,Math.max(0,layer.params[key]/max)))+'deg)'}}/></span>
+    <input type="range" min={0} max={max} step={step} value={layer.params[key]} aria-label={labels[key]+' dial'} onChange={e=>change(key,e.target.valueAsNumber)}/></span>
+    <small>{labels[key]}</small><output>{layer.params[key]}</output></label>)}</div></div>;
+}
 function LaneEnvelope({layer,duration}:{layer:Track;duration:number}) {
   const param=Object.keys(layer.automation).find(k=>layer.automation[k].length)??'gain';
   const base=layer.params[param],keys=layer.automation[param]??[];
@@ -37,22 +74,24 @@ function LaneEnvelope({layer,duration}:{layer:Track;duration:number}) {
     <polygon points={'0,24 '+line+' 100,24'} fill="currentColor" opacity=".1"/>
     <polyline points={line} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"/></svg>;
 }
-function AutomationCurve({layer,param,duration,pick}:{layer:Track;param:string;duration:number;pick:(at:number,value:number)=>void}) {
+function AutomationCurve({layer,param,duration,cursor,pick}:{cursor:number;layer:Track;param:string;duration:number;pick:(at:number,value:number)=>void}) {
   const base=layer.params[param],keys=layer.automation[param]??[];
-  const points=[{at:0,value:base},...keys,{at:duration,value:keys.at(-1)?.value??base}];
+  const points=[...(keys[0]?.at===0?[]:[{at:0,value:base}]),...keys,{at:duration,value:keys.at(-1)?.value??base}];
   const min=Math.min(...points.map(p=>p.value)),max=Math.max(...points.map(p=>p.value));
-  const span=max-min||Math.max(1,Math.abs(base));
-  const y=(v:number)=>max===min?35:65-60*(v-min)/span;
+  const span=max===min?Math.max(1,Math.abs(base)):max-min;
+  const floor=max===min?base-span/2:min;
+  const y=(v:number)=>65-60*(v-floor)/span;
   return <svg viewBox="0 0 600 70" className="score-curve" role="img" aria-label={'Automation curve for '+labels[param]}
     onClick={e=>{
       const box=e.currentTarget.getBoundingClientRect();
       const t=Math.max(0,Math.min(1,(e.clientX-box.left)/box.width))*duration;
       const fraction=Math.max(0,Math.min(1,(65-(e.clientY-box.top)/box.height*70)/60));
-      pick(Number(t.toFixed(3)),Number((max===min?base:min+fraction*span).toFixed(4)));
+      pick(Number(t.toFixed(3)),Number((floor+fraction*span).toFixed(4)));
     }} preserveAspectRatio="none">
     <path d="M0 35H600" stroke="#57485b" strokeDasharray="3 4"/>
     <polygon points={'0,70 '+points.map(p=>(p.at/duration*600)+','+y(p.value)).join(' ')+' 600,70'} fill="#b896f3" opacity=".13"/>
     <polyline fill="none" stroke="#d2acff" strokeWidth="2" points={points.map(p=>(p.at/duration*600)+','+y(p.value)).join(' ')}/>
+    <line x1={600*cursor/duration} x2={600*cursor/duration} y1="0" y2="70" stroke="#f6bc75" strokeDasharray="2 2" vectorEffect="non-scaling-stroke"/>
     {keys.map(k=><circle key={k.at} cx={k.at/duration*600} cy={y(k.value)} r="3" fill="#f3c985"/>)}
   </svg>;
 }
@@ -111,14 +150,14 @@ export function Composer() {
       <Numeric label="Instrument-only baseline (s)" min={0} value={settings.baseline} change={baseline=>useScores.setState({baseline})}/>
       <label><input type="checkbox" checked={spectra} onChange={e=>useComposition.setState({spectra:e.target.checked})}/>Encode SpectraStrobe RGB from score</label>
     </div>
-    <p>{run?'Session score: '+run.protocol.name+' · arm '+run.arm+'. Edits apply next session.':notice || 'Place a visual track on the left, right or both channels to drive its SpectraStrobe color. The hardware route requires an audio sample rate above 39.4 kHz.'}</p>
+    <p>{run?'Session score: '+run.protocol.name+' · arm '+run.arm+'. Edits apply next session.':notice || (armed?'Armed for next start':'Draft saved locally')}</p>
     </div><TransportMonitor/><div className="editor-console"><div className="arranger precision-panel"><header className="panel-title"><h2>Arrangement</h2><span className="unit-tag">Slot {settings.slot} · v{score.version}</span></header>
     <ol className="score-order">{score.sequence.map((id,i)=><li key={i}>
       <button aria-pressed={id===seg.id} onClick={()=>selectSeg(id)}>{score.segments.find(s=>s.id===id)?.name}</button>
       <button aria-label={'Move position '+(i+1)+' earlier'} disabled={!i} onClick={()=>update(p=>{[p.sequence[i-1],p.sequence[i]]=[p.sequence[i],p.sequence[i-1]];})}>←</button>
       <button aria-label={'Remove position '+(i+1)} disabled={score.sequence.length===1} onClick={()=>removeSequence(i)}>×</button>
     </li>)}</ol>
-    <div className="design-grid"><label>Segment library<select value={seg.id} onChange={e=>selectSeg(e.target.value)}>{score.segments.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+    <details className="segment-setup"><summary>Segment settings &amp; transitions</summary><div className="design-grid"><label>Segment library<select value={seg.id} onChange={e=>selectSeg(e.target.value)}>{score.segments.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
       <button onClick={()=>{const id=crypto.randomUUID();update(p=>{p.segments.push({id,name:'Segment '+(p.segments.length+1),duration:20,tracks:[]});p.sequence.push(id);});selectSeg(id);}}>New segment</button>
       <button onClick={()=>update(p=>{p.sequence.push(seg.id);})}>Append selected segment again</button>
       <label>Segment name<input value={seg.name} onChange={e=>update((_,s)=>{s.name=e.target.value;})}/></label>
@@ -131,22 +170,23 @@ export function Composer() {
       <Numeric label="After seconds" value={seg.branch.after} min={0} change={n=>update((_,s)=>{s.branch!.after=n;})}/>
       <label>Jump to segment<select value={seg.branch.target} onChange={e=>update((_,s)=>{s.branch!.target=e.target.value;})}>
         {[...new Set(score.sequence)].map(id=><option key={id} value={id}>{score.segments.find(s=>s.id===id)!.name}</option>)}</select></label></>}</div>
-    <h3>Track timeline</h3>
+    </details>
+    <header className="panel-title timeline-head"><h3>Track timeline</h3><span>{seg.tracks.length} layers · {seg.duration} s</span></header>
     <div className="time-ruler"><span>Time / s</span><div>{[0,1,2,3,4].map(n=><b key={n}>{Number((n*seg.duration/4).toFixed(2))}</b>)}</div></div>
     <div className="score-lanes">{seg.tracks.map(t=><button key={t.id} aria-pressed={t.id===layer?.id} onClick={()=>selectTrack(t.id)}>
       <span><small>{t.kind} · {t.shape}</small>{t.name}</span><i style={{borderColor:t.kind==='visual'?t.color:'#e3ae76'}}><LaneEnvelope layer={t} duration={seg.duration}/>{Object.entries(t.automation).flatMap(([k,ks])=>ks.map(point=><b key={k+point.at} title={k+' @ '+point.at+' s'} style={{left:(point.at/seg.duration*100)+'%'}}/>))}</i></button>)}</div>
     <div className="design-grid"><label>Layer template<select value={template} onChange={e=>setTemplate(+e.target.value)}>{templates.map((n,i)=><option key={n} value={i}>{n}</option>)}</select></label>
       <button onClick={()=>{const t=newTrack(template);update((_,s)=>{s.tracks.push(t);});selectTrack(t.id);}}>Add layer</button>
       {layer && <button onClick={()=>update((_,s)=>{s.tracks=s.tracks.filter(t=>t.id!==layer.id);})}>Remove selected layer</button>}</div>
-    {layer && <div className="automation-module">      <h4>Linear automation</h4>
-      <AutomationCurve layer={layer} param={key} duration={seg.duration} pick={(t,v)=>{setAt(t);setValue(v);}}/>
+    {layer && <div className="automation-module"><header className="panel-title"><h3>Linear automation</h3><span className="unit-tag">{labels[key]} · {at} s</span></header>
+      <AutomationCurve layer={layer} cursor={at} param={key} duration={seg.duration} pick={(t,v)=>{setAt(t);setValue(v);}}/>
       <div className="design-grid"><label>Automate<select value={key} onChange={e=>setParam(e.target.value)}>{Object.keys(layer.params).map(k=><option key={k} value={k}>{labels[k]}</option>)}</select></label>
         <Numeric label="Keyframe time (s)" value={at} min={0} change={setAt}/><Numeric label="Keyframe value" value={value} change={setValue}/>
         <button onClick={()=>update((_,__,t)=>{t.automation[key]=[...(t.automation[key]??[]).filter(k=>k.at!==at),{at,value}].sort((a,b)=>a.at-b.at);})}>Set keyframe</button></div>
       {(layer.automation[key]??[]).map(k=><button key={k.at} title="Remove keyframe" onClick={()=>update((_,__,t)=>{t.automation[key]=t.automation[key].filter(v=>v.at!==k.at);})}>{k.at}s · {k.value} ×</button>)}
     </div>}
     </div>
-    <aside className="inspector precision-panel"><header className="panel-title"><h2>Layer inspector</h2><span className="unit-tag">{layer?.kind}</span></header>{layer && <><div className="design-grid">
+    <aside className="inspector precision-panel"><header className="panel-title"><h2>Layer inspector</h2><span className="unit-tag">{layer?.kind}</span></header>{layer && <><LayerMonitor layer={layer} change={(k,v)=>update((_,__,t)=>{t.params[k]=v;})}/><div className="design-grid">
       <label>Layer name<input value={layer.name} onChange={e=>update((_,__,t)=>{t.name=e.target.value;})}/></label>
       {layer.kind==='audio' && <label><input type="checkbox" checked={!!layer.box} onChange={e=>update((_,__,t)=>{t.box=e.target.checked;})}/>Harmonic Box X · within-ear spacing = 2× interaural offset</label>}
       <label>Modulation waveform<select value={layer.shape} onChange={e=>update((_,__,t)=>{t.shape=e.target.value as Track['shape'];})}>{shapes.map(v=><option key={v}>{v}</option>)}</select></label>

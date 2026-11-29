@@ -7,7 +7,7 @@ const banks=Object.entries(rateBanks);
 export function Research(){
   const [search,setSearch]=useState(''),[bank,select]=useState(banks[0][0]),[hz,pick]=useState(banks[0][1][0]);
   const [destination,route]=useState<Destination>('visual');
-  const hasProposal=useProposal(s=>!!s.text);
+  const hasProposal=useProposal(s=>!!s.origin);
   const query=search.trim().toLowerCase();
   const filtered=banks.map(([name,values])=>({name,values:values.filter(n=>name.toLowerCase().includes(query)||(n+' Hz').toLowerCase().includes(query))})).filter(b=>b.values.length);
   const sources=Object.values(references).filter(s=>(s.document+' '+s.reference+' '+s.status).toLowerCase().includes(query));

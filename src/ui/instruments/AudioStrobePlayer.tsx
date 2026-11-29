@@ -3,7 +3,7 @@ import workletUrl from '../../synth/worklet.ts?worker&url';
 import { useSignal } from '../../bus/useSignal';
 import { CARRIER } from '../../synth/modulation';
 
-export function AudioStrobePlayer({visible,onPlayer}: {visible: boolean; onPlayer:(playing:boolean)=>void}) {
+export function AudioStrobePlayer({visible,onPlayer}: {visible: boolean; onPlayer:(player:HTMLAudioElement|null)=>void}) {
   const [file, choose] = useState<File | null>(null);
   const [error, setError] = useState('');
   const [ready, setReady] = useState(false);
@@ -18,7 +18,7 @@ export function AudioStrobePlayer({visible,onPlayer}: {visible: boolean; onPlaye
     if (session === 'idle' || session === 'summary') audio.current?.pause();
   }, [session]);
   useEffect(() => {
-    setReady(false); onPlayer(false);
+    setReady(false); onPlayer(null);
     setReference(false);
     setError('');
     const player = audio.current;
@@ -75,7 +75,7 @@ export function AudioStrobePlayer({visible,onPlayer}: {visible: boolean; onPlaye
     <input type="file" accept="audio/*,.flac,.wav" aria-label="Local AudioStrobe recording" onChange={e => choose(e.target.files?.[0] ?? null)}/>
     <label>Recording format<select value={format} onChange={e=>setFormat(e.target.value as typeof format)}><option value="audio">AudioStrobe · stereo</option><option value="spectra">SpectraStrobe · stereo RGB</option></select></label>
     {format==='spectra' && ready && <small>18.2 kHz reference {reference?'present':'awaiting signal'}</small>}
-    <audio key={format+(file ? file.name+'-'+file.lastModified+'-'+file.size : 'empty')} ref={audio} controls={ready} onPlaying={()=>onPlayer(true)} onPause={()=>onPlayer(false)} onEnded={()=>onPlayer(false)} onPlay={() => void ctx.current?.resume().catch(e => setError(String(e)))}
+    <audio key={format+(file ? file.name+'-'+file.lastModified+'-'+file.size : 'empty')} ref={audio} controls={ready} onPlaying={event=>onPlayer(event.currentTarget)} onPause={()=>onPlayer(null)} onEnded={()=>onPlayer(null)} onPlay={() => void ctx.current?.resume().catch(e => setError(String(e)))}
       onError={() => { if (audio.current?.getAttribute('src')) setError('This browser could not play that recording.'); }}/>
     {ready && visible && <canvas width={300} height={70} ref={canvas} aria-label="Decoded stereo light channels"/>}
     {error && <p role="alert">{error}</p>}

@@ -21,6 +21,55 @@ test('navigate every workspace with live audio and stop from Settings',async({pa
   await expect(page.getByRole('button',{name:'Export session JSON'})).toBeVisible();
 });
 
+test('stop during camera startup on every route and recover after a device failure',async({page})=>{
+  await page.addInitScript(()=>{
+    const get=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia=async c=>{
+      if(c?.video){
+        await new Promise<void>(resolve=>window.addEventListener('resume-test-camera',()=>resolve(),{once:true}));
+        throw new DOMException('Camera unavailable during test','NotReadableError');
+      }
+      return get(c);
+    };
+  });
+  await page.goto('/');
+  for(const name of ['Experience','Instrument','Composer','Experiments','Research','Settings']){
+    await page.getByRole('link',{name,exact:true}).click();
+    await page.getByRole('button',{name:'START',exact:true}).click();
+    await page.getByRole('button',{name:'STOP',exact:true}).click();
+    await expect(page.getByTestId('session-state')).toHaveText('idle');
+    await page.evaluate(()=>window.dispatchEvent(new Event('resume-test-camera')));
+  }
+  await page.getByRole('button',{name:'START',exact:true}).click();
+  await expect.poll(async()=>{
+    await page.evaluate(()=>window.dispatchEvent(new Event('resume-test-camera')));
+    return page.getByTestId('session-state').textContent();
+  }).toBe('idle');
+  await expect(page.getByRole('alert')).toBeVisible();
+});
+
+test('edit arrangement, automation and branching with the graphical and numeric controls',async({page})=>{
+  await page.goto('/#composer');
+  await page.getByText('Segment settings & transitions',{exact:true}).click();
+  await page.getByRole('button',{name:'New segment',exact:true}).click();
+  await page.getByRole('button',{name:'Append selected segment again'}).click();
+  await expect(page.locator('.score-order li')).toHaveCount(3);
+  await page.getByRole('combobox',{name:'Early transition'}).selectOption('coherence');
+  await page.getByRole('combobox',{name:'Jump to segment'}).selectOption('opening');
+  await page.getByRole('button',{name:'Add layer',exact:true}).click();
+  const curve=page.getByRole('img',{name:'Automation curve for Gain',exact:true});
+  const box=await curve.boundingBox();
+  await curve.click({position:{x:box!.width*.35,y:box!.height*.3}});
+  await page.getByRole('button',{name:'Set keyframe'}).click();
+  await expect(page.getByTitle('Remove keyframe')).toHaveCount(1);
+  await page.getByLabel('Gain dial',{exact:true}).fill('0.7');
+  await expect(page.getByRole('spinbutton',{name:'Gain',exact:true})).toHaveValue('0.7');
+  await page.getByRole('link',{name:'Research',exact:true}).click();
+  await page.getByRole('link',{name:'Composer',exact:true}).click();
+  await expect(page.getByRole('combobox',{name:'Jump to segment'})).toHaveValue('opening');
+  await expect(page.getByTitle('Remove keyframe')).toHaveCount(1);
+});
+
 test('frequency bank transfers a reviewable unarmed draft, provider failure leaves it intact',async({page})=>{
   const p=example();p.name='Provider composition';
   let valid=false;

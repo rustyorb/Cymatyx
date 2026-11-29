@@ -42,10 +42,9 @@ export function SettingsPage() {
   const method = useSignal('method_select');
   const state = useSignal('session_state');
   const conf = useSignal('confidence');
-  const error = useSignal('last_error');
   return (
     <main className="settings-page routing" aria-label="Settings">
-      <h2>Settings</h2>
+      <header className="workspace-heading"><div><small>Precision series</small><h1>Settings</h1></div></header>
       <section className="module camera-settings" aria-label="Camera settings">
       <h3>Camera &amp; signal</h3>
       <div className="grid md:grid-cols-3 gap-4 pt-1">
@@ -75,7 +74,6 @@ export function SettingsPage() {
         <BrainJack />
         <CoachModule />
       </div>
-      {error && <p className="fault" role="alert">{error}</p>}
     </main>
   );
 }

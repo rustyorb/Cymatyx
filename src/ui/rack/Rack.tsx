@@ -9,7 +9,7 @@ import { Mixer } from '../instruments/Mixer';
 import { PulseCapture } from '../instruments/PulseCapture';
 import { FrequencyControls } from '../instruments/FrequencyControls';
 import type { FrequencyAction } from '../../synth/frequency';
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import type { CameraHandle } from '../../sensor/camera';
 import type { BioFrame } from '../../engine/types';
 import { TalkPanel } from '../instruments/TalkPanel';
@@ -24,8 +24,13 @@ import { SubjectMonitor } from '../instruments/SubjectMonitor';
 import { CoachStrip } from '../instruments/CoachStrip';
 import { useSignal, fmt } from '../../bus/useSignal';
 
+// Optical frames arrive independently of the editors and notebook.
+const ScoreWorkspace=memo(Composer);
+const NotebookWorkspace=memo(ExperimentLog);
+const ResearchWorkspace=memo(Research);
+
 export interface RackProps {
-  page: Workspace; visuals: boolean; setVisuals:(enabled:boolean)=>void; onPlayer:(playing:boolean)=>void;
+  page: Workspace; visuals: boolean; setVisuals:(enabled:boolean)=>void; onPlayer:(player:HTMLAudioElement|null)=>void;
   immersive:boolean; toggleImmersive:()=>void;
   stereo: AnalyserNode[];
   changeFrequency: (action: FrequencyAction) => string;
@@ -91,9 +96,9 @@ export function Rack({ page, visuals, setVisuals, onPlayer, immersive, toggleImm
         <TalkPanel onAsk={onAsk} />
       </section>
       </main>
-      <div hidden={page!=='Research'}><Research/></div>
-      <div hidden={page!=='Composer'}><Composer/></div>
-      <div hidden={page!=='Experiments'}><ExperimentLog/></div>
+      <div hidden={page!=='Research'}><ResearchWorkspace/></div>
+      <div hidden={page!=='Composer'}><ScoreWorkspace/></div>
+      <div hidden={page!=='Experiments'}><NotebookWorkspace/></div>
     </div>
   );
 }

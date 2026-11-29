@@ -54,6 +54,9 @@ test('plays a local AudioStrobe track and renders the decoded stereo levels', as
     const ctx = el.getContext('2d')!;
     return ctx.getImageData(50,20,1,1).data[0] - ctx.getImageData(200,20,1,1).data[0];
   })).toBeGreaterThan(40);
+  await page.getByRole('link',{name:'Settings',exact:true}).click();
+  await page.getByRole('button',{name:'Pause recording'}).click();
+  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.paused)).toBe(true);
 });
 
 test('renders a quarter-cycle stereo offset in the encoded worklet output', async ({page}) => {

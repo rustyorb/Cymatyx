@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { bus } from '../../bus/store';
 import { useSignal } from '../../bus/useSignal';
 
+import { createField } from '../../composer/field';
 import { drawWaveField } from './waveField';
 import { GOALS } from '../../rules/goals';
 import { useManualFrequency } from '../../synth/frequency';
@@ -24,7 +25,7 @@ const methods = {
 };
 type Method = keyof typeof methods;
 
-export function VisualEntrainment({ stereo, visible, precision, enabled, setEnabled, onPlayer }: { stereo: AnalyserNode[], visible: boolean, precision:boolean, enabled:boolean, setEnabled:(v:boolean)=>void, onPlayer:(v:boolean)=>void }) {
+export function VisualEntrainment({ stereo, visible, precision, enabled, setEnabled, onPlayer }: { stereo: AnalyserNode[], visible: boolean, precision:boolean, enabled:boolean, setEnabled:(v:boolean)=>void, onPlayer:(player:HTMLAudioElement|null)=>void }) {
   const light = useLight();
   const method = light.pattern as Method;
   const flat = ['strobe','split','red','ganzfeld'].includes(method);
@@ -32,6 +33,8 @@ export function VisualEntrainment({ stereo, visible, precision, enabled, setEnab
   const timing = useRef<HTMLSpanElement>(null);
   const state = useSignal('session_state');
   const beat = useSignal('beat_hz');
+  const gpuCanvas=useRef<HTMLCanvasElement>(null);
+  const gpu=useRef<ReturnType<typeof createField>|null>(null);
   const surface = useRef<HTMLCanvasElement>(null);
   const goal = useSignal('goal');
   const carrier = useSignal('carrier_hz');
@@ -43,10 +46,23 @@ export function VisualEntrainment({ stereo, visible, precision, enabled, setEnab
   const phase = useRef(0);
   const active = enabled && !!clock && beat !== null && state !== 'idle' && state !== 'summary';
 
+  useEffect(()=>{
+    const canvas=gpuCanvas.current;
+    if(!canvas || !visible || precision || method!=='field')return;
+    try{gpu.current=createField(canvas);}catch{gpu.current=null;}
+    const lost=()=>{gpu.current=null;surface.current && drawWaveField(surface.current,phase.current,tuning);};
+    canvas.addEventListener('webglcontextlost',lost);
+    return ()=>{canvas.removeEventListener('webglcontextlost',lost);gpu.current?.close();gpu.current=null;};
+  },[method,precision,visible]);
+
+  function renderField(canvas:HTMLCanvasElement,angle:number) {
+    if(gpu.current){gpu.current.begin();gpu.current.resonance(angle,tuning);}
+    else drawWaveField(canvas,angle,tuning,precision);
+  }
   useEffect(() => {
     const canvas = surface.current;
     if (!canvas || !visible || method !== 'field') return;
-    const paint = () => drawWaveField(canvas, phase.current, tuning, precision);
+    const paint = () => renderField(canvas, active?phase.current:0);
     const observer = new ResizeObserver(paint);
     observer.observe(canvas);
     paint();
@@ -95,7 +111,7 @@ export function VisualEntrainment({ stereo, visible, precision, enabled, setEnab
       }
       if (method === 'field' && surface.current) {
         if (now - lastPaint >= 1/30) {
-          drawWaveField(surface.current, phase.current, tuning, precision);
+          renderField(surface.current, phase.current);
           lastPaint = now;
         }
         frame = requestAnimationFrame(draw);
@@ -134,6 +150,7 @@ export function VisualEntrainment({ stereo, visible, precision, enabled, setEnab
       <ProtocolField visible={visible && active}/>
       {flat && active ? <canvas ref={surface} width={600} height={180} aria-label={methods[method]}/> : method === 'field' ? <>
         <canvas ref={surface} aria-label="Carrier interference geometry" />
+        {!precision && <canvas ref={gpuCanvas} aria-hidden="true"/>}
         {!active && <span className="field-caption">{enabled ? 'Armed · waiting for session audio' : 'Static preview · visuals off'}</span>}
       </> : active ? <svg viewBox="-210 -65 420 130" role="img" aria-label={methods[method]}>
         <g fill="none" stroke="currentColor" opacity=".18">

@@ -15,6 +15,7 @@ export function drawWaveField(canvas: HTMLCanvasElement, phase: number, carrier:
   light.addColorStop(0,'#ffe3a4'); light.addColorStop(.12,'#f6ab75');
   light.addColorStop(.28,'#d6a6ff'); light.addColorStop(.62,'#ab7df1'); light.addColorStop(1,'#81549e');
   ctx.strokeStyle = light;
+  ctx.lineCap='round';
   if (precision) {
     // Project closed sections of an oscillator surface onto the graticule.
     for(let ring=0;ring<48;ring++){
@@ -35,8 +36,8 @@ export function drawWaveField(canvas: HTMLCanvasElement, phase: number, carrier:
   const stride=nx+1, dx=w/nx, dy=h/ny;
   for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
     const x=(i/nx-.5)*Math.min(3.9,w/h)*2.65, y=(j/ny-.5)*3.7;
-    values[j*stride+i]=Math.cos(x*(1.9+.12*tuning)+.55*Math.cos(y*1.9)+angle)
-      +.8*Math.cos(y*2.55-.33*Math.sin(x*1.8)-angle)+.18*Math.cos(x*2.2+y*1.6);
+    values[j*stride+i]=Math.cos(x*(1.9+.12*tuning)+.35*(Math.cos(y*1.9)-1)+angle)
+      -Math.cos(y*2.55-.26*Math.sin(x*1.8)-angle)+.12*Math.sin(x*1.7)*Math.sin(y*1.5);
   }
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
     const n=j*stride+i, a=values[n],b=values[n+1],c=values[n+stride+1],d=values[n+stride];
@@ -53,7 +54,8 @@ export function drawWaveField(canvas: HTMLCanvasElement, phase: number, carrier:
   }
   paths.forEach((p,i)=>{
     const intensity=Math.exp(-Math.abs(i-32)*.18);
-    ctx.lineWidth=1+intensity*3;ctx.globalAlpha=.06+.09*intensity;ctx.stroke(p);
+    if(intensity>.36){ctx.lineWidth=3+intensity*8;ctx.globalAlpha=.03+.075*intensity;ctx.stroke(p);}
+    ctx.lineWidth=1+intensity*3;ctx.globalAlpha=.07+.13*intensity;ctx.stroke(p);
     ctx.lineWidth=.68+intensity*.65;ctx.globalAlpha=.40+.57*intensity;ctx.stroke(p);
   });
   ctx.globalAlpha=1;

@@ -9,6 +9,8 @@ import {useScores,useComposition} from '../../composer/state';
 export function ProtocolAuthor(){
   const {text,origin}=useProposal(),brain=useSettings(s=>s.brain),slot=useScores(s=>s.slot);
   const [intent,setIntent]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+  const panel=useRef<HTMLDetailsElement>(null);
+  useEffect(()=>{if(origin && panel.current)panel.current.open=true;},[origin,text]);
   const controller=useRef<AbortController|null>(null);
   useEffect(()=>()=>controller.current?.abort(),[]);
   const available=brain.mode==='llm' && !!brain.model;
@@ -30,13 +32,13 @@ export function ProtocolAuthor(){
   let candidate:ReturnType<typeof parseProtocol>|undefined;
   let problem='';
   try{if(text)candidate=parseProtocol(text);}catch(e){problem=String(e);}
-  return <details className="author-panel precision-panel" id="protocol-author" open={text?true:undefined}>
+  return <details className="author-panel precision-panel" id="protocol-author" ref={panel}>
     <summary>Protocol author &amp; draft review</summary>
     <label>Composition request<textarea rows={2} value={intent} onChange={e=>setIntent(e.target.value)} placeholder="Describe the layers, timing and transitions"/></label>
     <p>{available?'Send this request and the v1 registry to '+provider+' · '+brain.model+'.':<>Select a model in <a href="#settings">Settings</a> to request a proposal.</>}</p>
-    <button disabled={busy||!available||!intent.trim()} onClick={()=>void propose()}>{text?'Generate replacement proposal':'Generate proposal'}</button>
+    <button disabled={busy||!available||!intent.trim()} onClick={()=>void propose()}>{origin?'Generate replacement proposal':'Generate proposal'}</button>
     {busy && <button onClick={()=>controller.current?.abort()}>Cancel request</button>}
-    {text && <><header className="panel-title"><h3>{candidate?.name??'Review draft'}</h3><span className="unit-tag">Unsaved · {origin}</span></header>
+    {origin && <><header className="panel-title"><h3>{candidate?.name??'Review draft'}</h3><span className="unit-tag">Unsaved · {origin}</span></header>
       {candidate && <p>{candidate.sequence.length} arrangement positions · {candidate.segments.map(s=>s.name+' ('+s.duration+' s, '+s.tracks.length+' layers)').join(' / ')}</p>}
       <label>Review and edit protocol JSON<textarea spellCheck={false} rows={9} value={text} onChange={e=>useProposal.setState({text:e.target.value})}/></label>
       {problem && <p role="alert">{problem}</p>}

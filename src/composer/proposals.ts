@@ -7,7 +7,7 @@ export const generatedSource:Source={document:'Cymatyx protocol author',referenc
 const knownSources:Source[]=[...Object.values(references),generatedSource];
 
 export function readProposal(text:string) {
-  const p=parseProtocol(text.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,''));
+  const p=parseProtocol(text.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
   for(const source of [...p.sources,...p.segments.flatMap(s=>s.tracks.flatMap(t=>t.sources))]){
     if(!knownSources.some(k=>k.document===source.document && k.reference===source.reference && k.status===source.status && k.url===source.url))
       throw new Error('Unrecognized source in provider proposal: '+source.reference);

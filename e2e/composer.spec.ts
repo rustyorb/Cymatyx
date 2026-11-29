@@ -49,6 +49,9 @@ test('authors, reopens and plays a layered score and exports its measured run', 
   await page.getByRole('link',{name:'Experience',exact:true}).click();
   await page.getByRole('button',{name:'Visual output'}).click();
   await page.getByRole('button',{name:'START',exact:true}).click();
+  await page.getByRole('link',{name:'Composer',exact:true}).click();
+  await page.getByLabel('Score name',{exact:true}).fill('Next session revision');
+  await page.getByRole('link',{name:'Experience',exact:true}).click();
   await expect(page.getByLabel('Composed visual layers')).toBeVisible({timeout:45000});
   await expect(page.locator('.visual-entrainment').getByLabel('Score transport')).toContainText('Opening');
   await expect.poll(()=>page.evaluate(async()=>{
@@ -65,6 +68,7 @@ test('authors, reopens and plays a layered score and exports its measured run', 
   const exportingRun=page.waitForEvent('download');
   await page.getByRole('button',{name:'Export experiment JSON'}).click();
   const saved:SessionRecord=JSON.parse(await readFile((await (await exportingRun).path())!,'utf8'));
+  expect(saved.experiment?.run.protocol.name).toBe(score.name);
   expect(saved.experiment?.notes).toBe('Pattern was visible.');
   expect(saved.experiment?.rating).toBe(6);
   expect(saved.experiment?.events.map(e=>e.segment)).toContain('opening');

@@ -3,11 +3,24 @@ import {liveQuery} from 'dexie';
 import {db,type SessionRecord} from '../../session/db';
 import {SessionTimeline} from './SessionTimeline';
 import {useTimeline,elapsed} from '../../session/timeline';
-import {biometricCSV,summary} from '../../composer/experiment';
+import {biometricCSV,summary,type Experiment} from '../../composer/experiment';
 
 export function download(filename:string,text:string,type:string) {
   const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');
   a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function QualityTrace({experiment}:{experiment:Experiment}){
+  const points=experiment.samples, end=points.at(-1)?.ms??0;
+  let active=false;
+  const path=points.map(p=>{
+    if(p.sqi==null){active=false;return '';}
+    const command=active?'L':'M';active=true;
+    return command+(1000*p.ms/Math.max(1,end)).toFixed(2)+' '+(39-37*p.sqi).toFixed(2);
+  }).join(' ');
+  const valid=points.filter(p=>p.sqi!=null).length;
+  return <div className="quality-trace"><div className="panel-title"><strong>Optical signal quality</strong><output>{valid} / {points.length} observations</output></div>
+    <svg viewBox="0 0 1000 42" preserveAspectRatio="none" role="img" aria-label="Recorded SQI from zero to one"><path d={path} fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke"/></svg>
+    <div className="screen-foot"><span>0–1 SQI</span><span>{(end/1000).toFixed(1)} s</span></div></div>;
 }
 export function ExperimentLog() {
   const [rows,setRows]=useState<SessionRecord[]>([]),[id,pick]=useState<number|null>(null),[other,compare]=useState(0);
@@ -34,6 +47,7 @@ export function ExperimentLog() {
     <section className="score-panel analysis"><h2>Experiment analysis</h2>
     {!e?<><p>{row?'This instrument run has no assigned score.':'Select a recorded score to compare its baseline and active intervals.'}</p>
     {row && <button onClick={()=>download('cymatyx-run-'+row!.id+'.json',JSON.stringify(row,null,2),'application/json')}>Export session JSON</button>}</>:<>
+    <QualityTrace experiment={e}/>
     <p>Score baseline uses instrument-only time before the first scored segment. RSA swing comes from paced calibration.</p>
     <div className="design-grid"><label>Compare with<select value={other} onChange={v=>compare(+v.target.value)}><option value={0}>Choose another run</option>{options.filter(v=>v.props.value!==row.id)}</select></label></div>
     <div className="analysis-table"><table><thead><tr><th>Run</th><th>Baseline BPM</th><th>Score BPM</th><th>Δ BPM</th><th>Mean SQI</th><th>Valid fraction</th><th>Mean |light r|</th></tr></thead>

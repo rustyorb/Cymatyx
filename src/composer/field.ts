@@ -6,8 +6,32 @@ const fragment=`
 precision highp float;
 varying vec2 uv;
 uniform vec3 pigment;
-uniform float aspect, phase, travel, scale, rotation, intensity, geometry, eye;
+uniform float pixelsY, aspect, phase, travel, scale, rotation, intensity, geometry, eye;
 void main(){
+  if(geometry>3.5){
+    vec2 xy=uv*vec2(min(aspect,4.)*1.23,1.62);
+    xy.x*=1.+.085*uv.y;
+    float x=xy.x*(1.85+.13*scale), y=xy.y*2.26;
+    // Warped standing-wave nodes and antialiased iso-amplitude contours.
+    float u=x+.21*(cos(y)-1.)+.34*sin(phase);
+    float v=y-.22*sin(x)+.28*sin(phase);
+    float height=cos(u)-cos(v)+.09*sin(u)*sin(v);
+    vec2 slope=vec2(-sin(u)+.09*cos(u)*sin(v),sin(v)+.09*sin(u)*cos(v));
+    float levels=height*11.;
+    float dist=abs(fract(levels+.5)-.5);
+    float aa=clamp(length(slope)*80./pixelsY,.06,.46);
+    float ink=1.-smoothstep(.035,.045+aa,dist);
+    float ridge=exp(-abs(height)*5.), caustic=exp(-abs(height)*39.);
+    float warmth=exp(-dot(xy*vec2(1.55,1.25),xy*vec2(1.55,1.25)));
+    vec3 tint=mix(vec3(.57,.31,.96),vec3(1.,.57,.22),warmth);
+    float shade=.35+.65*max(0.,dot(normalize(vec3(slope*.8,1.)),normalize(vec3(-.34,.58,.73))));
+    vec3 color=vec3(.042,.035,.058)+tint*(.055+.29*ridge+.24*caustic);
+    color+=ink*tint*(.34+.56*ridge)*shade;
+    color+=vec3(.93,.73,1.)*pow(caustic,2.)*.26;
+    color+=warmth*exp(-length(xy)*4.4)*vec3(.45,.22,.065);
+    gl_FragColor=vec4(color,1.);
+    return;
+  }
   if((eye<-.5 && uv.x>0.) || (eye>.5 && uv.x<0.)) discard;
   vec2 p=uv*vec2(aspect,1.);
   p=mat2(cos(rotation),-sin(rotation),sin(rotation),cos(rotation))*p;
@@ -57,14 +81,20 @@ export function createField(canvas:HTMLCanvasElement) {
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const location=gl.getAttribLocation(program,'pos');
   gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,2,gl.FLOAT,false,0,0);
-  const uniforms=Object.fromEntries(['pigment','aspect','phase','travel','scale','rotation','intensity','geometry','eye'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const uniforms=Object.fromEntries(['pigment','pixelsY','aspect','phase','travel','scale','rotation','intensity','geometry','eye'].map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   return {
     begin() {
       const width=Math.max(1,Math.round(canvas.clientWidth)),height=Math.max(1,Math.round(canvas.clientHeight));
       if(canvas.width!==width || canvas.height!==height){canvas.width=width;canvas.height=height;}
       gl.viewport(0,0,width,height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(uniforms.aspect,width/height);
+      gl.uniform1f(uniforms.aspect,width/height);gl.uniform1f(uniforms.pixelsY,height);
+    },
+    resonance(phase:number,carrier:number) {
+      gl.uniform1f(uniforms.geometry,4);
+      gl.uniform1f(uniforms.phase,phase*2*Math.PI);
+      gl.uniform1f(uniforms.scale,Math.log2(1+carrier/100));
+      gl.drawArrays(gl.TRIANGLES,0,3);
     },
     draw(t:Track,v:VisualFrame,seconds:number,age:number) {
       const phase=v.phase+age*v.speed, depth=Math.min(1,Math.max(0,v.depth));

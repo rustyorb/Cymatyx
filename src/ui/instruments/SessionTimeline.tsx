@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react';
-import { type SessionRecord } from '../../session/db';
+import type { SessionRecord } from '../../session/db';
 import {elapsed,useTimeline,type TimelinePoint} from '../../session/timeline';
 
 const tracks = [
@@ -23,7 +23,8 @@ const Trace = memo(function Trace({points,metric,duration}:{points:TimelinePoint
     drawing=true;
     return step ? 'H'+x.toFixed(2)+'V'+y.toFixed(2) : command+x.toFixed(2)+' '+y.toFixed(2);
   }).join(' ');
-  return <path d={path} fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke"/>;
+  return <><path d={path} fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke"/>
+    <title>{metric+' range: '+low.toFixed(2)+' to '+high.toFixed(2)}</title></>;
 });
 
 export function SessionClock() {
@@ -44,13 +45,19 @@ export const SessionTimeline=memo(function SessionTimeline({record}:{record?:Ses
   const duration = selected && record ? Math.max(record.duration*1000,points.at(-1)?.ms??0) : points.at(-1)?.ms??0;
   const time=Math.min(duration,cursor??duration);
   const point=points.findLast(p=>p.ms<=time);
+  const limits=useMemo(()=>Object.fromEntries(tracks.map(({key})=>{
+    let low=Infinity,high=-Infinity;
+    for(const p of points){const v=p[key];if(v!==null){low=Math.min(v,low);high=Math.max(v,high);}}
+    return [key,Number.isFinite(low)?(low===high?String(+low.toFixed(2)):(+low.toFixed(2))+'–'+(+high.toFixed(2))):'—'];
+  })),[points]);
   return <section className="module history"><div className="panel-title"><h2>Session timeline</h2>
     <span className="unit-tag">{selected?'Recorded':live.running?'Live':'Standby'}</span></div>
     {!points.length && <p>{selected?'No recorded timeline samples.':'Start a session or choose a saved run.'}</p>}
     <>
+      <div className="chart-time"><span>Session time</span>{[0,1,2,3,4].map(v=><time key={v}>{elapsed(duration*v/4)}</time>)}</div>
       <div className="timeline-chart">{tracks.map(metric=>{
         const value=point?.[metric.key];
-        return <div className="timeline-row" key={metric.key}><span>{metric.label}</span>
+        return <div className="timeline-row" key={metric.key}><span>{metric.label}<small>{limits[metric.key]} {metric.unit}</small></span>
           <svg viewBox="0 0 1000 26" preserveAspectRatio="none" aria-label={metric.label+' history'}>
             <Trace points={points} metric={metric.key} duration={duration}/>
             <line x1={1000*time/(duration||1)} x2={1000*time/(duration||1)} y1="0" y2="26" stroke="#c8c8ac" vectorEffect="non-scaling-stroke"/>

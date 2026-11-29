@@ -38,7 +38,8 @@ export default function App() {
   const [page, setPage] = useState(route);
   const [immersive, setImmersive] = useState(false);
   const [visuals,setVisuals] = useState(false);
-  const [playing,setPlaying] = useState(false);
+  const [player,setPlayer] = useState<HTMLAudioElement|null>(null);
+  const [visitedSettings,setVisitedSettings] = useState(page==='Settings');
   const session = useSignal('session_state');
   const error = useSignal('last_error');
   const {armed,run} = useComposition();
@@ -52,7 +53,9 @@ export default function App() {
   },[immersive]);
   useEffect(() => {
     const navigate = () => {
-      setPage(route()); setImmersive(false);
+      const next=route();
+      setPage(next); setImmersive(false);
+      if(next==='Settings')setVisitedSettings(true);
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', navigate);
@@ -79,14 +82,15 @@ export default function App() {
       {window.isSecureContext === false && <aside className="connection-note">Camera and microphone require a secure connection. <a href={local.href}>Open the local instrument</a> or use HTTPS.</aside>}
       {error && <div role="alert" className="fault">{error}</div>}
       <div className="workspace-body">
-        <Rack page={page} visuals={visuals} setVisuals={setVisuals} onPlayer={setPlaying} immersive={immersive} toggleImmersive={()=>setImmersive(!immersive)}
+        <Rack page={page} visuals={visuals} setVisuals={setVisuals} onPlayer={setPlayer} immersive={immersive} toggleImmersive={()=>setImmersive(!immersive)}
           stereo={orch.stereo} changeFrequency={orch.changeFrequency} onAsk={orch.ask} frame={tracking ? frame : null} video={video} regions={tracking ? orch.regions : null}/>
-        {page==='Settings' && <SettingsPage/>}
+        {visitedSettings && <div hidden={page!=='Settings'}><SettingsPage/></div>}
       </div>
       <footer className="transport" aria-label="Session controller">
         <div className="transport-mode"><span className="legend">Session mode</span><GoalSelector/></div>
         <div className="transport-routing"><strong>{run?'Running '+run.arm+' · '+run.protocol.name:session==='idle'||session==='summary'?'Session ready':'Instrument session'}</strong>
-          <small>{armed?'Next score · '+(randomize?'random A/B':slot):'Next · instrument only'} · {visuals?(page==='Experience'||page==='Instrument'?'Visuals enabled':'Field hidden'):'Visuals off'}{playing?' · Recording playing':''}</small></div>
+          <small>{armed?'Next score · '+(randomize?'random A/B':slot):'Next · instrument only'} · {visuals?(page==='Experience'||page==='Instrument'?'Visuals enabled':'Field hidden'):'Visuals off'}{live?' · Camera live':''}</small></div>
+        {player && <button type="button" onClick={()=>player.pause()}>Pause recording</button>}
         <div className="transport-start"><SessionClock/><span className="state" data-testid="session-state">{session}</span><PowerSwitch onStart={()=>void orch.start()} onEnd={()=>void orch.end()}/></div>
       </footer>
     </div>

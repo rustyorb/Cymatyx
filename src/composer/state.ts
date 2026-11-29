@@ -17,7 +17,7 @@ interface Scores {A:Protocol;B:Protocol;slot:Arm;randomize:boolean;baseline:numb
 export const useScores=create<Scores>()(persist(():Scores => ({
   A:a,B:b,slot:'A' as Arm,randomize:false,baseline:10,
 }),{name:'cymatyx-composer-v1'}));
-function instrumentSnapshot(){
+export function instrumentSnapshot(){
   const s=bus.getState().signals;
   return structuredClone({goal:s.goal,method:s.method_select,carrier:s.carrier_hz,beat:s.beat_hz,
     coach:s.coach_enabled,manual:useManualFrequency.getState(),pacing:useInstrumentSettings.getState(),

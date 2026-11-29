@@ -1,5 +1,5 @@
 import {startTimeline} from './timeline';
-import {prepareRun,useComposition,displayClock,presentedFrame} from '../composer/state';
+import {instrumentSnapshot,prepareRun,useComposition,displayClock,presentedFrame} from '../composer/state';
 import {Recorder} from '../composer/experiment';
 import { calibration, DelayBudget, paceHz, sweepHz, transfer, updatePulse, useFeedback, usePacer } from './resonance';
 import type { RrPoint } from '../engine/beats';
@@ -172,6 +172,7 @@ export function createOrchestrator(workletUrl: string) {
     const { goal, cam_device, session_state } = bus.getState().signals;
     if (session_state !== 'idle' && session_state !== 'summary') return;
     const my = ++gen;
+    const run=prepareRun(); // Assign the score before device acquisition yields to the editor.
     session.start(goal);
     finishTimeline = startTimeline();
     bus.getState().set('last_error', null);
@@ -221,8 +222,9 @@ export function createOrchestrator(workletUrl: string) {
       if (!hz || response) prev = modulate({ bpm: s.bpm, coherence: s.coherence, goal: s.goal }, prev);
       applyTuning();
     }, TICK_MS);
-    const run=prepareRun();
     if(run && synth.playProtocol(run.protocol)) {
+      run.start=performance.now();
+      run.instrument=instrumentSnapshot();
       const context=synth.analyser!.context as AudioContext;
       recorder=new Recorder(run,context.sampleRate,context.outputLatency??null);
       useComposition.setState({run,notice:''});

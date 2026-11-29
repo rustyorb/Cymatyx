@@ -16,7 +16,7 @@ function snapshot(name: string) {
 interface Saved { entries: ReturnType<typeof snapshot>[] }
 const useSaved = create<Saved>()(persist((): Saved => ({entries:[]}), {name:'cymatyx-user-presets'}));
 
-export function SavedPresets({change, report}: {change:(action:FrequencyAction)=>string; report:(message:string)=>void}) {
+export function SavedPresets({change, report,onRecall}: {onRecall:(name:string)=>void; change:(action:FrequencyAction)=>string; report:(message:string)=>void}) {
   const [name, setName] = useState('');
   const saved = useSaved(s => s.entries);
   return <details><summary>My presets</summary>
@@ -44,7 +44,7 @@ export function SavedPresets({change, report}: {change:(action:FrequencyAction)=
       if(item.composer) {
         const {armed,...scores}=item.composer;useScores.setState(scores);useComposition.setState({armed});
       }
-      setName(item.name);
+      setName(item.name); onRecall(item.name);
       report('Recalled '+item.name+'.'+(!canSetGoal && current.goal !== item.goal ? ' This running session keeps its '+current.goal.toLowerCase()+' goal.' : ''));
     }}><option value="">Choose saved preset…</option>{saved.map(s => <option key={s.name}>{s.name}</option>)}</select></label></div></details>;
 }

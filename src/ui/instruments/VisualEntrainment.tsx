@@ -23,7 +23,7 @@ const methods = {
 };
 type Method = keyof typeof methods;
 
-export function VisualEntrainment({ stereo, visible, enabled, setEnabled, onPlayer }: { stereo: AnalyserNode[], visible: boolean, enabled:boolean, setEnabled:(v:boolean)=>void, onPlayer:(v:boolean)=>void }) {
+export function VisualEntrainment({ stereo, visible, precision, enabled, setEnabled, onPlayer }: { stereo: AnalyserNode[], visible: boolean, precision:boolean, enabled:boolean, setEnabled:(v:boolean)=>void, onPlayer:(v:boolean)=>void }) {
   const light = useLight();
   const method = light.pattern as Method;
   const flat = ['strobe','split','red','ganzfeld'].includes(method);
@@ -35,6 +35,7 @@ export function VisualEntrainment({ stereo, visible, enabled, setEnabled, onPlay
   const goal = useSignal('goal');
   const carrier = useSignal('carrier_hz');
   const manual = useManualFrequency(s => s.carrier_hz);
+  const manualBeat = useManualFrequency(s=>s.beat_hz);
   const tuning = manual ?? carrier ?? GOALS[goal].carrier_hz;
   const clock = stereo[0]?.context;
   const target = useRef<SVGGElement>(null);
@@ -44,12 +45,12 @@ export function VisualEntrainment({ stereo, visible, enabled, setEnabled, onPlay
   useEffect(() => {
     const canvas = surface.current;
     if (!canvas || !visible || method !== 'field') return;
-    const paint = () => drawWaveField(canvas, phase.current, tuning);
+    const paint = () => drawWaveField(canvas, phase.current, tuning, precision);
     const observer = new ResizeObserver(paint);
     observer.observe(canvas);
     paint();
     return () => observer.disconnect();
-  }, [visible, method, tuning, active]);
+  }, [visible, method, tuning, active, precision]);
 
   useEffect(() => {
     if (!active) phase.current = 0;
@@ -93,7 +94,7 @@ export function VisualEntrainment({ stereo, visible, enabled, setEnabled, onPlay
       }
       if (method === 'field' && surface.current) {
         if (now - lastPaint >= 1/30) {
-          drawWaveField(surface.current, phase.current, tuning);
+          drawWaveField(surface.current, phase.current, tuning, precision);
           lastPaint = now;
         }
         frame = requestAnimationFrame(draw);
@@ -109,13 +110,14 @@ export function VisualEntrainment({ stereo, visible, enabled, setEnabled, onPlay
     }
     draw();
     return () => { cancelAnimationFrame(frame); if (field.current) field.current.style.filter = ''; };
-  }, [active, clock, light, method, flat, visible, tuning]);
+  }, [active, clock, light, method, flat, visible, tuning, precision]);
 
   return <section className="module visual-entrainment" aria-label="Visual entrainment">
-    <div className="panel-title"><h2>Visual entrainment</h2>
+    <div className="panel-title"><h2>{precision?'Oscillator field':'Resonance field'}</h2>
       <button type="button" className="btn-round" aria-label="Visual output" aria-pressed={enabled}
         onClick={() => setEnabled(!enabled)}>Visuals {enabled ? 'on' : 'off'}</button>
     </div>
+    <div className="field-register"><span>Carrier <b>{tuning} Hz</b></span><span>Beat <b>{beat ?? manualBeat ?? GOALS[goal].beat_hz} Hz</b></span><span>Pattern <b>{methods[method]}</b></span></div>
     <div className="visual-controls">
       <label>Motion pattern<select className="jack-select" value={method}
         onChange={e => useLight.setState({pattern:e.target.value, split:e.target.value === 'split'})}>
@@ -130,7 +132,7 @@ export function VisualEntrainment({ stereo, visible, enabled, setEnabled, onPlay
     <div className="visual-field" ref={field}>
       <ProtocolField visible={visible && active}/>
       {flat && active ? <canvas ref={surface} width={600} height={180} aria-label={methods[method]}/> : method === 'field' ? <>
-        <canvas ref={surface} aria-label="Simulated resonance field" />
+        <canvas ref={surface} aria-label="Carrier interference geometry" />
         {!active && <span className="field-caption">{enabled ? 'Armed · waiting for session audio' : 'Static preview · visuals off'}</span>}
       </> : active ? <svg viewBox="-210 -65 420 130" role="img" aria-label={methods[method]}>
         <g fill="none" stroke="currentColor" opacity=".18">

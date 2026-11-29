@@ -74,16 +74,17 @@ export function Rack({ page, visuals, setVisuals, onPlayer, immersive, toggleImm
           </div>
         </section>
         <section className="input-panel" aria-label="Session input">
-          <h2>Session input</h2>
+          <h2>Optical input</h2>
           <SubjectMonitor video={video} regions={regions} frame={frame} />
           <p className="input-hint">{hint}</p>
+          {page==='Experience' && <div className="compact-telemetry"><Nixie signal="bpm" label="Heart rate" unit="BPM"/><Nixie signal="coherence" label="Coherence" unit="/100"/></div>}
           <PulseCapture />
           <BreathingGuide />
           <div className="baseline">RSA baseline <strong>{fmt(rsa, 1)} BPM</strong></div>
         </section>
       <SessionDesign change={changeFrequency} technical={page==='Instrument'}/>
       <details key={page==='Instrument'?'bench':'field'} open={page==='Instrument'} className="direct"><summary>Direct synth controls</summary><FrequencyControls change={changeFrequency}/></details>
-      <VisualEntrainment stereo={stereo} visible={fieldVisible} enabled={visuals} setEnabled={setVisuals} onPlayer={onPlayer} />
+      <VisualEntrainment precision={page==='Instrument'} stereo={stereo} visible={fieldVisible} enabled={visuals} setEnabled={setVisuals} onPlayer={onPlayer} />
       <div hidden={page!=='Instrument'} className="outputs"><Mixer stereo={stereo}/><RackBack/></div>
       <section className="voice-console" aria-label="Session voice">
         <div className="voice-readback"><h2>Voice console</h2><CoachStrip /></div>

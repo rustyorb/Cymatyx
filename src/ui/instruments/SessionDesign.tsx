@@ -25,6 +25,7 @@ export function SessionDesign({change,technical}: { technical:boolean; change: (
   const pacer = usePacer();
   const state = useSignal('session_state');
   const entry = recipes[recipe];
+  const [applied,setApplied]=useState('');
   function apply() {
     change({parameter:'beat_hz', value:entry.beat});
     change({parameter:'carrier_hz', value:entry.carrier});
@@ -32,16 +33,19 @@ export function SessionDesign({change,technical}: { technical:boolean; change: (
       somatic:!!entry.somatic, drift:!!entry.drift, low:entry.drift?.[0] ?? 4, high:entry.drift?.[1] ?? 12});
     useLight.setState({pattern:entry.pattern, split:entry.pattern === 'split', independent:entry.visual, ratio:entry.ratio ?? 1,
       duty:0.5, widthMs:0, phase:0});
+    setApplied(entry.name);
     setNotice(entry.name + ' applied. Start the instrument and switch Visuals on to see the pattern.');
   }
   return <section className="module session-design"><div hidden={technical}><h2>Session presets</h2>
+    <div className="preset-shelf" aria-label="Browse presets">{recipes.map((r,i)=><button key={r.name} aria-pressed={recipe===i} onClick={()=>{select(i);setNotice('');}}><small>{r.pattern} · {r.beat} Hz</small>{r.name}</button>)}</div>
     <div className="design-grid"><label>Guided composition<select value={recipe} onChange={e => {select(+e.target.value); setNotice('');}}>
       {recipes.map((r,i) => <option key={r.name} value={i}>{r.name}</option>)}</select></label>
       <button className="btn-round" onClick={apply}>Apply preset</button></div>
     <p>{entry.guide}</p><p className="settings-note">Carrier {entry.carrier} Hz · Beat {entry.beat} Hz · Visual {entry.visual ? entry.visual + ' Hz' : (entry.ratio ?? 1) + ' × beat'} · {entry.pattern}</p>
     <p role="status">{notice}</p>
-    <SavedPresets change={change} report={setNotice}/>
-    </div><div hidden={!technical}><h2>Feedback &amp; routing</h2>
+    <p className="settings-note">Last applied · {applied || 'Session settings'}</p>
+    <SavedPresets onRecall={setApplied} change={change} report={setNotice}/>
+    </div><div hidden={!technical}><h2>Feedback &amp; routing</h2><p className="settings-note">{config.cardiac?'Pulse envelope on':'Pulse envelope off'} · {config.gate?'Coherence gate at '+config.threshold+'%':'Gate open'} · {config.pace} pacing</p><p role="status">{notice}</p>
     <details><summary>Frequency bank and manual routing</summary>
       <p>Choose a destination and a frequency. Carrier sets pitch, beat sets the stereo difference and amplitude rhythm, and visual sets an independent rate. Band names describe frequencies. Individual effects are experimental.</p>
       <div className="design-grid"><label>Destination<select value={destination} onChange={e => route(e.target.value as typeof destination)}>

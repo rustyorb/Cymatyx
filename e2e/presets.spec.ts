@@ -7,6 +7,7 @@ test('applies guided sound and visual settings and routes a bank frequency indep
   await expect(page.getByLabel('Motion pattern')).toHaveValue('strobe');
   await expect(page.getByLabel('Visual rhythm')).toHaveValue('2');
   await expect(page.locator('#number-beat_hz')).toHaveValue('1');
+  await page.getByRole('link',{name:'Instrument',exact:true}).click();
   await page.getByText('Frequency bank and manual routing').click();
   await page.getByRole('combobox',{name:'Destination',exact:true}).selectOption('visual');
   await page.getByRole('combobox',{name:'Frequency bank',exact:true}).selectOption('0.03');
@@ -14,6 +15,7 @@ test('applies guided sound and visual settings and routes a bank frequency indep
   await page.getByText('Display timing and hardware output').click();
   await expect(page.getByLabel('Independent visual Hz (0 = linked)')).toHaveValue('0.03');
   await expect(page.locator('#number-beat_hz')).toHaveValue('1');
+  await page.getByRole('link',{name:'Experience',exact:true}).click();
   await page.getByText('My presets',{exact:true}).click();
   await page.getByRole('textbox',{name:'Preset name'}).fill('Slow split');
   await page.getByRole('button',{name:'Save my preset'}).click();

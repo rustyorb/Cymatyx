@@ -1,3 +1,4 @@
+import {EffectAtlas} from './EffectAtlas';
 import {useState} from 'react';
 import {rateBanks} from '../../synth/presets';
 import {references} from '../../composer/protocol';
@@ -18,6 +19,7 @@ export function Research(){
     requestAnimationFrame(()=>document.querySelector<HTMLDetailsElement>('#protocol-author')?.scrollIntoView({block:'start'}));
   }
   return <main className="research-page"><label className="research-search">Search frequency banks and sources<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Frequency, bank, model or reference"/></label>
+    <EffectAtlas query={search}/>
     <div className="research-console"><section className="precision-panel banks"><header className="panel-title"><h2>Frequency banks</h2><span className="unit-tag">{filtered.reduce((sum,b)=>sum+b.values.length,0)} entries</span></header>
     {filtered.map(b=><div key={b.name}><h3>{b.name}</h3><div className="rate-keys">{b.values.map(n=><button key={n} aria-label={b.name+' '+n+' Hz'} aria-pressed={b.name===bank&&n===hz} onClick={()=>{select(b.name);pick(n);}}>{n}</button>)}</div></div>)}
     {!filtered.length && <p>No matching frequencies.</p>}</section>

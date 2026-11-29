@@ -1,0 +1,2498 @@
+[
+  {
+    "id": "pulse-1",
+    "title": "Light driven by the subject’s own alpha rhythm: Inouye, Sumitsuji and Matsumoto (1980)",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "Closed-loop visual-stimulation experimen…",
+    "claim": "The Osaka University Medical School paper is “EEG Changes Induced by Light Stimuli Modulated with the Subject’s Alpha Rhythm,” Electroencephalography and Clinical Neurophysiology 49 (1980), 135–142. The Czech summary says seven of nine participants developed alpha in both occipital regions together with right-left coherence and phase alignment during the alpha-modulated light condition [S32].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S32",
+        "title": "Vědecké výzkumy - Galaxy",
+        "url": "https://www.psychowalkman.cz/vedecke-vyzkumy/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-2",
+    "title": "A seven-frequency breathing sweep for identifying an individual HR-control resonance",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "System-identification protocol",
+    "claim": "Evgeny and Bronya Vaschillo paced eight healthy subjects, aged 19–40, through seven sinusoidal breathing frequencies spanning 0.5–0.04 Hz. They treated respiration as input and heart-rate oscillation as output, calculating separate amplitude and phase transfer functions with Fourier filtration; every participant showed a narrow amplitude peak around 0.1 Hz. The paper is in BIOSIGNALS 2009, pages 233–238, DOI 10.5220/0001434002330238 [S34].",
+    "parameters": [
+      "0.5–0.04 Hz",
+      "0.1 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S34",
+        "title": "SCITEPRESS - SCIENCE AND TECHNOLOGY PUBLICATIONS",
+        "url": "https://www.scitepress.org/Papers/2009/14340/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-3",
+    "title": "Two cardiovascular loop rates: 0.1 Hz and the slower 0.03 Hz vascular mode",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "Closed-loop cardiovascular control model…",
+    "claim": "Vaschillo, Vaschillo, Buckman, Bates and Pandina describe baroreflex resonances near 0.1 and 0.03 Hz, associated respectively with an approximately 5-second delay in the BP response to HR changes and an approximately 15-second delay in vascular-tone response to BP changes. They state that rhythmic stimulation at either 0.1 or 0.03 Hz produces steady HR, BP and vascular-tone oscillations; the paper is BIOSIGNALS 2010, pages 21–28, DOI 10.5220/0002691200210028 [S33].",
+    "parameters": [
+      "0.1 Hz",
+      "0.03 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S33",
+        "title": "SCITEPRESS - SCIENCE AND TECHNOLOGY PUBLICATIONS",
+        "url": "https://www.scitepress.org/Papers/2010/26912/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-4",
+    "title": "Foster’s 1988 combination of alpha-frequency binaural beats, AVS and alpha biofeedback",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "1988 university study or report",
+    "claim": "The page gives the title “EEG and Subjective Correlates of Alpha Frequency Binaural Beats Stimulation Combined with Alpha Biofeedback” and dates it 1988. Its Czech summary attributes to Foster the conclusion that combining binaural sounds with audiovisual-stimulation devices produced faster entry into alpha states than traditional biofeedback techniques [S32].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S32",
+        "title": "Vědecké výzkumy - Galaxy",
+        "url": "https://www.psychowalkman.cz/vedecke-vyzkumy/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-5",
+    "title": "AVS at dominant alpha and twice dominant alpha",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "EEG-coherence experiment with an archive…",
+    "claim": "The Czech archive names Jon A. Frederick, DeAnna L. Timmermann, Harold L. Russell and Joel F. Lubar as authors of “EEG coherence effects of audio-visual stimulation (AVS) at dominant and twice dominant alpha frequency,” listed for the Journal of Neurotherapy. It hosts a separate file named frederick-avs-coherence.pdf [S32].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S32",
+        "title": "Vědecké výzkumy - Galaxy",
+        "url": "https://www.psychowalkman.cz/vedecke-vyzkumy/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-10",
+    "title": "Rhythmical muscle tension as an alternative HRV-feedback input",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "Named 2007 experiment or conference repo…",
+    "claim": "The reference list identifies E. Vaschillo, B. Vaschillo, M. E. Bates, P. Lehrer, Ch. France and Z. Trost, “Rhythmical muscle tension mimics heart rate variability biofeedback,” Applied Psychophysiology and Biofeedback 32(2), 132–133 (2007) [S34].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S34",
+        "title": "SCITEPRESS - SCIENCE AND TECHNOLOGY PUBLICATIONS",
+        "url": "https://www.scitepress.org/Papers/2009/14340/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-13",
+    "title": "Design guidelines for guided breathing technologies (Tabor et al., 2022)",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "paper",
+    "claim": "A 2022 HCI paper by Aaron Tabor, Scott Bateman, Erik Scheme, and m.c. schraefel explicitly compares heart rate variability (HRV) biofeedback with simple paced breathing [S11]. The stated goal of the study is to inform the actual design of guided breathing technologies [S11].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S11",
+        "title": "Resonant Breathing: What It Is, How It Works, Cited Research & Best Free Videos",
+        "url": "https://insighttimer.com/techniques/breathwork/resonant-breathing"
+      }
+    ]
+  },
+  {
+    "id": "pulse-14",
+    "title": "Resonance Frequency Breathing in Improvisational Music Therapy (Brabant et al., 2017)",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "experiment",
+    "claim": "A single-case experimental study by Brabant et al. (2017) explored using resonance frequency breathing (around 0.1 Hz) to favor emotional processing during improvisational music therapy [S11].",
+    "parameters": [
+      "0.1 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S11",
+        "title": "Resonant Breathing: What It Is, How It Works, Cited Research & Best Free Videos",
+        "url": "https://insighttimer.com/techniques/breathwork/resonant-breathing"
+      }
+    ]
+  },
+  {
+    "id": "pulse-28",
+    "title": "Soviet Instrumental Autotraining for Cardiovascular Regulation (1990)",
+    "method": "Optical and physiological feedback",
+    "delivery": "Optical / pacing",
+    "document": "research.md",
+    "evidence": "paper",
+    "claim": "Mentioned in Lehrer's foundational 2000 paper on HRV biofeedback, a 1990 Russian paper by Chernigovskaya et al. explores \"Instrumental autotraining of mechanisms for cardiovascular function regulation in treatment of neurotics\" [S14].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S14",
+        "title": "Resonant Frequency Biofeedback Training to Increase Cardiac Variability: Rationale and Man…",
+        "url": "https://cdn.heartmath.com/support/Resonant_Frequency_with_HRV.pdf"
+      }
+    ]
+  },
+  {
+    "id": "pulse-9",
+    "title": "Three menu names for a strobe: Strobe Phase, Duty Cycle, Pulse Width",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "display-menu parameter set",
+    "claim": "Blur Busters writes that strobe quality is changed \"using either menus or utilities,\" and that the controls \"may be called 'Strobe Phase', 'Duty Cycle', 'Pulse Width'.\" [S44] On some brands those sliders are only in the Factory Service Menu. [S44] The page names two utilities that expose them: a LightBoost HOWTO, and a Strobe Utility for BENQ Z-Series. [S44]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S44",
+        "title": "Motion Blur Reduction (ULMB, LightBoost, etc)",
+        "url": "http://www.blurbusters.com/faq/motion-blur-reduction/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-17",
+    "title": "AudioStrobe: a ready-made library of light-and-sound sessions sold as audio CDs, with a Russian rip set titled \"1979\"",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "forum thread / disc collection (rutracke…",
+    "claim": "The rutracker thread \"(AudioStrobe) Комплект AudioStrobe дисков - 1979\" lists a set of lossless (APE+cue) rips where the genre field is simply \"AudioStrobe\". Each disc's producer is given as mindmachine.ru [S9]. Discs named include Water Planet and Doubling Scenario (both Tamas Lab), Children of the Universe, Beautiful Future (David Eastoe) and Visions I. The Water Planet blurb credits Andrzej Slawinski of Tamas Lab (\"Laboratory of Chaos\") [S9]. The Children of the Universe blurb warns that it needs \"strong nerves\" and is \"only for experienced AudioStrobe users\" [S9]. Running times are 47 to 73 minutes per disc [S9].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S9",
+        "title": "(AudioStrobe) Комплект AudioStrobe дисков - 1979",
+        "url": "https://rutracker.org/forum/viewtopic.php?t=1432352"
+      }
+    ]
+  },
+  {
+    "id": "pulse-18",
+    "title": "ULMB, ELMB, DyAc and LightBoost: pulse-width strobe between refresh cycles",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "forum thread",
+    "claim": "Blur Busters thread t=3703, a reply to nofreewill, who was running a Nokia 445Xi at 1024×768 and 120 Hz and weighing an Asus PG258Q against an Acer XB252Q. The reply names four blur-eliminating strobe backlight modes — ULMB, ELMB, DyAc, LightBoost — as an on/off mode: the backlight stays dark during the refresh and is flashed briefly between refresh cycles, so it flickers sort of like a 120 Hz CRT. Persistence is described as adjustable, like an adjustable phosphor decay, through pulse-width settings, traded against brightness. [S40]",
+    "parameters": [
+      "120 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S40",
+        "title": "120hz CRT vs. 240hz TN panel",
+        "url": "https://forums.blurbusters.com/viewtopic.php?t=3703"
+      }
+    ]
+  },
+  {
+    "id": "pulse-19",
+    "title": "300-nit strobe cut to sub-millisecond pulses near 100 nits",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "forum measurement note",
+    "claim": "The same reply gives a luminance operating point for certain 240 Hz monitors: brighter strobe backlights at 300 nits, then adjusted downwards to shorter sub-millisecond pulse widths, landing near 100 nits. It sets that shortened pulse against a medium-persistence CRT, the Sony FW900, and says the shorter pulses give less motion blur than that tube. [S40]",
+    "parameters": [
+      "240 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S40",
+        "title": "120hz CRT vs. 240hz TN panel",
+        "url": "https://forums.blurbusters.com/viewtopic.php?t=3703"
+      }
+    ]
+  },
+  {
+    "id": "pulse-20",
+    "title": "LightBoost compared at 10%, 50% and 100%",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "duty-cycle comparison page",
+    "claim": "The link list on the motion-blur page includes \"LightBoost 10% vs 50% vs 100%\" at blurbusters.com/lightboost/10vs50vs100. [S44] The same article names LightBoost as NVIDIA's blur-reduction mode, and names Duty Cycle and Pulse Width as the strobe adjustments. [S44] The comparison text itself is not on this page, only the title and the URL.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S44",
+        "title": "Motion Blur Reduction (ULMB, LightBoost, etc)",
+        "url": "http://www.blurbusters.com/faq/motion-blur-reduction/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-21",
+    "title": "16.7 ms MPRT on a panel sold as 1 ms GtG",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "display timing figure",
+    "claim": "The blur-reduction page separates two benchmarks: \"'1ms MPRT' is superior to '1ms GtG'.\" [S44] It states that even \"1ms GtG\" displays can have \"16.7ms MPRT\", \"motion 16x blurrier than '1ms MPRT'.\" [S44] LG's line on that page is \"1ms MPRT (by LG) — up to 16x clearer motion than '1ms GtG'.\" [S44] A separate Blur Busters timing page puts a 60 Hz frame at 16.6 ms and a 100 Hz frame at 10 ms. [S45]",
+    "parameters": [
+      "16.7 ms",
+      "1 ms",
+      "1ms",
+      "16.7ms",
+      "60 Hz",
+      "16.6 ms",
+      "100 Hz",
+      "10 ms"
+    ],
+    "sources": [
+      {
+        "id": "S44",
+        "title": "Motion Blur Reduction (ULMB, LightBoost, etc)",
+        "url": "http://www.blurbusters.com/faq/motion-blur-reduction/"
+      },
+      {
+        "id": "S45",
+        "title": "G-SYNC 101: Input Lag & Optimal Settings",
+        "url": "http://www.blurbusters.com/gsync/gsync101-input-lag/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-22",
+    "title": "BenQ XL2720Z strobe crosstalk drawn differently at different heights of the screen",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "annotated photograph",
+    "claim": "Blur Busters describes \"strobe crosstalk — a double image effect\" when blur reduction is on, from \"LCD GtG response limitation and the timing.\" [S44] The article points to a figure of how that double image changes in \"different parts of the screen,\" a January 2014 image named xl2720z-strobe-crosstalk-described.jpg of the BenQ XL2720Z. [S44]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S44",
+        "title": "Motion Blur Reduction (ULMB, LightBoost, etc)",
+        "url": "http://www.blurbusters.com/faq/motion-blur-reduction/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-23",
+    "title": "D. J. Anderson’s variable-frequency red-LED photostimulation report",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "Clinical device protocol",
+    "claim": "The citation is D. J. Anderson, “The Treatment of Migraine with Variable Frequency Photo-Stimulation,” Headache, March 1989, pages 154–155. The Czech text specifies stimulation glasses using red diodes and a variable stimulation frequency [S32].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S32",
+        "title": "Vědecké výzkumy - Galaxy",
+        "url": "https://www.psychowalkman.cz/vedecke-vyzkumy/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-32",
+    "title": "240 Hz panel paints each frame in 1/240 second even when the picture updates slower",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "forum thread",
+    "claim": "The reply corrects the idea that G-SYNC needs 240 fps. Scan-out still runs at maximum scan velocity, 1/240 sec, whatever the current variable refresh rate is, including when the source is only putting out 50 fps or 100 fps. It points at three Blur Busters pieces for the timing: G-SYNC Preview #1, G-SYNC Preview #2, and 240Hz GSYNC Lag Tests, plus a TestUFO G-SYNC simulation. [S40]",
+    "parameters": [
+      "240 Hz",
+      "240Hz"
+    ],
+    "sources": [
+      {
+        "id": "S40",
+        "title": "120hz CRT vs. 240hz TN panel",
+        "url": "https://forums.blurbusters.com/viewtopic.php?t=3703"
+      }
+    ]
+  },
+  {
+    "id": "pulse-33",
+    "title": "Moving Picture Response Time, Information Display, October 2005",
+    "method": "Light timing",
+    "delivery": "Display / external hardware",
+    "document": "research.md",
+    "evidence": "magazine article",
+    "claim": "The blur-reduction page links \"Moving Picture Response Time\" in the Information Display archive for October 2005, at informationdisplay.org/IDArchive/2005/October/MovingPictureResponseTimeandPerceivedMotion.aspx. [S44] The article text around that link uses MPRT as the motion-blur number and GtG as a different one. [S44]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S44",
+        "title": "Motion Blur Reduction (ULMB, LightBoost, etc)",
+        "url": "http://www.blurbusters.com/faq/motion-blur-reduction/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-6",
+    "title": "\"Visions I\": a seven-program light-and-sound menu built around intent, not frequency band",
+    "method": "Historical audiovisual composition",
+    "delivery": "Audio / light",
+    "document": "research.md",
+    "evidence": "disc / preset list",
+    "claim": "Visions I is a 1h12m55s AudioStrobe disc credited to David Eastoe, Peter Smith, Nomen Prey, Daniel de Rosa and Andamon [S9]. The Russian listing names seven \"светомузыкальных программ\" (light-and-music programs): Enjoy and Relax; Concentrate; Inner Visualization; Energy; Deep Insights; Open Your Mind; Dreams [S9]. Doubling Scenario is listed as Mathias Graf's keyboard accompaniment to Tamas Lab fractal compositions, described as a \"bridge between Science and Art\" [S9].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S9",
+        "title": "(AudioStrobe) Комплект AudioStrobe дисков - 1979",
+        "url": "https://rutracker.org/forum/viewtopic.php?t=1432352"
+      }
+    ]
+  },
+  {
+    "id": "pulse-15",
+    "title": "Xcel585 II’s 50 programs and Dreamer’s 40 identify sizeable recoverable preset banks",
+    "method": "Historical audiovisual composition",
+    "delivery": "Audio / light",
+    "document": "research.md",
+    "evidence": "device preset catalogues",
+    "claim": "The model list gives Xcel585 II 50 programs, Dreamer 40, Dreamer 5 six, Mindspa 2006 12 and Mindspa 2010 18. It also distinguishes Sportslink with 12 programs from a Sportslink manual without programs, and lists Voyager Galaxy with 12 and Esprit I with six [S12].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S12",
+        "title": "Návody - Psychowalkman",
+        "url": "https://www.galaxy.cz/navody/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-16",
+    "title": "Inner Pulse, MindDrive and McSquare: obscure AVS units with retrievable Czech manuals",
+    "method": "Historical audiovisual composition",
+    "delivery": "Audio / light",
+    "document": "research.md",
+    "evidence": "devices and primary manuals",
+    "claim": "Galaxy’s Czech older-model list specifically names Inner Pulse, MindDrive and McSquare. It says manuals for all its former AVS models are retained—older ones as PDFs, Word files or scans—and gives kancelar@galaxy.cz for requests; email delivery is free, while the stated eligibility condition is purchase from Galaxy or its partners [S12].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S12",
+        "title": "Návody - Psychowalkman",
+        "url": "https://www.galaxy.cz/navody/"
+      }
+    ]
+  },
+  {
+    "id": "pulse-25",
+    "title": "Mindmachine.ru sells a 'Multiphase Correlator – frequency generator' and a Schumann-resonance generator next to the light-and-sound gear",
+    "method": "Historical audiovisual composition",
+    "delivery": "Audio / light",
+    "document": "research.md",
+    "evidence": "device (vendor catalogue entries)",
+    "claim": "Among the devices on the mindmachine.ru menu are \"Мультифазовый коррелятор. Генератор частот\" (multiphase correlator, frequency generator), \"Генератор резонанса Шумана\" (Schumann resonance generator), a transcranial electrostimulation unit \"Доктор ТЭС-03\", the \"Палантир\" mask for meditation and 'alternative vision', and a section of lucid-dreaming devices [S20]. The same site's 'Disks and programs' section includes AudioStrobe discs [S20]. The gist comes from menu entries only, with no specifications.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S20",
+        "title": "Mindmachine.ru — лидер в разработке и продаже приборов для саморазвития",
+        "url": "http://mindmachine.ru/"
+      }
+    ]
+  },
+  {
+    "id": "osc-2",
+    "title": "ASSR artifact lore: carriers kept off multiples of the sampling rate, and low-frequency loud sound read as touch instead of hearing",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "side note in a technical summary",
+    "claim": "The page lists ways to avoid spurious steady-state responses: steep anti-aliasing filters, an A/D rate of 1250 Hz, carrier frequencies that are not multiples of the A/D rate, and inverting stimulus polarity by 180 degrees. It cites Small & Stapells 2004 for this. It also notes that insert earphones are used so that very loud (>100 dB HL), very low (<500 Hz) stimuli do not evoke a somatosensory response (Rance et al. 1998) instead of an auditory one. A 'spurious ASSR at 500 Hz' is shown as an example [S102].",
+    "parameters": [
+      "1250 Hz",
+      "500 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S102",
+        "title": "Auditory Steady-State Response (ASSR)",
+        "url": "https://bibingeorgieaudiologist.blogspot.com/2012/09/auditory-steady-state-response-assr_9696.html"
+      }
+    ]
+  },
+  {
+    "id": "osc-10",
+    "title": "ASSR audiology: mixed AM+FM modulation and multi-carrier stimuli, a hearing-test method nobody uses for entrainment",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "technique from clinical audiology (blog…",
+    "claim": "The auditory steady-state response is the brain's potential following the on/off or envelope modulation of a tone. Galambos's group first reported it as the '40 Hz auditory potential' in 1981. Stapells et al. (1984) found that stimuli modulated in amplitude and/or frequency (mixed modulation) with rates up to 100 Hz also worked. Clark et al. (1991) reported that adding frequency modulation to amplitude modulation can enhance the ASSR compared with AM alone [S102]. The page also describes multifrequency protocols run on commercial MASTER and Audera devices, and says typical stimuli are carriers (fc) modulated at varying depths [S102].",
+    "parameters": [
+      "40 Hz",
+      "100 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S102",
+        "title": "Auditory Steady-State Response (ASSR)",
+        "url": "https://bibingeorgieaudiologist.blogspot.com/2012/09/auditory-steady-state-response-assr_9696.html"
+      }
+    ]
+  },
+  {
+    "id": "osc-21",
+    "title": "Pulse-packet model in a Russian radio-hobby pulse generator page (pulses per packet, pause between packets, number of packets)",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "DIY circuit + online pulse-train calcula…",
+    "claim": "A 2012 radioskot.com post gives a 5 Hz–1 kHz square-pulse generator. It uses a 3-gate multivibrator on a K561LA7/CD4011 with a fourth gate as inverter, plus a one-shot built from gates 5 and 6 so the duty cycle is adjustable, and a KT315 emitter follower. It outputs ≥10 V at about 100 mA. Credited to 'bvz' [S70]. The same page carries an 'Online ГТИ' form with these fields: pulse width τ (ms), period T (ms), pulses per packet, pause between packets (ms), number of packets, start level, output format and loop [S70].",
+    "parameters": [
+      "5 Hz",
+      "1 kHz"
+    ],
+    "sources": [
+      {
+        "id": "S70",
+        "title": "Генератор прямоугольных импульсов",
+        "url": "https://radioskot.com/publ/raznoe/generator_prjamougolnykh_impulsov/18-1-0-513"
+      }
+    ]
+  },
+  {
+    "id": "osc-22",
+    "title": "Purcell & John 2010: the modulation transfer function, a swept-rate map of one person's ASSR, 65–120 Hz on a 500 Hz carrier",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "journal paper (Ear and Hearing, 2010)",
+    "claim": "Purcell and John (Western Ontario) hold a carrier fixed (they focused on 500 Hz) and sweep the modulation rate over time. The resulting 'modulation transfer function' shows response as a function of rate [S130]. They examine which rates give the maximum and minimum values, the means and ranges of ASSRs within each MTF, and test-retest repeatability. They note 'some rates may evoke larger responses than others' [S130].",
+    "parameters": [
+      "65–120 Hz",
+      "500 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S130",
+        "title": "Evaluating the Modulation Transfer Function of Auditory",
+        "url": "https://www.rotman-baycrest.on.ca/files/publicationmodule/@random45f5724eba2f8/00003446_201010000_00008.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-23",
+    "title": "Chirp stimuli built from cochlear travelling-wave delay, a 'new efficient' ASSR stimulus family",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "audiology stimulus method (reference tra…",
+    "claim": "The Hearing Review ASSR primer's reference list points to a chirp paper, 'Responses to chirp stimuli based on cochlear traveling wave delay' (J Acoust Soc Am, then 'in press') [S135]. It also cites Stürzebecher, Cebulla, Elberling & Berger 2006, 'New efficient stimuli for evoking frequency-specific auditory steady-state responses' (J Am Acad Audiol 17:448-461) [S135]. A third cited paper is Elberling, Cebulla & Stürzebecher, 'Simultaneous multiple stimulation of the ASSR' (ISAAR, Denmark, 2007) [S135]. Together these describe a modulated-pulse carrier whose components are time-staggered to match cochlear delay, with several such streams played at once.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S135",
+        "title": "Auditory Steady-State Response (ASSR): A Beginner’s Guide",
+        "url": "https://hearingreview.com/hearing-products/accessories/components/auditory-steady-state-response-assr-a-beginners-guide"
+      }
+    ]
+  },
+  {
+    "id": "osc-44",
+    "title": "Başar group, 1991: brain 'resonance' peaks at 5, 10, 20 and 40 Hz in cat and human, varying with modality and electrode site",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "journal abstract (Acta Otolaryngol Suppl…",
+    "claim": "Basar E, Basar-Eroglu C, Rahn E and Schurmann M studied evoked potentials by Fourier transform plus digital filtering, in 5 cats (auditory and visual cortex) and 12 humans (vertex and occipital). The preliminary results found resonances 'mainly in the 5, 10, 20 and 40 Hz frequency bands'. The resonance maxima depended on electrode site and stimulus modality (visual versus auditory) [S98]. The abstract sits in a 2000 collection titled 'Photic Stimulation and EEG: Selected Abstracts', hosted in the 'sublimen' folder of amadeux.net [S98].",
+    "parameters": [
+      "40 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S98",
+        "title": "Photic Stimulation and EEG: Selected Abstracts",
+        "url": "https://www.amadeux.net/sublimen/documenti/REF_photicstim.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-51",
+    "title": "cosmodelia's 2002 Dreamachine synth: lowered keyboard frequencies plus binaural",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "instrument project in an email",
+    "claim": "Same 16 July 2002 letter: after reading the booklet they stopped at a 'normal' synth and began one 'to use combined with dreamchine, lowering frequencies of a \"normal\" synth and with binaural sound.' They already had 'some results,' promised a first prototype before a ten-day leave, and wanted an instrument so 'zoners will be able to choose exact sound and rhythm they want,' not another finished piece of goal-made music. [S117]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S117",
+        "title": "Dreamachine experiments",
+        "url": "http://www.inter-zone.org/dmexp.html"
+      }
+    ]
+  },
+  {
+    "id": "osc-102",
+    "title": "Ray 2017 Saybrook dissertation: isochronic tones at the Schumann frequency for anxiety",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "doctoral dissertation (cited in an under…",
+    "claim": "The Inquiries Journal paper by David I.K. Moniz-Lewis (Sierra Nevada University Honors, with Nevada INBRE support) cites R. W. Ray (2017), 'Isochronic Tones in the Schumann Resonance Frequency for the Treatment of Anxiety: A Descriptive Exploratory Study', Saybrook University [S133]. The student paper itself tests isochronic tones for stress and auditory entrainment [S133].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S133",
+        "title": "Are Isochronic Tones Effective? The Impact of Isochronic Tones on Brainwave Entrainment an…",
+        "url": "http://www.inquiriesjournal.com/articles/1830/are-isochronic-tones-effective-the-impact-of-isochronic-tones-on-brainwave-entrainment-and-stress"
+      }
+    ]
+  },
+  {
+    "id": "osc-104",
+    "title": "Pluck & López-Águila 2019: theta binaural beats 'induced fear' with no effect on cognitive fluency",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "journal paper (reference trail)",
+    "claim": "Cited in the isochronic-tone paper's reference list: Pluck, G. & López-Águila, M. A. (2019), 'Induction of fear but no effects on cognitive fluency by theta frequency auditory binaural beat stimulation', Psychology & Neuroscience 12(1):53 [S133]. The same list also holds Padmanabhan et al. 2005, a randomised binaural-beat trial on pre-operative anxiety before day-case surgery under general anaesthesia (Anaesthesia 60(9):874-877) [S133].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S133",
+        "title": "Are Isochronic Tones Effective? The Impact of Isochronic Tones on Brainwave Entrainment an…",
+        "url": "http://www.inquiriesjournal.com/articles/1830/are-isochronic-tones-effective-the-impact-of-isochronic-tones-on-brainwave-entrainment-and-stress"
+      }
+    ]
+  },
+  {
+    "id": "osc-105",
+    "title": "Student Muse-2 study: 8 Hz isochronic tones inside a song, with alpha falling more with tones and stress unchanged",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "student paper / small experiment",
+    "claim": "An Inquiries Journal paper titled 'Intentional Sound Design' built an 8 Hz 'alpha' isochronic tone song in Ableton Live 10 Suite. It was played through Apple earbuds from a MacBook Pro, with EEG from a Muse 2 via the Muse Direct app on an iPhone 6s, and stress scored on the Emotional Stress Reaction Questionnaire [S146]. Stress change was 2.10 with tones versus 2.83 without (p = .509). Absolute alpha fell by −0.0616 with tones versus −0.0065 without (p = .020), the opposite of the hypothesis. Theta change was −0.0959 versus −0.0849 (p = .832). Readings were taken 'over 30 seconds' and reported in 'mV'. The tone and no-tone SoundCloud tracks are linked in the appendix [S146].",
+    "parameters": [
+      "8 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S146",
+        "title": "6526-1599506267",
+        "url": "http://www.inquiriesjournal.com/article-images/uid-6526-1599506267/1ed65f.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-107",
+    "title": "NeuralSync™: a commercial 'layered' audio system with sweeps, L/R movement, spatial modulation and a Rife 'MOR' line",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "commercial product / proprietary audio s…",
+    "claim": "The neuralsync.org reference page describes sessions built from 'engineered frequency structures, dynamic modulation and dimensional sound architecture', with 'sweeps, left-right channel movement and spatial modulation'. It adds 'subliminal layers' and a 'zero-point scalar field' embedded in the audio, delivered as uncompressed full-resolution WAV [S126]. A named layering scheme, '4-W.T.S.P.™', is excluded from a separate catalog of 'MOR (Mortal Oscillatory Rate)' sessions inspired by Royal Rife. Those use 'pure, direct frequencies', no music and 'no multi-layered entrainment' [S126]. Other sessions fold in Ho'oponopono and morphic resonance [S126]. This is a vendor's self-description, not a study.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S126",
+        "title": "What Is NeuralSync™ Neuro-Frequency Technology",
+        "url": "https://www.neuralsync.org/what-is-neuralsync/"
+      }
+    ]
+  },
+  {
+    "id": "osc-108",
+    "title": "NeuralSync's '4-W.T.S.P.' (4-Wave Tonal Synchronization Process): four simultaneous frequencies plus 'scalar' layers, from an Idaho originator",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "commercial audio system / press releases",
+    "claim": "The system overview describes 'quadruple-frequency entrainment operating simultaneously rather than sequentially', with audible and subliminal rhythmic layers, sweeps, channel crossing, and 'scalar wave augmentation'. A 2019 PRNewswire release names Tonya Kopp (Boise, Idaho) as originator. It says the process came 'after ten years of experimentation' and that mental-state 'signatures' are 'duplicated and recorded with the 4-W.T.S.P.™ technique' [S148][S149][S150]. A 2025 USAnews piece adds 'full-range frequency sweeps' and 'left-to-right channel crossing' [S152]. The overview insists on lossless files ('audio fidelity is considered a functional requirement'), headphones only, and 'no musical overlays that could interfere with waveform integrity' [S148]. The 'scalar wave / zero-point' framing is the vendor's own marketing language.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S148",
+        "title": "NeuralSync™ Neuro-Frequency Technology System Overview",
+        "url": "https://www.neuralsync.org/neuralsync-system-overview/"
+      },
+      {
+        "id": "S149",
+        "title": "NeuralSync™ Releases Scalar Wave Meditation Audio Collection",
+        "url": "https://www.prnewswire.com/news-releases/neuralsync-releases-scalar-wave-meditation-audio-collection-300937872.html"
+      },
+      {
+        "id": "S150",
+        "title": "NeuralSync™ Releases Scalar Wave Meditation Audio Collection",
+        "url": "https://www.biospace.com/neuralsync-releases-scalar-wave-meditation-audio-collection"
+      },
+      {
+        "id": "S152",
+        "title": "NeuralSync™ Introduces Advanced Sound Therapy Technology for Mental Wellness",
+        "url": "https://usanews.com/newsroom/neuralsync-introduces-advanced-sound-therapy-technology-for-mental-wellness"
+      }
+    ]
+  },
+  {
+    "id": "osc-109",
+    "title": "Pino-style 'Neuro-Upper' cited alongside gamma-binaural-beat creativity RCT and a dental-anxiety binaural-beat RCT in a single 2026 review",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "2026 narrative review",
+    "claim": "somatic-learning.com review by André Laubner (published 2026-02-27) collates 30+ studies on audio, visual and vibrotactile entrainment. Beyond the two named above, it cites: a dental-clinic binaural-beat RCT showing lower anxiety and pulse rate during procedures; a gamma-beat divergent-thinking study that boosted idea originality but not convergent thinking; and discusses light-pulse slow-wave-sleep delta entrainment as an emerging direction. [S66]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S66",
+        "title": "Brainwave Entrainment: What the Science Says — Somatic Therapy & Bodywork - André Laubner",
+        "url": "https://www.somatic-learning.com/new-blog/what-the-science-says-brainwave-entrainment-and-multisensory-stimulation"
+      }
+    ]
+  },
+  {
+    "id": "osc-12",
+    "title": "A synchronization switch at K≈1.596, paired with an order-parameter feedback variable",
+    "method": "Phase and oscillator networks",
+    "delivery": "Synthesis model",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "simulation parameter set and reference i…",
+    "claim": "A 31 May 2025 Japanese slide deck uses a standard-normal natural-frequency distribution and computes Kc=2/[πg(0)]≈1.596: its K=1.59 run does not align, while K=1.60 eventually does. [S23] A separate Julia implementation computes the complex centroid η=(1/N)Σexp(iθj) and plots r=|η| through time, with N=30, K=4.00, dt=0.01 and 2,000 steps in its listing. [S24] Together these supply an adaptive scheme: measure the virtual population's coherence r and sweep coupling K through the model's own threshold instead of merely ramping the audible or visible pulse rate.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S23",
+        "title": "蔵本モデルが解き明かす同期と相転移の秘密 〜拍手のリズムはなぜ揃うのか？〜",
+        "url": "https://speakerdeck.com/syotasasaki593876/zang-ben-moderugajie-kiming-kasurizumunomi-mi-pai-shou-norizumuhanazejian-unoka"
+      },
+      {
+        "id": "S24",
+        "title": "JuliaでKuramoto model",
+        "url": "https://qiita.com/STInverSpinel/items/11f0583345aaa912d620"
+      }
+    ]
+  },
+  {
+    "id": "osc-13",
+    "title": "A fixed anchor in a mobile-oscillator network: a four-page Japanese simulation paper",
+    "method": "Phase and oscillator networks",
+    "delivery": "Synthesis model",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "journal paper and synchronization topolo…",
+    "claim": "NTT Docomo's bibliography names 大島佑起, 藤原直哉, 合原一幸 and 安東弘泰 as authors of 「固定ノードを有するモバイル振動子ネットワークのシミュレーションによる検討」, 生産研究 68(3), 247–250, University of Tokyo Institute of Industrial Science, 2016. [S27] Read alongside the page's distance-coupled mobile model, its named fixed node suggests a precise stimulus topology: one stationary reference oscillator plus a population whose connectivity changes as agents move. Cymatyx could map the anchor to a weak steady pulse reference and let audiovisual oscillators enter and leave its influence instead of imposing one common frequency from the outset.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S27",
+        "title": "同期現象の数理モデルをPythonで実装してみた",
+        "url": "https://nttdocomo-developers.jp/entry/2024/12/08/090000_1"
+      }
+    ]
+  },
+  {
+    "id": "osc-14",
+    "title": "Proximity-switched coupling: mobile oscillators interact only within an adjustable range",
+    "method": "Phase and oscillator networks",
+    "delivery": "Synthesis model",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "paper lead plus executable Python and an…",
+    "claim": "An NTT Docomo R&D engineer identified as 武田 published Python on 8 December 2024 in which pairwise distances are thresholded with `dist_mat <= interaction_range`, self-coupling is removed, and only selected neighbors enter the sine coupling term. The article cites N. Fujiwara, J. Kurths and A. Díaz-Guilera, ‘Synchronization in networks of mobile oscillators,’ Physical Review E 83(2), 025101 (2011). [S27] Takeda works on Docomo's MetaMe metacommunication service and states an aim to recreate these models in virtual space to create new interactive experiences. [S27]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S27",
+        "title": "同期現象の数理モデルをPythonで実装してみた",
+        "url": "https://nttdocomo-developers.jp/entry/2024/12/08/090000_1"
+      }
+    ]
+  },
+  {
+    "id": "osc-15",
+    "title": "A metapopulation “link ratio” moves communities between anti-phase and strict synchrony",
+    "method": "Phase and oscillator networks",
+    "delivery": "Synthesis model",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "2003 paper identified through technical…",
+    "claim": "Notes on He and Stone (2003) describe a link ratio based on inter-population versus intra-population connections: low values tend toward anti-phase synchronization, while high values produce strict synchronization. Their phase-difference order parameter is near 0 for in-phase behavior and π for anti-phase behavior; the notes also point to Pikovsky, Rosenblum and Kurths (2003) for deriving phase from ordered maxima of a time series [S12].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S90",
+        "title": "Notes on He and Stone 2003",
+        "url": "https://notebook.madsenlab.org/project:coarse%20grained%20model/reading%20notes/2011/01/11/he-and-stone.html"
+      },
+      {
+        "id": "S12",
+        "title": "Электросон ЭС-10-5 - аппарат для лечения бессонницы \\| Купить",
+        "url": "https://www.lidermed-ru.com/products/apparat-elektroson-es-10-5"
+      }
+    ]
+  },
+  {
+    "id": "osc-16",
+    "title": "Forced synchronization of both periodic and aperiodic thermoacoustic oscillations",
+    "method": "Phase and oscillator networks",
+    "delivery": "Synthesis model",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "journal paper",
+    "claim": "Karthik Kashinath, Larry K. B. Li and Matthew P. Juniper published “Forced synchronization of periodic and aperiodic thermoacoustic oscillations: lock-in, bifurcations and open-loop control,” Journal of Fluid Mechanics 838, 690–714 (2018), DOI 10.1017/jfm.2017.879 [S12]. Its stated scope includes aperiodic oscillations, lock-in, bifurcations and open-loop control rather than only periodic frequency following.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S92",
+        "title": "Lawrence Berkeley National Laboratory",
+        "url": "https://escholarship.org/content/qt68x0r923/qt68x0r923.pdf?t=p7pa1c"
+      },
+      {
+        "id": "S12",
+        "title": "Электросон ЭС-10-5 - аппарат для лечения бессонницы \\| Купить",
+        "url": "https://www.lidermed-ru.com/products/apparat-elektroson-es-10-5"
+      }
+    ]
+  },
+  {
+    "id": "osc-67",
+    "title": "Quantum Kuramoto papers introduce heat-bath noise and mutual-locking variants",
+    "method": "Phase and oscillator networks",
+    "delivery": "Synthesis model",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "personal study note identifying three pr…",
+    "claim": "A 2026 study note points to Delmonte et al. (2023), arXiv:2306.09956, where a quantum Kuramoto extension couples oscillators to heat baths and reports that quantum fluctuations hinder but do not completely remove synchronization. It also identifies Roulet & Bruder (2018), arXiv:1806.09878, on two spin-1 self-sustained oscillators and synchronization-associated entanglement, and Manju et al. (2023), arXiv:2305.02862, on two mechanical oscillators in which entanglement is described as sufficient but not necessary for synchronization. [S26] For a classical software instrument, the unusual transferable structures are adjustable bath-like noise, mutual rather than externally forced locking, and regimes where collective behavior changes abruptly.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S26",
+        "title": "勉強ノート：量子同期・蔵本モデル・もつれ",
+        "url": "https://note.com/loyal_kalmia8068/n/n68b0199018e6"
+      }
+    ]
+  },
+  {
+    "id": "osc-24",
+    "title": "Automated ASSR response detection as a template for a closed-loop 'did it lock?' test, with its repeated-testing statistics paper",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "conference paper / audiology method",
+    "claim": "Elberling, Cebulla and Stürzebecher (ISAAR 2007) played four one-octave-band chirps (500, 1,000, 2,000, 4,000 Hz) to both ears at once (eight stimuli) at about 90/s. Responses were 'detected automatically (error rate 5%)' [S154]. Their reference list includes 'Automated auditory response detection: Statistical problems with repeated testing' (Stürzebecher, Cebulla, Elberling 2005, Int J Audiol 44) [S154]. The 2009 Hearing Review overview describes an Interacoustics 'Eclipse' system running two full-spectrum detection engines at once, with real-time control of frequency and loudness during the test [S147].",
+    "parameters": [
+      "000 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S154",
+        "title": "Simultaneous multiple stimulation of the auditory steady-state response (ASSR)",
+        "url": "https://proceedings.isaar.eu/index.php/isaarproc/article/view/2007-19"
+      },
+      {
+        "id": "S147",
+        "title": "Developments in Auditory Steady-State Responses (ASSR): 2009",
+        "url": "https://hearingreview.com/hearing-products/implants-bone-conduction/cochlear-implants/developments-in-auditory-steady-state-responses-assr-2009"
+      }
+    ]
+  },
+  {
+    "id": "osc-25",
+    "title": "Harmonic and subharmonic photic driving with explicit unstable-rhythm threshold",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "clinical EEG textbook passage",
+    "claim": "Russian-language EEG literature describes rhythm-assimilation (РУР / usvoenie ritma) variants at 2–35 Hz: alongside the fundamental, first- and second-order harmonics (f × 2, f × 3) and subharmonics (f / 2, f / 3). Persistence is graded: stable assimilation lasting the whole stimulation run, versus unstable assimilation that desynchronises after roughly 30% of the run, taken as a marker of cortical exhaustion. Exaltation of the driven rhythm is flagged when amplitude exceeds the resting background.",
+    "parameters": [
+      "2–35 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S39",
+        "title": "Реакция усвоения ритма",
+        "url": "https://cmi.to/%d1%8d%d1%8d%d0%b3/%d1%84%d1%83%d0%bd%d0%ba%d1%86%d0%b8%d0%be%d0%bd%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d0%bf%d1%80%d0%be%d0%b1%d1%8b-%d1%8d%d1%8d%d0%b3/%d1%80%d0%b8%d1%82%d0%bc%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b0%d1%8f-%d1%84%d0%be%d1%82%d0%be%d1%81%d1%82%d0%b8%d0%bc%d1%83%d0%bb%d1%8f%d1%86%d0%b8%d1%8f/%d1%80%d0%b5%d0%b0%d0%ba%d1%86%d0%b8%d1%8f-%d1%83%d1%81%d0%b2%d0%be%d0%b5%d0%bd%d0%b8%d1%8f-%d1%80%d0%b8%d1%82%d0%bc%d0%b0/"
+      }
+    ]
+  },
+  {
+    "id": "osc-26",
+    "title": "Rio de Janeiro photic-driving 'profile': building an amplitude spectrum by stepping flash rate through 11 fixed frequencies",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "journal paper (Braz J Med Biol Res 34(12…",
+    "claim": "Lazarev, Simpson, Schubsky and de Azevedo gave 15 normal subjects aged 9-17 flashes at 3, 4, 5, 6, 8, 10, 12, 15, 18, 21 and 24 Hz, 20-30 s each, with eyes closed. They joined the EEG amplitudes at the stimulation frequencies into a 'profile', 'equivalent to an amplitude spectrum', to reveal 'latent bioelectrical oscillators'. Driving was demonstrable in 70-100% of cases, strongest at the frequency nearest the resting alpha peak. A secondary maximum fell in the theta band, and in 10 subjects it exceeded half the alpha peak [S97]. The authors also analysed the harmonic content of the responses and the relation to the resting state [S97].",
+    "parameters": [
+      "24 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S97",
+        "title": "Photic driving in the electroencephalogram of children and adolescents: harmonic structure…",
+        "url": "https://www.scielo.br/j/bjmbr/a/yt9gyrjqLwGZRkrswnC6Wgq/?lang=en"
+      }
+    ]
+  },
+  {
+    "id": "osc-27",
+    "title": "Fedotchev's 1997 MSU doctoral autoreferat: patient-specific 'resonance' tuning and the dynamics of CNS adaptation to rhythmic stimulation",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "thesis summary (Russian doctoral autoref…",
+    "claim": "A. I. Fedotchev, 'Резонансные явления в ЭЭГ человека и адаптация ЦНС к ритмической стимуляции', Moscow State University biology faculty, 1997, work done at the Institute of Cell Biophysics RAS [S14]. It says most publications ignore how the CNS adapts during stimulation 'из-за отсутствия динамических средств анализа' (for lack of dynamic analysis tools). It also says treatments with rhythmic stimuli often under-perform because stimulation parameters do not match the patient's own resonance properties [S14]. It claims marked effects appear at 'certain frequency, amplitude and timing parameters' of stimulation, and cites a long Soviet and foreign lineage: Livanov 1944, Walter & Walter 1949, Bekhtereva & Usov 1960, Izanak & Guselnikov 1984, Danilova 1985, Ilyanok 1996 [S14].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S14",
+        "title": "Резонансные явления в ЭЭГ человека и адаптация ЦНС к ритмической стимуляции + \"",
+        "url": "https://earthpapers.net/rezonansnye-yavleniya-v-eeg-cheloveka-i-adaptatsiya-tsns-k-ritmicheskoy-stimulyatsii"
+      }
+    ]
+  },
+  {
+    "id": "osc-29",
+    "title": "Fedotchev's citation trail to non-visual rhythmic modalities: vibration, infrasound, laser and pulsed EM fields",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "bibliography lead (set of Soviet/Russian…",
+    "claim": "The autoreferat lists rhythmic modalities used therapeutically beyond flicker. These are vibration (Креймер 1988), infrasound (Илюхина и др. 1994), laser radiation (Зуфрин и др. 1990), pulsed electromagnetic fields (Chokroverty et al. 1995) and photostimulation (Смирнов и др. 1989; Ильянок 1996; Шевелев и др. 1996) [S14]. It also names Жадин 1984 and Каминская 1989 among sources on EEG responses to low-frequency sensory input [S14].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S14",
+        "title": "Резонансные явления в ЭЭГ человека и адаптация ЦНС к ритмической стимуляции + \"",
+        "url": "https://earthpapers.net/rezonansnye-yavleniya-v-eeg-cheloveka-i-adaptatsiya-tsns-k-ritmicheskoy-stimulyatsii"
+      }
+    ]
+  },
+  {
+    "id": "osc-30",
+    "title": "Fedotchev group: EEG oscillators → music-like signals + rhythmic photic drive, double-feedback outperforms single (stm-journal 2019)",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "clinical pilot paper",
+    "claim": "16 stressed volunteers received either music-only biofeedback (EEG oscillators mapped to musical parameters), or that same audio plus a second feedback channel of rhythmic light flashes gated by summed EEG. The double (audio+visual) feedback arm produced a statistically significant rise in alpha power over baseline and positive subjective shifts; the authors credit 'integrative, adaptation and resonance mechanisms of the CNS'. The Russian-language paper spells out the audio parameter mapping (which EEG bands feed which musical attributes) and gives the photic driver as rhythmic light driven by summed EEG. [S65]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S65",
+        "title": "Нейроинтерфейс с двойной обратной связью от ЭЭГ в коррекции ...",
+        "url": "https://www.stm-journal.ru/ru/numbers/2019/1/1511/html"
+      }
+    ]
+  },
+  {
+    "id": "osc-31",
+    "title": "Fedotchev group's closed loop that turns a patient's own EEG oscillators into 'music-like signals'",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "experiment / paper series",
+    "claim": "The reference list of the 2022 post-COVID paper by Polevaya, Parin, Zemlyanaya and Fedotchev names a line of EEG-to-sound work. It starts with 'Transformation of Patient's EEG Oscillators into Music-like Signals for Correction of Stress-Induced Functional States' (Sovremennye tehnologii v medicine 8(1), 93–98, 2016). It continues with 'EEG-based musical neurointerfaces in the correction of stress-induced states' (Brain-Computer Interfaces 9(1), 1–6, 2022) [S60]. A related 2019 paper, 'Complex feedback from the biopotentials of the brain and heart in the correction of stress-induced states' (Zh. Vyssh. Nerv. Deyat. 69(2):187–193), pairs brain and heart signals in one loop [S68]. The post-COVID paper itself combines 'resonance scanning' with 'EEG-guided adaptive neurostimulation' [S60].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S60",
+        "title": "Opera Med Physiol. 2022. Vol. 9 (2) \\| 103",
+        "url": "https://cogni-nn.ru/report_2024/11%20DYNAMICS%20OF%20EEG%20REACTIONS.pdf"
+      },
+      {
+        "id": "S68",
+        "title": "Dynamics and Neuroscience",
+        "url": "https://andjournal.sgu.ru/sites/andjournal.sgu.ru/files/text-pdf/en/2024/12/and_2024_4_nuidel_et-al_en.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-32",
+    "title": "Nuidel et al. 2024: thalamocortical-module model for steering neuroplasticity in light-stimulation neurofeedback",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "paper (Izvestiya VUZ. Applied Nonlinear…",
+    "claim": "Authors Nuidel, Kolosov, Permyakov, Egorov, Polevaya and Yakhno (IAP RAS and Lobachevsky University, Nizhny Novgorod) apply a model of interaction between thalamocortical modules to 'control brain neuroplasticity'. It is paired with neurofeedback experiments built on 'light stimulation of the eyes with m…' (the abstract is cut off in the capture) [S68]. The stated aim is that model runs with different parameters and external signals 'can be used in the development of new neurofeedback protocols'. Keywords include 'assessment of brain rhythm maturity'. DOI 10.18500/0869-6632-003109; funded by RSF grant 22-18-20075 [S68]. Its references include Kolosov, Nuidel and Yakhno 2016 on dynamic modes of an 'elementary thalamocortical cell' model, and Yakhno 1995 on hierarchies of neuron-like systems [S68].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S68",
+        "title": "Dynamics and Neuroscience",
+        "url": "https://andjournal.sgu.ru/sites/andjournal.sgu.ru/files/text-pdf/en/2024/12/and_2024_4_nuidel_et-al_en.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-33",
+    "title": "Zemlyanaya, Parin, Polevaya & Fedotchev 2024 review of closed-loop non-invasive stimulation, with a reference trail to 'closed-loop allostatic neurotechnology'",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "journal review (Opera Medica et Physiolo…",
+    "claim": "The review, 'Closed-loop methods of non-invasive brain stimulation in the diagnosis and correction of cognitive impairments', comes from Serbsky Center, Lobachevsky University and Pushchino authors [S110]. Its references include Fedotchev 2019 'Effects of photostimulation controlled by human EEG' (Biophysics 64(2) 358–361) and a Fedotchev 2022 paper titled 'Closed-loop adaptive neu…' (truncated) [S110]. They also include a closed-loop TMS-EEG study with occipital alpha phase synchronised (J Neural Eng 19(5) 056027) and Ketz et al. 2018 on closed-loop slow-wave tACS (J Neurosci 38(33)) [S110]. A cluster of Tegeler/Shaltout papers (2017, 2018, 2023) uses the label 'closed-loop allostatic neurotechnology', including a Cereset insomnia RCT [S110].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S110",
+        "title": "104 \\| doi: 10.24412/2500-2295-2024-4-104-110",
+        "url": "https://operamedphys.org/system/tdf/pdf/11_%D0%A4%D0%B5%D0%B4%D0%BE%D1%82%D1%87%D0%B5%D0%B2_104-110.pdf?file=1&type=node&id=687&force="
+      }
+    ]
+  },
+  {
+    "id": "osc-35",
+    "title": "Ossadtchi 2017: alpha-spindle incidence changed, duration and amplitude did not",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "experiment",
+    "claim": "Smetanin's 2021 dissertation summary cites A. Ossadtchi, T. Shamaeva, E. Okorokova, V. Moiseeva and M. Lebedev, Scientific Reports, 2017, under the title 'Neurofeedback learning modifies the incidence rate of alpha spindles, but not their duration and amplitude.' That is the whole result as printed on this page; the paper itself is not opened here.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S160",
+        "title": "National Research University Higher School of Economics",
+        "url": "https://www.hse.ru/data/2021/06/29/1429999409/%D0%A1%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%B8%D0%BD_summary.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-36",
+    "title": "Two 2020 Journal of Neural Engineering papers on real-time phase and low-latency rhythm power",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "thesis",
+    "claim": "The same HSE summary (Nikolai Smetanin, supervisor Alexei Ossadtchi, Centre for Bioelectric Interfaces, Moscow, 2021) lists 'Estimation of phase in EEG rhythms for real-time applications,' Journal of Neural Engineering 17(3):034002, June 2020; the author line on the page is cut off at 'jda.' The next fully named item is Nikolai Smetanin, Anastasia Belinskaya, Mikhail Lebedev and Alexei Ossadtchi, 'Digital filters for low-latency quantification of brain rhythms in real time,' Journal of Neural Engineering 17(4):046022, August 2020. A 2017 companion talk is also named: N. Smetanin and A. Ossadtchi, 'Express estimation of brain rhythm power for low-latency neurofeedback,' First Biannual Neuroadaptive Technology Conference.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S160",
+        "title": "National Research University Higher School of Economics",
+        "url": "https://www.hse.ru/data/2021/06/29/1429999409/%D0%A1%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%B8%D0%BD_summary.pdf"
+      },
+      {
+        "id": "S162",
+        "title": "NFBLab—A Versatile Software for Neurofeedback and Brain-Computer Interface Research",
+        "url": "https://www.frontiersin.org/journals/neuroinformatics/articles/10.3389/fninf.2018.00100/pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-39",
+    "title": "HIRREM (High-resolution, relational, resonance-based electroencephalic mirroring) — open-loop audio brainwave mirroring with closed-loop-like design",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "clinical pilot trial",
+    "claim": "HIRREM plays back, in real time, the subject's own EEG translated into audible tones through nonlinear mapping. 18 military personnel with PTSD received ~18 sessions; ISI (Insomnia Severity Index), PCL (PTSD Checklist) and HADS (Hospital Anxiety and Depression Scale) scores dropped significantly and the gains held at 6 weeks. HRV and baroreflex sensitivity also improved. Reference: (Tegeler et al.) 'Military Medical Research, 4, 24', doi:10.1186/s40779-017-0137-9. [S66]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S66",
+        "title": "Brainwave Entrainment: What the Science Says — Somatic Therapy & Bodywork - André Laubner",
+        "url": "https://www.somatic-learning.com/new-blog/what-the-science-says-brainwave-entrainment-and-multisensory-stimulation"
+      }
+    ]
+  },
+  {
+    "id": "osc-40",
+    "title": "Pino et al. 2021 closed-loop AVE for depression/anxiety: flickering lights + music steered by EEG, beta coherence and theta modulation track clinical gains",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "RCT (randomised controlled trial)",
+    "claim": "15 patients with anxiety/depression randomised to a closed-loop audio-visual BCI called Neuro-Upper: the participant's EEG is decoded in real time and drives both a flickering-light field and musical playback. The active arm showed significant HAM-D (Hamilton Depression Rating Scale) drops and cognitive gains; controls did not. Increases in beta coherence and theta modulation correlated with the clinical improvement. Acta BioMed 92(6):e2021408, doi:10.23750/abm.v92i6.12089. [S66]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S66",
+        "title": "Brainwave Entrainment: What the Science Says — Somatic Therapy & Bodywork - André Laubner",
+        "url": "https://www.somatic-learning.com/new-blog/what-the-science-says-brainwave-entrainment-and-multisensory-stimulation"
+      }
+    ]
+  },
+  {
+    "id": "osc-42",
+    "title": "Oralhan & Tokmakçı 2016: SSVEP (steady-state visual evoked potential) flicker ITR (information transfer rate) up 16.1 % by varying duty cycle AND brightness in…",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "experimental SSVEP-BCI paper",
+    "claim": "16 flickering stimuli on an LCD at 15 Hz, three duty cycles (40 / 50 / 60 %) crossed with a brightness-modulation envelope. CCA (canonical correlation analysis) for channel/frequency selection. Best ITR = 32.89 bpm (bits per minute — standard BCI throughput unit) at 40 % duty cycle with the brightness-tuning wave, vs 28.32 bpm for the standard 50 % square wave. Accuracy 92.54 %. IETE Journal of Research, doi:10.1080/03772063.2016.1176543. [S67]",
+    "parameters": [
+      "15 Hz",
+      "32.89 bpm",
+      "28.32 bpm"
+    ],
+    "sources": [
+      {
+        "id": "S67",
+        "title": "Article_2013_1_4_03",
+        "url": "https://ijamec.org/index.php/ijamec/article/download/156/134/366"
+      }
+    ]
+  },
+  {
+    "id": "osc-43",
+    "title": "Prestimulus alpha amplitude versus visual evoked potential: an exponential, not linear, relationship (Brandt & Jansen 1991)",
+    "method": "Rhythmic feedback",
+    "delivery": "External EEG / measurement",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "journal abstract (Int J Neurosci 61(3-4)…",
+    "claim": "Brandt ME and Jansen BH took the RMS amplitude of the alpha band in the 1 s before a stimulus and related it to the amplitude of the visual evoked potential. They report an exponential relationship, 'rather than the linear relationship reported by Balsar' [S98]. The abstract is cut off in the excerpt.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S98",
+        "title": "Photic Stimulation and EEG: Selected Abstracts",
+        "url": "https://www.amadeux.net/sublimen/documenti/REF_photicstim.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-45",
+    "title": "Bressloff and Cowan's cortical-instability model turns hallucination geometry into a visual-pattern generator",
+    "method": "Perception and geometry",
+    "delivery": "Visual",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "Computational neuroscience paper",
+    "claim": "Paul C. Bressloff, Jack D. Cowan, Martin Golubitsky, Peter J. Thomas and Matthew C. Wiener published 「What Geometric Visual Hallucinations Tell Us about the Visual Cortex」 in Neural Computation 14(3), March 2002, beginning on p.473, DOI 10.1162/089976602317250861. The abstract states that patterns arising when V1's spatially uniform resting state becomes unstable correspond to form constants after transformation to the visual field with the retino-cortical map. The patterns are sensitive to lateral connectivity, and the authors relate the mechanisms to processing edges, contours, surfaces and textures [S140].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S140",
+        "title": "What Geometric Visual Hallucinations Tell Us about the Visual Cortex",
+        "url": "https://direct.mit.edu/neco/article-abstract/14/3/473/6598/What-Geometric-Visual-Hallucinations-Tell-Us-about"
+      }
+    ]
+  },
+  {
+    "id": "osc-46",
+    "title": "Reshanna Reeder's interactive predictive perception model for hallucination likelihood",
+    "method": "Perception and geometry",
+    "delivery": "Visual",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "interactive model / published paper",
+    "claim": "Reeder's 'divergent predictive perception model' uses sliders for high-level priors (H), low-level priors (L), sensory input confidence (S), and mental imagery ability (M) to display likelihoods of simple vs complex divergent experiences during ganzflicker or psychedelics. It was published open access in Neuroscience of Consciousness (2024) [S124].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S124",
+        "title": "INTERACTIVE MODEL",
+        "url": "https://www.reshannereeder.com/interactive-model"
+      }
+    ]
+  },
+  {
+    "id": "osc-47",
+    "title": "Ganzflicker: uniform full-field flicker with high probability of vivid pseudo-hallucinations in imagers",
+    "method": "Perception and geometry",
+    "delivery": "Visual",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "protocol and interactive demo",
+    "claim": "Reeder's site links to a Ganzflicker exhibit and an interactive model [S81]. Her 2021 paper by Königsmark et al. found 'high probability of seeing vivid and complex pseudo-hallucinations with imagery but not aphantasia' [S83]. Ganzflicker uses a uniform flickering field rather than patterned images, and Reeder's work shows strong individual differences linked to visual imagery vividness.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S81",
+        "title": "Reshanne Reeder \\| Cognitive Neuroscience - Psychology - UoL \\| United Kingdom",
+        "url": "https://www.reshannereeder.com/"
+      },
+      {
+        "id": "S83",
+        "title": "PUBLICATIONS \\| Reshanne Reeder \\| UK",
+        "url": "https://www.reshannereeder.com/copy-of-publications"
+      }
+    ]
+  },
+  {
+    "id": "osc-48",
+    "title": "Preprint: Content analysis of induced hallucinations reveals hidden structure of individual differences in visual imagery",
+    "method": "Perception and geometry",
+    "delivery": "Visual",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "preprint",
+    "claim": "S83 lists Chkhaidze, Reeder, Gag, Kiyonaga, & Coulson (preprint) 'Beyond vividness: Content analysis of induced hallucinations reveals the hidden structure of individual differences in visual imagery' on arXiv:2507.09011 [S83]. This preprint likely uses content analysis on Ganzflicker reports to identify specific visual features that vary with imagery ability.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S83",
+        "title": "PUBLICATIONS \\| Reshanne Reeder \\| UK",
+        "url": "https://www.reshannereeder.com/copy-of-publications"
+      }
+    ]
+  },
+  {
+    "id": "osc-49",
+    "title": "MOSAIC dataset: 898 sentences from 407 Dreamachine open reports, labelled into 12 experiential topics",
+    "method": "Perception and geometry",
+    "delivery": "Visual",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "dataset and analysis tool",
+    "claim": "S80 describes MOSAIC, which used BERTopic and Llama-3-8b on 898 sentences extracted from 407 open subjective reports from the 2022 Dreamachine programme. Topic counts include Visual Perception of Kaleidoscopic Patterns and Colours (n=191) and Out-of-Body Experiences and Cosmic Dream-Like Consciousness (n=125); a full distribution is in Table 4 [S80]. Code and app are publicly available via GitHub and HuggingFace [S80].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S80",
+        "title": "Mapping of Subjective Accounts into Interpreted Clusters (MOSAIC): Topic Modelling and LLM…",
+        "url": "https://academic.oup.com/nc/article/2026/1/niag008/8626328"
+      }
+    ]
+  },
+  {
+    "id": "osc-113",
+    "title": "Alpha flicker entrained only by temporally regular trains, not by matched-energy irregular ones",
+    "method": "Perception and geometry",
+    "delivery": "Visual",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "primary research paper, Frontiers in Hum…",
+    "claim": "Notbohm & Herrmann (2016) compared regular versus irregular flicker trains matched for total light energy and showed that alpha-band EEG entrainment (8–13 Hz) requires temporal regularity; irregular trains at the same mean energy failed to drive oscillations. Intensities tested were 118 cd/m² and 262 cd/m². The paper cites Pikovsky, Rosenblum & Kurths' 2003 Cambridge monograph on synchronization and Roberts & Robinson's 2012 quantitative neural-field model.",
+    "parameters": [
+      "8–13 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S56",
+        "title": "Flicker Regularity Is Crucial for Entrainment of Alpha Oscillations",
+        "url": "http://oops.uni-oldenburg.de/3258/1/2016-51_herrmann_article_fnhum-10-00503.pdf"
+      }
+    ]
+  },
+  {
+    "id": "osc-1",
+    "title": "SpectraStrobe four-carrier map with a 180-degree reference",
+    "method": "Multimodal and tactile",
+    "delivery": "External hardware",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "software light-control protocol",
+    "claim": "Scott Hendrickson of MindPlace, on the Audacity Mind Machine Suite page (first commits 11 May 2015; GPLv2 pieces by Steve Daulton and David Sky), writes AudioStrobe as one 19.2 kHz signal for two colors. SpectraStrobe is 18.7 kHz red, 19.2 kHz green, 19.7 kHz blue, plus an 18.2 kHz reference sine 'modulated by a pulse wave at 10hz per channel with the second channel being 180 degrees out of phase.' He says the easy way to build that reference is 'an autopan set to a square wave at 20hz.' [S116]",
+    "parameters": [
+      "19.2 kHz",
+      "18.7 kHz",
+      "19.7 kHz",
+      "18.2 kHz",
+      "10hz",
+      "20hz"
+    ],
+    "sources": [
+      {
+        "id": "S116",
+        "title": "GitHub - scottosx/Audacity-Mind-Machine-Suite: Plugins for creating Light and Sound Medita…",
+        "url": "https://github.com/scottosx/Audacity-Mind-Machine-Suite"
+      }
+    ]
+  },
+  {
+    "id": "osc-18",
+    "title": "Soviet electrosleep ES-10-5: seven-step frequency ladder with a fixed 0.5 ms rectangular pulse",
+    "method": "Multimodal and tactile",
+    "delivery": "External hardware",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "device (current Russian clinical electro…",
+    "claim": "The ЭС-10-5 'Электросон' produces rectangular current pulses at 5, 10, 20, 40, 80, 100 and 160 Hz. Pulse duration is a fixed 0.5 ms and frequency-setting error is ±20%. Electrodes sit in a mask over the orbits and occiput, and it can run up to 8 hours. It sells for 66,100 ₽ (page updated 28-01-2026) [S12].",
+    "parameters": [
+      "0.5 ms",
+      "160 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S12",
+        "title": "Электросон ЭС-10-5 - аппарат для лечения бессонницы \\| Купить",
+        "url": "https://www.lidermed-ru.com/products/apparat-elektroson-es-10-5"
+      }
+    ]
+  },
+  {
+    "id": "osc-20",
+    "title": "Russian physiotherapy waveform taxonomy: kHz carriers with a 1–50 Hz envelope, alongside electrosleep's rectangular Leduc pulses",
+    "method": "Multimodal and tactile",
+    "delivery": "External hardware",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "reference article (clinic's explainer on…",
+    "claim": "The Lidermed article sorts pulsed currents by waveform: rectangular Leduc currents (0.1–4.0 ms pulses, assigned to 'электросон, электроанальгезия, миостимуляция'); triangular tetanizing currents (1–1.5 ms); exponential Lapicque currents (1–60 ms); and sinusoidal or half-sinusoidal currents with a 2–10 kHz carrier and a 1–50 Hz modulation frequency [S103]. It also lists the method families diadynamic (ДДТ), amplipulse (СМТ), electrosleep, interferential therapy (интерференцтерапия), fluctuarization and short-pulse electroanalgesia [S103]. Diadynamic therapy uses 'alternating series of pulses' of half-sinusoid current [S103]. The page prints the Leduc rate as '1–160 кГц', which looks like a unit slip.",
+    "parameters": [
+      "1–50 Hz",
+      "0.1–4.0 ms",
+      "1–1.5 ms",
+      "1–60 ms",
+      "2–10 kHz"
+    ],
+    "sources": [
+      {
+        "id": "S103",
+        "title": "Аппараты низкочастотные физиотерапевтические купить в СПб-\"Лидермед\"",
+        "url": "https://www.lidermed-ru.com/news/elektrolechenie-impulsnim-tokom-nizkoy-chastoty"
+      },
+      {
+        "id": "S104",
+        "title": "Литература по медтехнике - физиотерапия",
+        "url": "https://www.mtandit.ru/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BE%D1%82%D0%B5%D1%80%D0%B0%D0%BF%D0%B8%D1%8F-1/"
+      }
+    ]
+  },
+  {
+    "id": "osc-92",
+    "title": "Gamma flicker protocol with simultaneous 40 Hz light + 40 Hz click + 40 Hz tactile via customised DAVID device",
+    "method": "Multimodal and tactile",
+    "delivery": "External hardware",
+    "document": "murmur-20261129-0039-r60f.md",
+    "evidence": "registered clinical protocol, NCT0418883…",
+    "claim": "Active protocol at clinicaltrials.gov (v. 2023-12-05) using a Mind Alive Inc. customised DAVID entrainment unit — opaque LED goggles plus earbuds — combined with intracortical recording via Blackrock Neuroport. The PDF specifies a 'Sync Box' that delivers a TTL pulse to align visual flicker, auditory clicks, and (in earlier mouse work) vibrotactile drive to single-unit LFP. Cites Iaccarino et al. 2016 (Nature) and Martorell et al. 2019 (Cell) on 40 Hz gamma flicker reducing amyloid load.",
+    "parameters": [
+      "40 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S41",
+        "title": "Neurophysiological and Behavioral Effects of Sensory Flicker and",
+        "url": "https://cdn.clinicaltrials.gov/large-docs/34/NCT04188834/Prot_SAP_001.pdf"
+      }
+    ]
+  },
+  {
+    "id": "field-8",
+    "title": "Split-hemisphere sample: 10 Hz left, 20 Hz right, 180 Hz carrier",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "audio example",
+    "claim": "Mind Amend's page links a file labelled \"Split hemisphere tones example\" at a URL whose filename is 10Hz-left-20hz-right-180Hz.mp3. That is two pulse rates, one per ear, on a single 180 Hz tone, sitting on a page about isochronic tones. [S327]",
+    "parameters": [
+      "10 Hz",
+      "20 Hz",
+      "180 Hz",
+      "10Hz",
+      "20hz",
+      "180Hz"
+    ],
+    "sources": [
+      {
+        "id": "S327",
+        "title": "Are Isochronic Tones Safe, Do They Work or Are They a Scam?",
+        "url": "https://www.mindamend.com/brainwave-entrainment/isochronic-tones/"
+      }
+    ]
+  },
+  {
+    "id": "field-9",
+    "title": "Restful Tones Harmonic Box X, twice-the-beat spacing",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "waveform design",
+    "claim": "Restful Tones, which dates its sound work to 2008, describes Harmonic Box X as two tones in each channel: each pair makes a monaural beat, and corresponding tones differ from left to right so a binaural component is added. The rule on the page: each channel's tones are spaced by twice the selected beat frequency, and the matching left and right tones are spaced by the beat frequency itself. Stereo headphones are required for the full pattern. Their plain binaural example beside it is 200 Hz left and 206 Hz right. [S402]",
+    "parameters": [
+      "200 Hz",
+      "206 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S402",
+        "title": "Brainwave Entrainment Explained \\| Restful Tones",
+        "url": "https://www.restfultones.com/brainwave-entrainment/"
+      }
+    ]
+  },
+  {
+    "id": "field-61",
+    "title": "Dynamic Binaural Beats (동적 바이노럴 비트)",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment",
+    "claim": "A South Korean research team (Yun Chang-ho, Lee Woo-jin, and Hwang Han-jung) developed and tested 'dynamic' binaural beats, where the frequency difference between the left and right ears changes continuously rather than remaining static. When used at bedtime, the dynamic beats reduced sleep onset latency by 51% and decreased low-frequency heart rate variability (a marker of sympathetic nervous system activation) by 25%. The results were published in the journal 'Sleep'. [S247]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S247",
+        "title": "‘동적 바이노럴 비트’ 불면증 개선 효과 입증…“잠들기까지 시간 51% 단축” - 헬스케어N - 헬스조선,헬스케어엔",
+        "url": "https://m.healthcaren.com/news/news_article_yong.jsp?mn_idx=523787"
+      }
+    ]
+  },
+  {
+    "id": "field-62",
+    "title": "Ungan et al. Single-Cycle Binaural Beats",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment",
+    "claim": "To overcome the issue of fast-occurring binaural beats overlapping and interfering with EEG recordings, Ungan et al. (2019) slowed the frequency to produce single-cycle binaural beats of a 250 Hz tone [S215]. This method produced a larger brain response and allowed researchers to observe that the cortical processing of these specific beats differed from regular auditory cortical processing [S215].",
+    "parameters": [
+      "250 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S215",
+        "title": "Case Report: Binaural Beats Music Assessment Experiment",
+        "url": "https://sound-medicine.com/tune-in-blog/197-case-report-binaural-beats-music-assessment-experiment"
+      }
+    ]
+  },
+  {
+    "id": "field-64",
+    "title": "0.25 Hz beats titled as a slow-wave nap latency paper",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment report",
+    "claim": "A Vuko page says a 2018 study used 3 Hz binaural beats, tracked sleep stages across three nights, and found deep sleep arrived sooner and lasted longer than on a silent night, and that a 2024 nap study found a similar effect at 0.25 Hz. Its link list titles that nap paper \"Binaural beats at 0.25 Hz shorten the latency to slow-wave sleep during daytime naps\" and points at PubMed 39478090. A separate page on brainwavegenenator.com says a FAQ write-up found no significant entrainment at 0.25 or 1 Hz, \"even though sleep came sooner\". [S405][S406]",
+    "parameters": [
+      "0.25 Hz",
+      "3 Hz",
+      "1 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S405",
+        "title": "Do Binaural Beats Help You Sleep?",
+        "url": "https://www.vuko.life/guides/binaural-beats-for-sleep.html"
+      },
+      {
+        "id": "S406",
+        "title": "Natural Sleep Solutions with Binaural Beats",
+        "url": "https://brainwavegenenator.com/sleep-solutions.html"
+      }
+    ]
+  },
+  {
+    "id": "field-67",
+    "title": "Masaki's US 4,834,701 specifies generator frequencies above 16 Hz with a 4–16 Hz difference",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent citation",
+    "claim": "The background of US 5,036,858 describes US 4,834,701 to Masaki as using first and second generators whose frequencies are above 16 hertz and whose frequency difference is 4 to 16 hertz, sounded to lower the user's brain-wave frequency [S102].",
+    "parameters": [
+      "16 Hz",
+      "4–16 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S102",
+        "title": "US Patent for Method and apparatus for changing brain wave frequency Patent (Patent # 5,03…",
+        "url": "https://patents.justia.com/patent/5036858"
+      }
+    ]
+  },
+  {
+    "id": "field-68",
+    "title": "Robert Monroe's US 3,884,218 amplitude-modulates a “pleasing sound” with a delta “EEG sleep signal”",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent citation",
+    "claim": "US 5,036,858's background identifies US 3,884,218 to Robert A. Monroe as a sleep-induction method in which a pleasing sound is amplitude modulated by a delta-rhythm signal expressly called an “EEG sleep signal” [S102].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S102",
+        "title": "US Patent for Method and apparatus for changing brain wave frequency Patent (Patent # 5,03…",
+        "url": "https://patents.justia.com/patent/5036858"
+      }
+    ]
+  },
+  {
+    "id": "field-69",
+    "title": "Nagle's US4191175 builds hypnotic audio from filtered digital-noise bursts",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent cited as prior art",
+    "claim": "The Neurotrain patent describes US4191175 to Nagle, dated March 1980, as repetitively 'producing a noise-like Signal for inducing a hypnotic or anesthetic effect'. Digital-pulse frequency bursts pass through a pink-noise filter to remove frequencies above a cutoff, then through a band-pass filter, and the resulting signal drives an audible source [S27].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S27",
+        "title": "1498400392464534825-RE036348",
+        "url": "https://patentimages.storage.googleapis.com/e7/02/91/f0e57c9dbeb273/USRE36348.pdf"
+      }
+    ]
+  },
+  {
+    "id": "field-71",
+    "title": "Swept frequency-modulated audio sleep patterns, US3712292",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent",
+    "claim": "Filed 20 July 1971, published 23 January 1973, inventor line printed as \"Karen Lafley V,\" title \"Method and apparatus for producing swept frequency-modulated audio signal patterns for inducing sleep.\" Cited on both Monroe patents beside the Saba entry. [S169][S356]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S169",
+        "title": "Method of inducing and maintaining various stages of sleep in the human being",
+        "url": "https://patents.google.com/patent/US3884218"
+      },
+      {
+        "id": "S356",
+        "title": "Method of and apparatus for inducing desired states of consciousness",
+        "url": "https://patents.google.com/patent/US5356368A"
+      }
+    ]
+  },
+  {
+    "id": "field-74",
+    "title": "SABA’s 1968-priority sleep patent used modulated sound and light",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent",
+    "claim": "US3576185A, assigned to Saba GmbH, is titled “Sleep-inducing method and arrangement using modulated sound and light.” Its listed priority date is 19 June 1968 and publication date 27 April 1971; it appears among the five examiner citations on Robert Monroe’s US3884218A [S169].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S169",
+        "title": "Method of inducing and maintaining various stages of sleep in the human being",
+        "url": "https://patents.google.com/patent/US3884218"
+      }
+    ]
+  },
+  {
+    "id": "field-86",
+    "title": "18.5 Hz audiovisual stimulation and vertex EEG amplitude",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "conference paper",
+    "claim": "A cut bibliography entry gives the title \"Effects of 18.5 Hz Audiovisual Stimulation On EEG Amplitude at the Vertex,\" Proceedings of the AAPB Thirteenth Anniversary Annual Meeting, pages 42-45 [S434]. The author names are not in the visible text on that page [S434].",
+    "parameters": [
+      "18.5 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S434",
+        "title": "Estudios y Bibliografía",
+        "url": "https://brainwavelab.blogspot.com/p/estudios-y-bibliografia.html"
+      }
+    ]
+  },
+  {
+    "id": "field-88",
+    "title": "Foster 1990 dissertation, alpha binaural beats plus alpha biofeedback",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "thesis",
+    "claim": "D. S. Foster, 1990, \"EEG and subjective correlates of alpha frequency binaural beats stimulation combined with alpha biofeedback,\" Ann Arbor, MI: UMI, Order No. 9025506 [S434]. The bibliography gives that order number and no university name [S434].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S434",
+        "title": "Estudios y Bibliografía",
+        "url": "https://brainwavelab.blogspot.com/p/estudios-y-bibliografia.html"
+      }
+    ]
+  },
+  {
+    "id": "field-102",
+    "title": "Siever 2009: thalamic relay, sound cleanliness, even versus odd harmonics, Focus and Expand",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "methods article",
+    "claim": "In the 2009 Mind Alive article Siever writes that entrainment \"only occurs from the thalamic relay point and not through the olivary bodies where binaural beats are heard\", and that clicks, pops and scratches make their own evoked potentials and \"temporarily impede the entrainment process\". He calls cleanliness of sound overlooked, and he sets even-harmonic sound (chirping birds, vacuum-tube amps) against odd-harmonic sound (a factory, transistor amps) that \"gets on the nerves\". A cut line on the same pages names a mode pair whose visible wording is \"ronized (Focus) and Alternate (Expand) Stimulation\". He also says H. Dove found binaural beats in 1839 and that they were then classed as a special case of monaural beats. [S398]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S398",
+        "title": "\u0001\u0002\u0003\u0004\u0005\u0006\u0007\u0002\b \u0005 \u0003 Page 1 Copyright 2009",
+        "url": "https://cdn.shopify.com/s/files/1/0014/4349/6023/files/article_12.pdf?14874224366634816077"
+      }
+    ]
+  },
+  {
+    "id": "field-162",
+    "title": "Gateway tapes as hypnosis, binaural beats, and Monroe's voice together",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "training-system description in an Army a…",
+    "claim": "Abbie Matthews's 30 June 2022 writeup quotes Lt Col Wayne M. McDonnell's 9 June 1983 memo: the Gateway Experience is \"a training system designed to bring enhanced strength, focus and coherence to the amplitude and frequency of brainwave output between the left and right hemispheres.\" The same page says listeners used headphones and a series of tapes combining hypnosis, binaural beats, and a guided meditation narrated by Robert Monroe, aimed at a state called Hemi-Sync in which both hemispheres match in amplitude and frequency. A later product page says that memo was delivered to the Commander of the US Army Operational Group (INSCOM) at Fort Meade. The CIA reference repeated across these pages is CIA-RDP96-00788R001700210016-5. [S36][S37][S35]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S36",
+        "title": "Through the Gateway",
+        "url": "https://rcherbals.com/blogs/weird-wild-wondorous/through-the-gateway"
+      },
+      {
+        "id": "S37",
+        "title": "The Declassified CIA Experiments That Proven Astral Projection: Inside the Gateway Process…",
+        "url": "https://mistikist.com/blog/cia-gateway-process-astral-projection-experiments/"
+      },
+      {
+        "id": "S35",
+        "title": "Gateway Process: the CIA's declassified document",
+        "url": "https://lappel.space/en/journal/gateway-process-cia-document-declassifie"
+      }
+    ]
+  },
+  {
+    "id": "field-213",
+    "title": "Makeig's 40 Hz Subharmonic Auditory Driving",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "paper",
+    "claim": "Scott Makeig demonstrated that when subjects attend to or discriminate 40 Hz modulated tones, it induces 'phase-locked subharmonic resonances in EEG' [S20].",
+    "parameters": [
+      "40 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S20",
+        "title": "research",
+        "url": "https://ibvabrainmachine.wordpress.com/news/papers/"
+      }
+    ]
+  },
+  {
+    "id": "field-232",
+    "title": "Overnight 2-8Hz binaural stimulation for elite soccer players",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment",
+    "claim": "A study subjected 15 elite soccer players to 2-8Hz binaural beats during sleep to determine if the frequencies could accelerate physical recovery within tight match schedules. The results reported improved motivation, reduced morning sleepiness, and enhanced subjective sleep quality.",
+    "parameters": [
+      "2-8Hz"
+    ],
+    "sources": [
+      {
+        "id": "S194",
+        "title": "뇌파 동조와 수면의 질 상승 효과",
+        "url": "https://renight.com/ko/sleep-lab/articles/195/%EB%87%8C%ED%8C%8C-%EB%8F%99%EC%A1%B0%EC%99%80-%EC%88%98%EB%A9%B4%EC%9D%98-%EC%A7%88-%EC%83%81%EC%8A%B9-%ED%9A%A8%EA%B3%BC"
+      }
+    ]
+  },
+  {
+    "id": "field-233",
+    "title": "Kang Sung-tae's 15Hz Beta tracks for test-takers",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "event / media",
+    "claim": "Korean study-skills YouTuber Kang Sung-tae provides highly popular 15Hz beta binaural beat audio tracks specifically engineered as 'primers' for intense rote memorization and test-taking. The 15Hz frequency choice is explicitly based on a German fMRI study showing increased cortical connectivity and improved working memory at that specific carrier/beat combination.",
+    "parameters": [
+      "15Hz"
+    ],
+    "sources": [
+      {
+        "id": "S192",
+        "title": "뇌파와 바이노럴 비트(Binaural Beat) – Sweet Nirvana",
+        "url": "https://sweetnirvana.kr/%EB%87%8C%ED%8C%8C%EC%99%80-%EB%B0%94%EC%9D%B4%EB%85%B8%EB%9F%B4-%EB%B9%84%ED%8A%B8binaural-beat/"
+      }
+    ]
+  },
+  {
+    "id": "field-242",
+    "title": "Global Drug Survey on Recreational Binaural Beats",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "sociological study",
+    "claim": "A 2021 analysis of the Global Drug Survey by Monica Barratt and colleagues found that about 5% of 30,000 respondents had used binaural beats, with more than 1 in 10 explicitly seeking a recreational 'high' or psychedelic overlap. The study, published in Drug and Alcohol Review, noted that rather than acting as a gateway drug, the beats were often used by those already experimenting with traditional illicit substances to mimic or enhance psychedelic experiences. [S243]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S243",
+        "title": "声音可以入药？传说中的双耳节拍刺激",
+        "url": "https://jandan.net/p/110499"
+      }
+    ]
+  },
+  {
+    "id": "field-243",
+    "title": "Solca, Mottaz & Guggisberg 2016: binaural beats raise alpha coherence at both 4 Hz and 10 Hz, read as 'binaural integration rather than entrainment'",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "a journal article (Hearing Research 332:…",
+    "claim": "The Geneva group recorded EEG at rest and during binaural beats or a monaural control. Binaural beats increased interhemispheric coherence between the auditory cortices. Both the 10 Hz (alpha) and 4 Hz (theta) beats raised coherence 'selectively at alpha frequencies'. A second experiment found no behavioural aftereffect on a dichotic digit task. The authors conclude the effect 'seems to reflect binaural integration rather than entrainment' [S284]. DOI 10.1016/j.heares.2015.09.011, PMID 26541421 [S284].",
+    "parameters": [
+      "4 Hz",
+      "10 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S284",
+        "title": "Binaural beats increase interhemispheric alpha-band coherence between auditory cortices",
+        "url": "https://archive-ouverte.unige.ch/unige:84236"
+      }
+    ]
+  },
+  {
+    "id": "field-245",
+    "title": "10 Hz Alpha Originality Experiment",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment",
+    "claim": "A focused EEG study by Onder Kurt, Michał Klichowski, and colleagues tested whether a 10 Hz binaural beat could directly stimulate neural phase-locking and increase alpha-band power [S291]. They recorded the EEG of 36 Polish speakers engaged in a modified creativity task to see if the 10 Hz stimulation augmented \"idea originality\" [S291].",
+    "parameters": [
+      "10 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S291",
+        "title": "Poster Session 1 — The Society for the Neuroscience of Creativity",
+        "url": "https://www.tsfnc.org/poster-session-1"
+      }
+    ]
+  },
+  {
+    "id": "field-282",
+    "title": "Abeln 2014: binaural beats from speakers built into the pillow",
+    "method": "Beats, harmonics and binaural perception",
+    "delivery": "Audio",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment",
+    "claim": "The UNIFESP review describes Abeln et al. (2014): 18 sub-elite soccer players, ages 15 to 17, eight weeks of binaural beats. Both groups slept on the same pillow; only the experimental pillows had built-in speakers. Stimulus came in four periods of 22.5 minutes, starting at 8 Hz alpha and later changing to theta. A separate page describes young elite soccer players and beats from 2 to 8 Hz over eight weeks, and links that account to European Journal of Sport Science via PubMed 23862643. [S326][S322]",
+    "parameters": [
+      "8 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S326",
+        "title": "Binaurales y sus aplicaciones en el deporte y el ejercicio físico",
+        "url": "https://www.efdeportes.com/efdeportes/index.php/EFDeportes/article/download/3681/1973?inline=1"
+      },
+      {
+        "id": "S322",
+        "title": "What Are Binaural Beats—and Can They Help You Sleep Better?",
+        "url": "https://www.saatva.com/blog/binaural-beats-for-sleep/"
+      }
+    ]
+  },
+  {
+    "id": "field-10",
+    "title": "Prometheus's 48-loudspeaker 'spatial music' hall in Kazan (1976–1990)",
+    "method": "Spatial and spectral synthesis",
+    "delivery": "Audio / external array",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "place / device",
+    "claim": "From 1976 to 1990 the Youth Centre building (now Ak Bars bank) housed a Prometheus light-music studio and demo hall. It held a system of 48 loudspeakers and a 'пространственной музыки' installation that could create sound at a given point in space at any moment [S12]. Galeev staged «Полёт шмеля» there so that the bumblebee flew around the hall [S12]. The text is cut off after that point. Galeev's profile lists 'пространственная музыка' among his research subjects [S14].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S12",
+        "title": "Иди на свет: краткая история НИИ «Прометей» и пионера медиаарта Булата Галеева",
+        "url": "https://inde.io/article/3006-idi-na-svet-kratkaya-istoriya-nii-prometey-i-pionera-mediaarta-bulata-galeeva/"
+      },
+      {
+        "id": "S14",
+        "title": "Галеев Булат Махмудович",
+        "url": "https://tatarica.org/ru/razdely/nauka/personalii/galeev-galiev-bulat-mahmudovich"
+      }
+    ]
+  },
+  {
+    "id": "field-19",
+    "title": "WO2023112986A1: a speaker that pairs low pitch with sound past the audible range",
+    "method": "Spatial and spectral synthesis",
+    "delivery": "Audio / external array",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent",
+    "claim": "On the related-art list of Gregory J. Papania's mood-balancing audio filing, one entry is dated 2023-06-22 and titled \"Speaker device and speaker system that activates human brain with ultrahigh frequency sound beyond audible range or with low-pitched sound and ultrahigh frequency sound.\" The publication number printed there is WO2023112986A1. [S311]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S311",
+        "title": "Mood and mind balancing audio systems and methods",
+        "url": "https://patents.google.com/patent/US20210046276A1/en"
+      }
+    ]
+  },
+  {
+    "id": "field-22",
+    "title": "Porsche filing: a car that binaural-beats the occupant",
+    "method": "Spatial and spectral synthesis",
+    "delivery": "Audio / external array",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent",
+    "claim": "On the citation list of Sharp's guiding-sound PCT, JP2023016718A (23 July 2021), assignee Dr. Ing. h.c. F. Porsche AG, is titled as a vehicle including a device that stimulates the mental state of an occupant with a binaural beat. A Chinese counterpart on the same list, CN115671490A, carries the same date and the same idea. [S231]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S231",
+        "title": "Guiding sound generation device",
+        "url": "https://patents.google.com/patent/WO2018030404A1/en"
+      }
+    ]
+  },
+  {
+    "id": "field-131",
+    "title": "Idel-1/Idel-2 and the 1966 projection-raster light-music indicator: rules for mapping loudness, pitch and register to light",
+    "method": "Spatial and spectral synthesis",
+    "delivery": "Audio / external array",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "device",
+    "claim": "From the late 1960s Prometheus made 'Идель-1' and 'Идель-2' (1968–1971) for interiors. They turn electrical signals that read loudness, frequency and register into brightness, colour, size, lightness and movement speed, with images made by rotating stencils [S15]. The 1965 portable 'Кристалл' was an octahedron holding a matte cube, with 176 lacquer-coloured incandescent lamps, brightness on foot pedals and colour on keys [S15]. A «Проекционно-растровый светомузыкальный индикатор» is dated 1966 [S15].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S15",
+        "title": "Идеи для светлого будущего. Краткая история СКБ «Прометей» в шести реализованных проектах…",
+        "url": "https://iskusstvo-info.ru/idei-dlya-svetlogo-budushhego-kratkaya-istoriya-skb-prometej-v-shesti-realizovannyh-proektah/"
+      },
+      {
+        "id": "S18",
+        "title": "СВЕТОМУЗЫКА СЕГОДНЯ: РАЗВИТИЕ ИДЕЙ СКРЯБИНА",
+        "url": "http://prometheus.kai.ru/idei_r.htm"
+      }
+    ]
+  },
+  {
+    "id": "field-270",
+    "title": "Synthetic Transaural Audio Rendering (STAR): a Perceptive Approach for Sound Spatialization",
+    "method": "Spatial and spectral synthesis",
+    "delivery": "Audio / external array",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "conference paper",
+    "claim": "Presented by Éric Méaux and Sylvain Marchand at the International Conference on Digital Audio Effects (DAFx'19) in Birmingham, UK, September 2019. The paper proposes a perceptive approach to transaural audio rendering for sound spatialization [S317].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S317",
+        "title": "Publications",
+        "url": "https://www.sylvain-marchand.info/publications.html"
+      }
+    ]
+  },
+  {
+    "id": "field-271",
+    "title": "US20220103965: Adaptive audio centering for head tracking in spatial audio applications",
+    "method": "Spatial and spectral synthesis",
+    "delivery": "Audio / external array",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent application",
+    "claim": "Apple patent published 2022-03-31, claims re-centering spatial audio in a 3D virtual auditory space during mutual quiescence of source and auxiliary devices, using motion data. Mentions binaural, Ambisonics, wave field synthesis, and 360 audio [S316].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S316",
+        "title": "Apple Patent \\| Adaptive audio centering for head tracking in spatial audio applications",
+        "url": "https://patent.nweon.com/22766"
+      }
+    ]
+  },
+  {
+    "id": "field-273",
+    "title": "Spatial Sleep Headband from soundhealth.life",
+    "method": "Spatial and spectral synthesis",
+    "delivery": "Audio / external array",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "commercial wellness device",
+    "claim": "A 2026 product that uses bone conduction transducers on the forehead to deliver 45-minute pulses mimicking slow brain rhythms, claiming entrainment through direct cranial vibration. Page includes FAQ noting forehead placement (not cheek/temple) and works cited [S319].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S319",
+        "title": "Bone Conduction Technology: How Vibrations Help Your Brain Relax",
+        "url": "https://soundhealth.life/blogs/sleep/bone-conduction-technology-relax-brain"
+      }
+    ]
+  },
+  {
+    "id": "field-284",
+    "title": "Interaural Cues Cartography: Localization Cues Repartition for Three Spatialization Methods (Méaux & Marchand, DAFx 2020)",
+    "method": "Spatial and spectral synthesis",
+    "delivery": "Audio / external array",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "conference paper",
+    "claim": "DAFx 2020 paper by Eric Méaux and Sylvain Marchand, 'Interaural Cues Cartography: Localization Cues Repartition for Three Spatialization Methods.' It objectively compares STAR, VBAP, and HOA by mapping acoustic cues error in a 2D space for a listener at any position in an octophonic loudspeaker configuration. The study uses both a simulated virtual KEMAR manikin and real KEMAR manikin recordings, deriving binaural cues (ITD/ILD) and comparing them to reference values at the center of the octophonic array. STAR produced the smallest error in both simulated and experimental conditions. [S377][S382]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S377",
+        "title": "DAFx Paper Archive - Browse all papers byMarchand, S. and Méaux, E.",
+        "url": "https://dafx.de/paper-archive/search?author%5B%5D=Marchand,+S.&author%5B%5D=M%C3%A9aux,+E.&p=1"
+      },
+      {
+        "id": "S382",
+        "title": "DAFx Paper Archive - Browse all papers byMarchand, S., page 3 of 3",
+        "url": "https://dafx.de/paper-archive/search?author%5B%5D=Marchand,+S.&p=3"
+      }
+    ]
+  },
+  {
+    "id": "field-3",
+    "title": "Two-frequency light via long- vs short-wavelength channels: Craig Tavs's Procyon experiments",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "a blog post (user experiment)",
+    "claim": "On his Procyon review of 2009-07-17, Craig Tavs describes using 'the human visual system's distinction between high priority long-wavelength (red/green) light and low priority short-wavelength (blue) to deliver two separate frequencies'. He says it is 'too soon to say if this is useful'. He also reports that at flash rates below 7 Hz blue and green are quite vivid, while at higher rates 'the red will dominate'. For AudioStrobe (AS) decoding he changes the default red/green to red/blue or green/blue and lowers the red's brightness [S282]. He ranks the Procyon behind the Proteus and L&S Synergiser as an 'AS Decoder', and he uses Neuroprogrammer [S282].",
+    "parameters": [
+      "7 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S282",
+        "title": "A quick look at the Procyon",
+        "url": "https://craigtavs.wordpress.com/2009/07/18/a-quick-look-at-the-procyon/"
+      }
+    ]
+  },
+  {
+    "id": "field-6",
+    "title": "Alternating-eye harmonic eyesets double the flash frequency and can induce anxiety during alpha sessions",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "technical explanation by Dave Siever on…",
+    "claim": "The old-style 'Harmonic' eyesets alternate flashes between left and right eyes. Because each eye sends fibers to both brain hemispheres via the optic chiasm, a 10 Hz alternating stimulus produces a visual evoked response of 20 Hz, not 10 Hz. This frequency-doubling effect, plus a strong third harmonic from LEDs, can cause unexpected anxiety during an 'alpha' session. The field-independent Tru-Vu Omniscreen eyeset avoids this by flashing left visual fields of both eyes at one frequency and right visual fields at another, stimulating each hemisphere separately. [S114]",
+    "parameters": [
+      "10 Hz",
+      "20 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S114",
+        "title": "The Differences Between Tru-Vu and Harmonics - Mind Machines",
+        "url": "https://www.mindmachines.com/the-differences-between-tru-vu-and-harmonics/"
+      }
+    ]
+  },
+  {
+    "id": "field-7",
+    "title": "Procyon manual: per-colour DC Offset, Duty Cycle (0–254) and Phase fields, with deliberate waveform clipping",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "a device manual (PDF, 2006)",
+    "claim": "The Procyon user's guide, published 2006-08-25, defines per-colour-channel controls. 'DC Offset' sets the level of 'shimmer': the default of 127 modulates fully between on and off, 250 'will barely be flickering', and a value below 127 'will cause the waveform to clip at top and bottom, which can generate additional interesting visual effects'. 'Duty Cycle' runs 0 to 254 for the square waveform. 'Phase' sets when a waveform starts in a segment, and with 0 on every colour all colours turn on and off together [S271]. Brightness runs 0 to 255 [S271]. The guide lists 50 presets with stated frequency bands. For example, 'Middle Mind Centering' is 'primarily within the 9 to 18 Hz range', and it also sells itself on 'complex, shifting geometrical imagery' [S271].",
+    "parameters": [
+      "18 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S271",
+        "title": "Procyon Manual final half.pub",
+        "url": "http://mindplacesupport.com/Downloads/ProcyonManualfinalhalf.pdf"
+      }
+    ]
+  },
+  {
+    "id": "field-29",
+    "title": "Benham's Disk Subjective Colors at 3-5 Rotations/Second",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "visual illusion",
+    "claim": "A spinning monochrome pattern known as a Benham's Disk causes the illusion of color perception, known as 'subjective colors', 'Fechner-Benham colors', or 'pattern-induced flicker colors' [S23]. The effect is observed best at a slow physical rotation speed of 3 to 5 rotations per second, theorized to rely on the differing activation/deactivation timings of retinal cones [S23].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S23",
+        "title": "1.1. Cut out the Benham’s Disk Pattern and glue it to the top of a piece of thin",
+        "url": "https://attleborolibrary.org/wp-content/uploads/2021/04/Perception-of-color.pdf"
+      }
+    ]
+  },
+  {
+    "id": "field-43",
+    "title": "Proteus: a programmable red/green light-and-sound machine with wavetable audio, dual binaural beats and biofeedback input",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "device (commercial light-and-sound machi…",
+    "claim": "The catanna.com listing describes the Proteus as 'totally programmable and upgradeable' through a Windows 98+ hosted programming tool. It has red/green light glasses with 'real-time BiColor output' giving 'more than 200 color combinations'. Its stereo audio DACs hold up to four stored waveforms and produce binaural beats 'and other waveforms'. Listed upgrades include 'wavetable crossfading', 'dual binaural beats' and 'BioConnect' real-time biofeedback control when paired with the ThoughtStream GSR unit. An audio waveform creation tool is bundled [S210].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S210",
+        "title": "Light and Sound Machines & More",
+        "url": "http://www.catanna.com/mindmachines.htm"
+      }
+    ]
+  },
+  {
+    "id": "field-46",
+    "title": "Rapid Invisible Frequency Tagging (RIFT) on a 480 Hz consumer OLED monitor with EEG",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "paper / proof-of-concept",
+    "claim": "Published Apr 2026 in Journal of Neuroscience Methods (vol 428, article 110660), online 17-Dec-2025. Demonstrates RIFT — sinusoidal luminance modulation at 60 Hz and 64 Hz, 'barely visible' — using a 480 Hz consumer OLED paired with a low-density EEG montage and a photodiode. Robust frequency-specific neural tagging for central stimuli; weaker coherence for 60 Hz peripheral flicker. Authors share practical recommendations for precise 480 Hz stimulus timing with minimal frame drops. [S5][S6]",
+    "parameters": [
+      "480 Hz",
+      "60 Hz",
+      "64 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S5",
+        "title": "Rapid Invisible Frequency Tagging (RIFT) with a consumer monitor: A proof-of-concept",
+        "url": "https://campaign.ant-neuro.com/blog/publication-7/rapid-invisible-frequency-tagging-rift-with-a-consumer-monitor-a-proof-of-concept-2405"
+      },
+      {
+        "id": "S6",
+        "title": "Rapid Invisible Frequency Tagging (RIFT) with a consumer monitor: A proof-of-concept",
+        "url": "https://research.rug.nl/en/publications/rapid-invisible-frequency-tagging-rift-with-a-consumer-monitor-a--2/"
+      }
+    ]
+  },
+  {
+    "id": "field-47",
+    "title": "Rapid Invisible Frequency Tagging (RIFT) with phase tagging, Spaak, Bouwkamp & de Lange 2024",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "paper (Imaging Neuroscience 2:1–14, open…",
+    "claim": "RIFT shows stimuli at a rapidly, sinusoidally oscillating luminance on high-refresh-rate projection equipment. It produces strong steady-state responses in visual cortex measurable with EEG or MEG while the flicker is 'alleged' to be invisible [S150]. The paper compares tagging types. Plain 100% luminance modulation (Type 1) gave the strongest response. It extends to 'phase tagging', which separates the responses to two stimuli by using independent data to estimate each person's tagging-to-brain phase lag, 'just a few minutes' of it. The authors suggest using more than two orthogonal phases. They contrast RIFT with classic slower SSVEP, where the flicker is obvious and interacts with endogenous oscillations. They cite Alais et al. 2016, which found that invisible-frequency flicker does not cue spatial attention [S150].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S150",
+        "title": "Perceptual foundation and extension to phase tagging for rapid invisible frequency tagging…",
+        "url": "https://direct.mit.edu/imag/article/doi/10.1162/imag_a_00242/123567/Perceptual-Foundation-and-Extension-to-Phase"
+      }
+    ]
+  },
+  {
+    "id": "field-49",
+    "title": "JOV SSVEP review (2015) figure set: two-frequency textures (3.0 vs 3.6 Hz) producing IM terms and second-harmonic topographies for figure-ground segmentation",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "scholarly review figure",
+    "claim": "Norcia et al.'s 'steady-state visual evoked potential in vision research' review (Journal of Vision, May 2015) shows Appelbaum et al.'s two-frequency textures (central figure 3.0 Hz, surround 3.6 Hz) made of orientation/phase/noise cues; the EEG response spectra contain both harmonics and intermodulation (IM) terms, with the second harmonics showing distinct topographic distributions. A separate figure shows face halves contrast-modulated at 5.88 and 7.14 Hz — IM responses appear only when the halves form an integrated face, not when separated or inverted (Boremanse 2013/2014).",
+    "parameters": [
+      "3.6 Hz",
+      "3.0 Hz",
+      "7.14 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S55",
+        "title": "The steady-state visual evoked potential in vision research: A review \\| JOV",
+        "url": "https://jov.arvojournals.org/article.aspx?articleid=2291652"
+      }
+    ]
+  },
+  {
+    "id": "field-50",
+    "title": "Notbohm, Kurths & Herrmann 2016 — Arnold-tongue evidence that alpha flicker entrains, not superposes",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "Frontiers paper",
+    "claim": "Rhythmic visual flicker in the alpha band (8–13 Hz) produces phase coupling to ongoing oscillations that grows with intensity and falls off with distance from the individual's alpha frequency (IAF), in the shape of an Arnold tongue. Conclusion: visual rhythmic stimulation genuinely entrains intrinsic alpha, rather than being the linear sum of event-related responses. [S131]",
+    "parameters": [
+      "8–13 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S131",
+        "title": "Modification of Brain Oscillations via Rhythmic Light Stimulation Provides Evidence for En…",
+        "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00010/full"
+      },
+      {
+        "id": "S126",
+        "title": "Shaping Intrinsic Neural Oscillations with Periodic Stimulation",
+        "url": "https://www.jneurosci.org/content/jneuro/36/19/5328.full.pdf"
+      }
+    ]
+  },
+  {
+    "id": "field-51",
+    "title": "Christoph S. Herrmann's 1-100 Hz Resonance Map",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment",
+    "claim": "In 2001, Christoph S. Herrmann exposed ten subjects to flickering light from 1 to 100 Hz, advancing in 1-Hz increments [S20]. He found that while the visual cortex exhibited steady-state oscillations up to at least 90 Hz, the brain showed 'clear resonance phenomena' spiking specifically around 10, 20, 40, and 80 Hz [S20].",
+    "parameters": [
+      "1-100 Hz",
+      "100 Hz",
+      "90 Hz",
+      "80 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S20",
+        "title": "research",
+        "url": "https://ibvabrainmachine.wordpress.com/news/papers/"
+      }
+    ]
+  },
+  {
+    "id": "field-89",
+    "title": "Square-wave LED flashing at 7 Hz generates strong 20–40 Hz harmonics, while sine-wave modulated light reduces seizure risk",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "safety research note by Dave Siever in M…",
+    "claim": "In 'Audio-Visual Entrainment: Safety and Tru-Vu Omniscreen Eyesets', Siever states that square wave LED flashing at 7 Hz can produce strong harmonics between 20 and 40 Hz visible in the neocortex. He cites Carterette and Symmes (1952) that red flicker increases photoconvulsive response, and notes that sine-wave modulated light studies by Van der Tweel and Verduyn (1965), Townsend (1973), Donker (1978) and Regan (1965) omit seizure concerns because sine waves avoid the intensity spike of Xenon strobes and their harmonics. The document also claims Tru-Vu allows a different frequency into each side of the brain, patented and licensed to one competitor. [S116]",
+    "parameters": [
+      "7 Hz",
+      "20–40 Hz",
+      "40 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S116",
+        "title": "Mind Alive Inc., 9008 – 51 Avenue, Edmonton, Alberta, Canada T6E 5X4 www.mindalive.com",
+        "url": "https://www.mind-machines.de/downloads/MindAlive/Studien/TruVu_Omnicreen.pdf"
+      }
+    ]
+  },
+  {
+    "id": "field-97",
+    "title": "DAVID Delight Pro specifies randomized 38–42 Hz gamma and CES that follows the AVE rate",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "device and session protocols",
+    "claim": "The Delight Pro page lists three gamma sessions: SMR/gamma cycling between 40 Hz and 12–15 Hz every few minutes, randomized 38–42 Hz, and fixed 40 Hz. It also names a “proprietary randomization process” and says cranio-electro stimulation follows the AVE session frequency unless the separate 100 Hz CES option is selected [S12].",
+    "parameters": [
+      "38–42 Hz",
+      "40 Hz",
+      "12–15 Hz",
+      "100 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S213",
+        "title": "DAVID Delight Pro",
+        "url": "https://mindalive.com/products/david-delight-pro"
+      },
+      {
+        "id": "S12",
+        "title": "Иди на свет: краткая история НИИ «Прометей» и пионера медиаарта Булата Галеева",
+        "url": "https://inde.io/article/3006-idi-na-svet-kratkaya-istoriya-nii-prometey-i-pionera-mediaarta-bulata-galeeva/"
+      }
+    ]
+  },
+  {
+    "id": "field-104",
+    "title": "Russian clinical taxonomy of 'усвоение ритма' with harmonic and subharmonic criteria",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "terminology / protocol",
+    "claim": "The Russian EEG page lists the response types to rhythmic photostimulation. 'Усвоение ритма' is a rhythm equal to the flash rate. There is also assimilation at harmonics (an example given is 12 Hz arising from 6 Hz stimulation) and 'субгармоники' toward low multiples. It also names a rhythm not a multiple of the flash rate. Healthy people show assimilation in 8–25 Hz, and about 5% show asymmetric assimilation with a difference above 50% in amplitude [S16]. The standard protocol is flicker of fixed frequency from 5 to 30 Hz in 10–20 s series with pauses of at least 7–10 s, per a 1998 Ljubljana expert meeting. Flashes are about 150 µs, 0.1–0.6 J [S16]. The page cites Александров et al., «Электроэнцефалография» (СПб: СпецЛит, 2020) [S16].",
+    "parameters": [
+      "12 Hz",
+      "6 Hz",
+      "8–25 Hz",
+      "30 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S16",
+        "title": "Ритмическая фотостимуляция",
+        "url": "https://cmi.to/%D1%8D%D1%8D%D0%B3/%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D0%B1%D1%8B-%D1%8D%D1%8D%D0%B3/%D1%80%D0%B8%D1%82%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%82%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F/"
+      }
+    ]
+  },
+  {
+    "id": "field-153",
+    "title": "W. Grey Walter's 1966 discovery that the brain locks onto a flickering stimulus as a sustained oscillation, with harmonics",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "historical anecdote embedded in a consum…",
+    "claim": "The Neurosity guide credits W. Grey Walter (1966) with the observation that between ~3 and 75 Hz repetitive flashes drive a sustained EEG sinusoid at the stimulus frequency, with harmonics at integer multiples (10 Hz flicker → 10/20/30/40 Hz peaks). [S8]",
+    "parameters": [
+      "75 Hz",
+      "10 Hz",
+      "30/40 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S8",
+        "title": "What Is SSVEP? Steady-State Visual Evoked Potentials",
+        "url": "https://neurosity.co/guides/what-is-ssvep-steady-state-visual-evoked-potentials"
+      }
+    ]
+  },
+  {
+    "id": "field-189",
+    "title": "Multi-frequency, multi-phase encoded SSVEP patent from National Central University, Taiwan (US20120299822A1)",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "a patent application (abandoned)",
+    "claim": "US 2012/0299822 A1 was filed as application 13/561,283 and published 2012-07-30. The inventors are Po-Lei Lee, Kuo-Kai Shyu, Chi-hsun Wu, Jyun-jie Sie and Ming-huan Lee. The title is 'Communication and Device Control System Based on Multi-Frequency, Multi-Phase Encoded Visual Evoked Brain Waves', with a priority date of 2008-07-25 [S273]. Its keywords include 'flash', 'SSVER' and 'brain wave frequency'. The page also lists an earlier sibling, US20090264787A1, and a cluster of related SSVEP documents [S273].",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S273",
+        "title": "Communication and Device Control System Based on Multi-Frequency, Multi-Phase Encoded Visu…",
+        "url": "https://patents.google.com/patent/US20120299822A1/en"
+      }
+    ]
+  },
+  {
+    "id": "field-202",
+    "title": "PROPixx QUAD12X: a 1440 Hz greyscale projector mode engineered for RIFT",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "device / vendor documentation with code",
+    "claim": "VPixx Technologies' PROPixx projector in QUAD12X mode accepts 1920x1080 at 120 Hz from the PC and decomposes each frame into 12 subframes at 1440 Hz greyscale (960x540). The page walks through MATLAB/Psychtoolbox and Python/PsychoPy implementations for rendering a sinusoidally-modulated stimulus at user-chosen RIFT frequencies; the Python code includes a 'transparency_at(t, stim_freq, depth)' helper that evaluates phase from wall-clock time to immunise against dropped-frame phase drift, plus channel-locked alpha blending across the 12 subframes (R/G/B quadrants). [S7]",
+    "parameters": [
+      "1440 Hz",
+      "120 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S7",
+        "title": "Rapid Invisible Frequency Tagging (RIFT) using the PROPixx 1440 Hz mode \\| VPixx Documentat…",
+        "url": "https://docs.vpixx.com/vocal/rapid-invisible-frequency-tagging-rift"
+      }
+    ]
+  },
+  {
+    "id": "field-210",
+    "title": "60 Hz monitor divides cleanly into 60, 30, 20, 15, 12, 10 Hz… but 13 Hz is unobtainable — the SSVEP display-frequency constraint",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "practitioner explainer with measured num…",
+    "claim": "Neurosity's SSVEP guide states that a 60 Hz panel can only render stimulus frequencies that evenly divide into 60 (60/30/20/15/12/10…), and a true 13 Hz flicker on a 60 Hz screen 'would jitter, producing an inconsistent flicker that muddies the SSVEP response.' It identifies two SSVEP amplitude peaks: 8–15 Hz (overlapping alpha) and 30–45 Hz. The same page notes invisible-flicker work at 60–80 Hz and lists Fz/Cz as 'weak to absent' for SSVEP, with Oz as the standard reference. [S8]",
+    "parameters": [
+      "60 Hz",
+      "10 Hz",
+      "13 Hz",
+      "8–15 Hz",
+      "30–45 Hz",
+      "60–80 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S8",
+        "title": "What Is SSVEP? Steady-State Visual Evoked Potentials",
+        "url": "https://neurosity.co/guides/what-is-ssvep-steady-state-visual-evoked-potentials"
+      }
+    ]
+  },
+  {
+    "id": "field-225",
+    "title": "DOE suggestion that phantom-array and stroboscopic effects may persist up to 5 kHz",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "engineering claim",
+    "claim": "Mike Wood reports personal conversations with the US DOE labs suggesting phantom-array and stroboscopic effects may still be a problem all the way up to 5 kHz, above the EU Ecodesign SVM ≤ 0.4 (Sep 2023) and IEEE 1789 'low risk' limits. Entertainment lighting with PWM ≤ 1 kHz 'likely not to be acceptable'; 3 kHz is the practical target. [S124]",
+    "parameters": [
+      "5 kHz",
+      "1 kHz",
+      "3 kHz"
+    ],
+    "sources": [
+      {
+        "id": "S124",
+        "title": "Spring 202114",
+        "url": "https://www.mikewoodconsulting.com/articles/Protocol%20Spring%202021%20-%20SVM.pdf"
+      }
+    ]
+  },
+  {
+    "id": "field-260",
+    "title": "Wilkins, Monger & Allen 2015 — 'Pattern glare: the effects of contrast and color' (Frontiers in Psychology)",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "paper",
+    "claim": "Quoted at length on S309. The article states text behaves like a striped pattern (rows plus periodic vertical strokes) and that coloured filters reduce cortical hyperexcitability, with imaging evidence in Huang et al. 2011. It ties Wilkins's coloured-overlay work to a neural-hyperexcitability model rather than to dyslexia.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S309",
+        "title": "Pattern Glare, Visual Stress and Dyslexia: unravelling the terms.",
+        "url": "https://www.crossboweducation.com/Pattern-Glare-Visual-Stress-and-Dyslexia"
+      }
+    ]
+  },
+  {
+    "id": "field-268",
+    "title": "Spatial-frequency tuning in pattern-sensitive epilepsy (Soso 1980; Wilkins 1975)",
+    "method": "Visual phase and timing",
+    "delivery": "Display / external hardware",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "classic clinical papers",
+    "claim": "Soso MJ, Lettich E, Belgum JH. 'Pattern-sensitive epilepsy. I: A demonstration of a spatial frequency selective epileptic response to gratings.' Epilepsia 21(3):301–12 (1980). Wilkins AJ, Andermann F, Ives J. 'Stripes, complex cells and seizures. An attempt to determine the locus and nature of the trigger mechanism in pattern-sensitive epilepsy.' Brain 1975;98:365–380. The S339 revisión summarises: maximum sensitivity at 3 cycles/°, duty cycle around 50%, contrast increments >0.3 raise EEG activity, peak oscillation sensitivity at 20 Hz.",
+    "parameters": [
+      "20 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S339",
+        "title": "1. Introducción",
+        "url": "https://web.ua.es/es/gvc/documentos/trabajos-ergonomia-visual/epilepsia-fotosensible.pdf"
+      }
+    ]
+  },
+  {
+    "id": "field-56",
+    "title": "Klecany lab's one-millisecond pink-noise tone, up to a thousand times a night",
+    "method": "Sleep and event-locked stimulation",
+    "delivery": "Audio / external EEG",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "ongoing home sleep-lab experiment",
+    "claim": "Radio Prague (15 May 2024) quotes Daniela Dudysová at Národní ústav duševního zdraví in Klecany, near Prague. She says they watch the night's sleep trace and, when the signal rises and their algorithm sees the sleep-wake oscillation change, a tone sounds for one millisecond. Subjects get the pink noise up to a thousand times a night without really noticing it. The eight-week series goes home with them: a forehead band, stick-on electrodes, and earplugs. The station says this institute is the first to test pink noise on people with chronic insomnia of this kind. A participant named Kateřina is quoted. [S239]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S239",
+        "title": "Tschechische Forscher testen die Wirkung von rosa Rauschen bei chronischer Schlaflosigkeit",
+        "url": "https://deutsch.radio.cz/tschechische-forscher-testen-die-wirkung-von-rosa-rauschen-bei-chronischer-8817013"
+      }
+    ]
+  },
+  {
+    "id": "field-57",
+    "title": "Lewis, Levitt and CereBloom: phase-locked pink noise and a larger CSF wave",
+    "method": "Sleep and event-locked stimulation",
+    "delivery": "Audio / external EEG",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment",
+    "claim": "A 19 November 2026 write-up says MIT neuroscientist Laura Lewis and neuroengineer Joshua Levitt reported in Science Translational Medicine that very short pink-noise pulses, timed to the peaks of slow waves, enlarged the wave of cerebrospinal-fluid flow in sleep. Healthy adults fell asleep in an MRI wearing EEG caps. Lewis is quoted that they enlarged the Liquorfluss wave, \"etwas, was unseres Wissens bisher noch nicht möglich war.\" Levitt, formerly at Boston University and MIT, is named as co-founder and CTO of CereBloom. The piece points back to fr.de. [S234]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S234",
+        "title": "Laut einem Schlafexperiment: Rosa Rauschen erhöht den Flüssigkeitsfluss im Gehirn",
+        "url": "https://lomazoma.com/laut-einem-schlafexperiment-rosa-rauschen-erhoeht-den-fluessigkeitsfluss-im-gehirn/"
+      }
+    ]
+  },
+  {
+    "id": "field-58",
+    "title": "Teledyne's abandoned deep-sleep filing that triggers in the quiet stretches",
+    "method": "Sleep and event-locked stimulation",
+    "delivery": "Audio / external EEG",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent",
+    "claim": "US20190282812A1, filed 14 March 2019, priority 14 March 2018, status abandoned. Inventors Stephen Simons, Patrick Connolly, Renee Shimizu and Mario Aguilar-Simon; assignee Teledyne Scientific and Imaging LLC. After EEG shows stage 2 or 3, stimulation is gated to periods of lower spectral power and less synchrony. The text says those quieter, less synchronized periods are \"experimentally demonstrated to be negatively correlated with the resulting number of slow oscillations\" after the trigger. The example box is a device from Rio Grande Neurosciences, Dayton, Ohio, set to five cycles of 0.75 Hz oscillating current. The same paragraph names DUPTs or ongoing slow oscillations as alternatives. [S232]",
+    "parameters": [
+      "0.75 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S232",
+        "title": "Method for non-invasive enhancement of deep sleep",
+        "url": "https://patents.google.com/patent/US20190282812A1/en"
+      }
+    ]
+  },
+  {
+    "id": "field-60",
+    "title": "NUDZ 2023: eight weeks of home EEG-headband pink noise, keyed to brain activity",
+    "method": "Sleep and event-locked stimulation",
+    "delivery": "Audio / external EEG",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "recruitment notice",
+    "claim": "On 11 October 2023 the Czech National Institute of Mental Health called for people aged 18–45 with chronic insomnia, no serious added illness, and not on antidepressants or hypnotics. The method is named zpětnovazebné akustické stimulace: pink noise played in reaction to current brain activity. Steps listed: phone screen, a sleep exam in the NUDZ lab, then eight weeks at home with an EEG headband, plus questionnaires and cognitive tests. Pay up to 3000 Kč. Contact printed as linda.soukupova@nudz.cz. [S313]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S313",
+        "title": "Může růžový šum zlepšit Váš špatný spánek? Zapojte se do výzkumu!",
+        "url": "https://www.nudz.cz/aktuality-a-akce/muze-ruzovy-sum-zlepsit-vas-spatny-spanek-zapojte-se-do-vyzkumu"
+      }
+    ]
+  },
+  {
+    "id": "field-257",
+    "title": "Penn lab: seven nights of 50-decibel pink noise, REM counted in minutes",
+    "method": "Sleep and event-locked stimulation",
+    "delivery": "Audio / external EEG",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "experiment",
+    "claim": "Mathias Basner and colleagues at the University of Pennsylvania, written up from Sleep (DOI 10.1093/sleep/zsag001) by 20 Minuten (19 February 2026) and aponet (3 February 2026). Twenty-five healthy adults, ages 21 to 41, seven nights, eight hours each. Pink noise alone at 50 decibels went with almost 19 minutes less REM. Aircraft noise went with about 23 minutes less deep sleep (N3). The two together shortened both, and wake time rose by about 15 minutes, a rise the write-ups say did not appear for either alone. None of the subjects had used sleep sounds before. [S235][S237]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S235",
+        "title": "Hintergrundrauschen stört Schlaf stärker als gedacht",
+        "url": "https://www.20min.ch/story/hintergrundrauschen-stoert-schlaf-staerker-als-gedacht-103508680"
+      },
+      {
+        "id": "S237",
+        "title": "Schlafen bei Rosa Rauschen? So beeinflusst Pink Noise den Schlaf",
+        "url": "https://www.aponet.de/artikel/schlafen-bei-rosa-rauschen-so-beeinflusst-pink-noise-den-schlaf-32717"
+      }
+    ]
+  },
+  {
+    "id": "field-283",
+    "title": "Tsai et al. 2025 — Breathing Before Sleep with 40Hz Flickering Light: A Guided Rhythm Short Video App for Sleep Aid",
+    "method": "Sleep and event-locked stimulation",
+    "delivery": "Audio / external EEG",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "scholarly paper",
+    "claim": "Listed in the 'Cited By' section of US20220212030A1 as 'Tsai et al. | 2025 | Breathing Before Sleep with 40Hz Flickering Light: A Guided Rhythm Short Video App for Sleep Aid.' This is a 2025 work combining 40Hz light flicker (gamma-band) with guided breathing for sleep, packaged as a short-video app. It uses a rhythm visual, presumably with audio guidance, to entrain respiration and neural rhythms before sleep. [S361]",
+    "parameters": [
+      "40Hz"
+    ],
+    "sources": [
+      {
+        "id": "S361",
+        "title": "Enhancement of Focus and Concentration by Combination of Flashing Light, Sound, and/or Bin…",
+        "url": "https://patents.google.com/patent/US20220212030A1/en"
+      }
+    ]
+  },
+  {
+    "id": "field-286",
+    "title": "Arsen'ev, Sveshnikov and Dorokhov, 2017 Moscow falling-asleep note",
+    "method": "Sleep and event-locked stimulation",
+    "delivery": "Audio / external EEG",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "journal note",
+    "claim": "A citation line on the 2005 day-case anaesthesia paper names G. N. Arsen'ev, D. S. Sveshnikov and V. B. Dorokhov, \"Comparative analysis of the effect of stimulation with a binaural beat and similar kinds of sounds on the falling asleep process: A brief note\", Moscow University Biological Sciences Bulletin, 72, 1, pages 33-36 (2017), handle 10.3103/S0096392517010047. [S400]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S400",
+        "title": "A prospective, randomised, controlled study examining binaural beat audio and pre‐operativ…",
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2044.2005.04287.x"
+      }
+    ]
+  },
+  {
+    "id": "field-17",
+    "title": "US 6,017,302: portable weak sub-audio radiation at ½ Hz and 2.5 Hz",
+    "method": "Vibroacoustic and sub-audio delivery",
+    "delivery": "External transducer",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "patent",
+    "claim": "The prior-art discussion in Wang, Zou and Chen’s alpha-rhythm patent says US 6,017,302 (2000) generates ½ Hz and 2.5 Hz resonances. It describes the apparatus as a “portable battery powered source of weak sub-audio acoustic radiation” [S12].",
+    "parameters": [
+      "2.5 Hz"
+    ],
+    "sources": [
+      {
+        "id": "S199",
+        "title": "Method and apparatus for inducing alpha rhythm to the human body",
+        "url": "https://patents.google.com/patent/US20040143296A1/en"
+      },
+      {
+        "id": "S12",
+        "title": "Иди на свет: краткая история НИИ «Прометей» и пионера медиаарта Булата Галеева",
+        "url": "https://inde.io/article/3006-idi-na-svet-kratkaya-istoriya-nii-prometey-i-pionera-mediaarta-bulata-galeeva/"
+      }
+    ]
+  },
+  {
+    "id": "field-285",
+    "title": "Music Mattress: Vibroacoustic mattress with Olav Skille's original 7 low frequencies",
+    "method": "Vibroacoustic and sub-audio delivery",
+    "delivery": "External transducer",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "device (commercial product)",
+    "claim": "A product page from somatron-style.com offers a 'Music Mattress - Sound Mattress' for $2900. It has 4 low sound frequency transducers, 2 full range vibration speakers, and a tablet with amplifier. The tablet includes 'Olav Skille (The inventor of Vibroacoustic Therapy) Original 7 low sound frequencies' [S413]. The mattress is 27 inches wide by 74 inches long, uses STAPH-CHEK 20 healthcare fabric, and is described as a full body vibroacoustic mattress.",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S413",
+        "title": "Music Mattress - Sound Mattress \\| somatron-style",
+        "url": "https://www.somatron-style.com/musicmattress-thesoundwell-soundmattress"
+      }
+    ]
+  },
+  {
+    "id": "field-288",
+    "title": "Olav Skille’s 7 low-frequency vibroacoustic frequencies now sold in a Florida mat with 6 transducers",
+    "method": "Vibroacoustic and sub-audio delivery",
+    "delivery": "External transducer",
+    "document": "murmur-20261129-0536-qv9s.md",
+    "evidence": "device/therapy system",
+    "claim": "S427 identifies Sound Well Corp of Boca Raton, Florida as the official American representative of Olav Skille’s VibroAcoustic Therapy from Norway/Finland. S428 states the basic theory was defined by Olav Skille, Tony Wigram, and Petri Lehikoinen; VAT uses one amplitude-modulated sinusoidal tone to control stimuli. S429 describes TheSoundWell MAT: 6 built-in transducers, a music speaker, and a tablet with 7 low sound frequencies composed by Skille, size 27\" × 74\", weight 25 lbs. [S427][S428][S429]",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "S427",
+        "title": "Sound Well Corp - thesoundwellcorp- Reduce Stress & Anxiety With Vibroacoustic Therapy Sol…",
+        "url": "https://www.vibro-therapy.com/"
+      },
+      {
+        "id": "S428",
+        "title": "OlavSkilleFrequencylibrary - FYI - VibroAcoustic Therapy",
+        "url": "https://sites.google.com/site/olavskillefrequencylibrary/for-your-information"
+      },
+      {
+        "id": "S429",
+        "title": "TheSoundWell MAT \\| thesoundwellcorp",
+        "url": "https://www.vibro-therapy.com/product-page/thesoundwell-mat"
+      }
+    ]
+  },
+  {
+    "id": "noise-ffr",
+    "title": "Noise and the encoding of a harmonic complex",
+    "claim": "A study reported improved neural encoding under some low-noise conditions. Detection changes varied across listeners. Absolute laboratory sound levels require calibrated output.",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "Published literature",
+    "evidence": "Research report",
+    "parameters": [
+      "150 Hz"
+    ],
+    "sources": [
+      {
+        "id": "noise-ffr",
+        "title": "Noise and the encoding of a harmonic complex",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34473999/"
+      }
+    ]
+  },
+  {
+    "id": "noise-null",
+    "title": "Noise and near-threshold detection — inconsistent findings",
+    "claim": "Two experiments found no reliable behavioral benefit from added noise. Individuals differed in the direction and shape of their response.",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "Published literature",
+    "evidence": "Research report",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "noise-null",
+        "title": "Noise and near-threshold detection — inconsistent findings",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32286448/"
+      }
+    ]
+  },
+  {
+    "id": "beat-review",
+    "title": "Binaural stimulation and EEG — mixed findings",
+    "claim": "A systematic review found five studies supporting entrainment, eight with contradictory findings and one mixed outcome. Protocols varied substantially.",
+    "method": "Psychoacoustics and temporal modulation",
+    "delivery": "Audio",
+    "document": "Published literature",
+    "evidence": "Research report",
+    "parameters": [],
+    "sources": [
+      {
+        "id": "beat-review",
+        "title": "Binaural stimulation and EEG — mixed findings",
+        "url": "https://doi.org/10.1371/journal.pone.0286023"
+      }
+    ]
+  }
+]

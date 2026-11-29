@@ -1,10 +1,11 @@
+import {atlas,findingSource} from '../research/catalog';
 import {create} from 'zustand';
 import {parseProtocol,references,track,type Protocol,type Source} from './protocol';
 import {rateBanks} from '../synth/presets';
 
 export type Destination='carrier'|'binaural'|'visual';
 export const generatedSource:Source={document:'Cymatyx protocol author',reference:'Generated composition',status:'Unvalidated session design'};
-const knownSources:Source[]=[...Object.values(references),generatedSource];
+const knownSources:Source[]=[...Object.values(references),...atlas.map(findingSource),generatedSource];
 
 export function readProposal(text:string) {
   const p=parseProtocol(text.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));

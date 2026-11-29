@@ -1,6 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react';
-import {liveQuery} from 'dexie';
-import { db, type SessionRecord } from '../../session/db';
+import { type SessionRecord } from '../../session/db';
 import {elapsed,useTimeline,type TimelinePoint} from '../../session/timeline';
 
 const tracks = [
@@ -32,27 +31,11 @@ export function SessionClock() {
   return <time className="rack-clock" aria-label="Session elapsed time">{elapsed(ms)}</time>;
 }
 
-export const SessionTimeline=memo(function SessionTimeline() {
+export const SessionTimeline=memo(function SessionTimeline({record}:{record?:SessionRecord}) {
   const live=useTimeline();
-  const [sessions,setSessions]=useState<Pick<SessionRecord,'id'|'startedAt'|'goal'|'partial'>[]>([]);
-  const [selected,select]=useState('');
-  const [record,setRecord]=useState<SessionRecord>();
-  const [error,setError]=useState('');
+  const selected=record?.id;
   const [cursor,setCursor]=useState<number|null>(null);
-  useEffect(()=>{
-    const subscription=liveQuery(()=>db.sessions.orderBy('startedAt').reverse().toArray()).subscribe({
-      next:rows=>setSessions(rows.map(({id,startedAt,goal,partial})=>({id,startedAt,goal,partial}))),
-      error:()=>setError('Saved sessions could not be loaded.')
-    });
-    return ()=>subscription.unsubscribe();
-  },[]);
-  useEffect(()=>{
-    let active=true;
-    setRecord(undefined); setCursor(null);
-    if(selected) db.sessions.get(Number(selected)).then(r=>{if(active)setRecord(r);}).catch(()=>{if(active)setError('Session could not be opened.');});
-    return ()=>{active=false;};
-  },[selected]);
-  useEffect(()=>{if(live.running){select('');setCursor(null);}},[live.start,live.running]);
+  useEffect(()=>setCursor(null),[selected,live.start]);
   const points=useMemo(()=>{
     if(!selected) return live.points;
     if(record?.id!==Number(selected)) return [];
@@ -62,12 +45,9 @@ export const SessionTimeline=memo(function SessionTimeline() {
   const time=Math.min(duration,cursor??duration);
   const point=points.findLast(p=>p.ms<=time);
   return <section className="module history"><div className="panel-title"><h2>Session timeline</h2>
-    <select aria-label="Inspect session" className="jack-select" value={selected} onChange={e=>select(e.target.value)}>
-      <option value="">{live.running?'Live session':live.points.length?'Last run':'Current session'}</option>
-      {sessions.map(s=><option key={s.id} value={s.id}>{new Date(s.startedAt).toLocaleString()} · {s.goal}{s.partial?' · partial':''}</option>)}
-    </select></div>
-    {error && <p role="alert">{error}</p>}
-    {!points.length ? <p>{selected?'No recorded timeline samples.':'Start a session or choose a saved run.'}</p> : <>
+    <span className="unit-tag">{selected?'Recorded':live.running?'Live':'Standby'}</span></div>
+    {!points.length && <p>{selected?'No recorded timeline samples.':'Start a session or choose a saved run.'}</p>}
+    <>
       <div className="timeline-chart">{tracks.map(metric=>{
         const value=point?.[metric.key];
         return <div className="timeline-row" key={metric.key}><span>{metric.label}</span>
@@ -77,11 +57,11 @@ export const SessionTimeline=memo(function SessionTimeline() {
           </svg><output>{value==null?'—':Number(value.toFixed(2))+' '+metric.unit}</output></div>;
       })}</div>
       <label className="timeline-scrub"><time>{elapsed(time)}</time>
-        <input aria-label="Inspect timeline time" type="range" min="0" max={duration} step="1" value={time} onChange={e=>setCursor(e.target.valueAsNumber)}/>
+        <input aria-label="Inspect timeline time" type="range" disabled={!points.length} min="0" max={duration} step="1" value={time} onChange={e=>setCursor(e.target.valueAsNumber)}/>
         <time>{elapsed(duration)}</time></label>
       <div className="screen-foot"><span>{point?.bpm!=null?'Pulse locked':point?.camera==='lost'?'Face lost':point?.camera==='tracking'?'Face tracked · acquiring pulse':'No pulse reading'}</span>
       {cursor!==null && <button onClick={()=>setCursor(null)}>{!selected && live.running?'Follow live':'Jump to end'}</button>}</div>
       {selected && record && !record.timeline && <small>Older session · only stored biometric readings are available.</small>}
-    </>}
+    </>
   </section>;
 });

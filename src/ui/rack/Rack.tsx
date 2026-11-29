@@ -5,7 +5,6 @@ import {ExperimentLog} from '../instruments/ExperimentLog';
 import { usePacer } from '../../session/resonance';
 import { StereoScope } from '../instruments/StereoScope';
 import { Mixer } from '../instruments/Mixer';
-import { SessionTimeline } from '../instruments/SessionTimeline';
 import { PulseCapture } from '../instruments/PulseCapture';
 import { FrequencyControls } from '../instruments/FrequencyControls';
 import type { FrequencyAction } from '../../synth/frequency';
@@ -92,7 +91,7 @@ export function Rack({ page, visuals, setVisuals, onPlayer, immersive, toggleImm
       </section>
       </main>
       <div hidden={page!=='Composer'}><Composer/></div>
-      <div hidden={page!=='Experiments'}><ExperimentLog/><SessionTimeline/></div>
+      <div hidden={page!=='Experiments'}><ExperimentLog/></div>
     </div>
   );
 }

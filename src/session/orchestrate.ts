@@ -141,7 +141,7 @@ export function createOrchestrator(workletUrl: string) {
     if (usePacer.getState().stage >= 0 && f.interval && f.interval.t > (intervals.at(-1)?.t ?? -Infinity))
       intervals.push(f.interval);
     frameListener(f);
-    bus.getState().patch({ bpm: f.bpm, hrv_rmssd: f.hrv, coherence: f.coherence, sqi: f.sqi, confidence: f.confidence, engine_method: f.method }, f.t);
+    bus.getState().patch({ ...(f.bpm!==null?{last_pulse:{bpm:f.bpm,at:Date.now()}}:{}), pulse_degraded:f.acquisition==='degraded', bpm: f.bpm, hrv_rmssd: f.hrv, coherence: f.coherence, sqi: f.sqi, confidence: f.confidence, engine_method: f.method }, f.t);
     const s = bus.getState().signals;
     if (s.session_state === 'warming' && f.bpm !== null) {
       session.warmed();
@@ -254,7 +254,7 @@ export function createOrchestrator(workletUrl: string) {
     synth.stop();
     calBpm = [];
     prev = null;
-    bus.getState().patch({ ...NO_READING, beat_hz: null, carrier_hz: null, pulse_depth: null, master_gain: null, breath_rate: null, cam_live: false, cam_status: 'off' });
+    bus.getState().patch({ ...NO_READING, last_pulse:null, pulse_degraded:false, beat_hz: null, carrier_hz: null, pulse_depth: null, master_gain: null, breath_rate: null, cam_live: false, cam_status: 'off' });
   }
 
   function end(): Promise<void> {

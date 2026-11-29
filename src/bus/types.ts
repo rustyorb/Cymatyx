@@ -13,6 +13,8 @@ export interface BusSignals {
   sqi: number | null; // 0..1
   confidence: number | null; // 0..1
   engine_method: Exclude<RppgMethod, 'auto'> | null;
+  last_pulse: {bpm:number;at:number} | null;
+  pulse_degraded:boolean;
   // calibration
   rsa_baseline: number | null;
   // audio params (rules -> synth)
@@ -46,6 +48,7 @@ export const INITIAL_SIGNALS: BusSignals = {
   sqi: null,
   confidence: null,
   engine_method: null,
+  last_pulse:null, pulse_degraded:false,
   rsa_baseline: null,
   beat_hz: null,
   carrier_hz: null,

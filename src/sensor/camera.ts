@@ -149,11 +149,13 @@ export async function startCamera(
         ctx.drawImage(el, 0, 0, W, H);
         const lm = landmarker.detectForVideo(el, performance.now()).faceLandmarks[0];
         if (lm) {
+          const previous = rects;
           rects = roiRects(lm, W, H);
           const r = rects;
           const sample = (name: RoiName) => meanRgb(ctx.getImageData(r[name].x, r[name].y, r[name].w, r[name].h).data);
           onStatus('tracking');
-          onSample({ t: frameTime, rois: { forehead: sample('forehead'), cheekL: sample('cheekL'), cheekR: sample('cheekR') } });
+          const move = previous ? Math.hypot(r.forehead.x-previous.forehead.x,r.forehead.y-previous.forehead.y)/Math.max(1,r.forehead.w/.36) : 0;
+          onSample({ t: frameTime, motion:move, rois: { forehead: sample('forehead'), cheekL: sample('cheekL'), cheekR: sample('cheekR') } });
         } else {
           rects = null;
           onStatus('lost');

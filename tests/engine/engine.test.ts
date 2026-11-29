@@ -60,6 +60,16 @@ describe('HeartbeatEngine', () => {
     expect(f!.method).toBeNull();
   });
 
+  it('tracks one exposed region and rejects sustained camera motion',()=>{
+    const engine=new HeartbeatEngine(),rows=synthRgb({bpm:75,n:360}),dark={r:0,g:0,b:0};
+    let frame:BioFrame|null=null;
+    rows.forEach(([r,g,b],i)=>{
+      frame=engine.process({t:i*1000/30,motion:i>335?.1:0,rois:{forehead:dark,cheekL:{r,g,b},cheekR:dark}},'pos');
+      if(i===330){expect(frame.bpm).toBeCloseTo(75,0);expect(frame.acquisition).toBe('degraded');expect(frame.regions?.find(v=>v.name==='cheekL')?.weight).toBe(1);}
+    });
+    expect(frame!.bpm).toBeNull();
+  });
+
   it('flat input after warm-up still yields no BPM', () => {
     const e = new HeartbeatEngine();
     let f: BioFrame | null = null;

@@ -1478,3 +1478,8 @@ html {
     grid-template-columns: minmax(0,1fr);
   }
 }
+.instrument-shell .workbench .camera-unit .glass { width:100%; height:auto; min-height:0; aspect-ratio:4 / 3; }
+.camera-unit .glass video,.camera-test-feed video { object-fit:contain; }
+.pulse-quality,.roi-diagnostics { display:block;font:11px/1.5 var(--font-mono);color:var(--honey); }
+.roi-diagnostics { padding:6px; }.breath-orb { margin:6px auto; width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#36283e,#17131c);box-shadow:inset 0 1px 5px #0008; }
+.breath-orb i { width:88%;height:88%;border-radius:50%;background:radial-gradient(ellipse at 36% 32%,#f1dbff,#ae82cf 42%,#4a3459 86%);transform:scale(var(--breath-scale,.42));transition:transform .08s linear; }

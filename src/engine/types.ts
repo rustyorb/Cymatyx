@@ -8,6 +8,7 @@ export interface Rgb {
 /** One camera frame reduced to mean colour per region of interest. `t` in ms (performance.now()). */
 export interface RoiSample {
   t: number;
+  motion?: number; // ROI centre displacement in face widths per frame
   rois: Record<RoiName, Rgb>;
 }
 export interface SpectrumPoint {
@@ -19,7 +20,9 @@ export interface BioFrame {
   interval?: import('./beats').RrPoint;
   t: number;
   lighting?: 'Too dark' | 'Optimal' | 'Overexposed';
-  acquisition?: 'collecting' | 'weak' | 'disagreement' | 'settling' | 'locked';
+  acquisition?: 'collecting' | 'weak' | 'disagreement' | 'settling' | 'locked' | 'degraded';
+  regions?: {name:RoiName; bpm:number; sqi:number; weight:number}[];
+  prominence?:number;
   bpm: number | null;
   hrv: number | null; // RMSSD ms
   coherence: number | null; // 0..100

@@ -54,10 +54,7 @@ test('authors, reopens and plays a layered score and exports its measured run', 
   await page.getByRole('link',{name:'Experience',exact:true}).click();
   await expect(page.getByLabel('Composed visual layers')).toBeVisible({timeout:45000});
   await expect(page.locator('.visual-entrainment').getByLabel('Score transport')).toContainText('Opening');
-  await expect.poll(()=>page.evaluate(async()=>{
-    const path='/src/composer/state.ts';
-    return (await import(path)).displayClock.light;
-  })).toBeGreaterThan(.005);
+  await expect.poll(()=>page.evaluate(()=>window.__cymatyx?.scoreLight()??0)).toBeGreaterThan(.005);
   await expect(page.locator('.visual-entrainment').getByLabel('Score transport')).toContainText('exceeds half the frame rate');
   await page.getByRole('button',{name:'STOP',exact:true}).click();
   await page.getByRole('link',{name:'Experiments',exact:true}).click();

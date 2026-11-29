@@ -7,7 +7,7 @@ import { useSignal } from './bus/useSignal';
 import { GoalSelector } from './ui/instruments/GoalSelector';
 import { SessionClock } from './ui/instruments/SessionTimeline';
 import { PowerSwitch } from './ui/instruments/PowerSwitch';
-import { useComposition,useScores } from './composer/state';
+import { displayClock,useComposition,useScores } from './composer/state';
 import workletUrl from './synth/worklet.ts?worker&url';
 
 // One orchestrator per page. Module scope keeps StrictMode's double-render from spawning two loops.
@@ -25,10 +25,10 @@ function audioLevel(): number {
 }
 declare global {
   interface Window {
-    __cymatyx?: { audioLevel: () => number };
+    __cymatyx?: { audioLevel: () => number; scoreLight: () => number };
   }
 }
-if (import.meta.env.DEV) window.__cymatyx = { audioLevel }; // dev/e2e only, never in the production bundle
+if (import.meta.env.DEV) window.__cymatyx = { audioLevel, scoreLight:()=>displayClock.light }; // dev/e2e only, never in the production bundle
 
 const pages = ['Experience','Instrument','Composer','Experiments','Research','Settings'] as const;
 export type Workspace = typeof pages[number];

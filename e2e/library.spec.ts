@@ -1,0 +1,33 @@
+import {test,expect} from '@playwright/test';
+test('finds a score, edits its optical routing, saves a variation and recalls it after reload',async({page})=>{
+  await page.goto('/');
+  await page.getByText(/Composition library ·/).first().click();
+  await page.getByLabel('Search compositions').first().fill('engraver');
+  await page.getByRole('button',{name:'Replace slot A and arm for next start'}).click();
+  await page.getByRole('link',{name:'Composer',exact:true}).click();
+  await expect(page.getByLabel('Score name',{exact:true})).toHaveValue('Pulse Engraver');
+  await page.getByText(/Modulation matrix ·/).click();
+  await page.getByLabel('Modulation amount').fill('0.25');
+  await page.getByRole('button',{name:'Connect route'}).click();
+  await expect(page.getByText('Modulation matrix · 2 routes')).toBeVisible();
+  await page.getByText(/Composition library ·/).click();
+  await page.getByLabel('Save edited score as').fill('Engraver variation');
+  await page.getByRole('button',{name:'Save slot A to library'}).click();
+  await page.reload();
+  await page.getByText(/Composition library ·/).click();
+  await page.getByLabel('Search compositions').fill('Engraver variation');
+  await page.getByRole('button',{name:'Review editable copy'}).click();
+  const p=JSON.parse(await page.getByLabel('Review and edit protocol JSON').inputValue());
+  expect(p.name).toBe('Engraver variation');expect(p.segments[0].tracks[0].modulation).toHaveLength(2);
+});
+test('adapts a reported atlas frequency into a sourced editable layer',async({page})=>{
+  await page.goto('/#research');
+  await page.getByRole('searchbox').fill('field-9');
+  await page.getByText('Adapt to a synthesis layer').click();
+  await page.locator('.atlas-panel').getByRole('button',{name:'206 Hz',exact:true}).click();
+  await page.getByLabel('Layer destination').selectOption('carrier');
+  await page.getByRole('button',{name:'Review atlas draft'}).click();
+  const p=JSON.parse(await page.getByLabel('Review and edit protocol JSON').inputValue());
+  expect(p.segments[0].tracks[0].params.carrier).toBe(206);
+  expect(p.sources[0].reference).toContain('field-9');
+});

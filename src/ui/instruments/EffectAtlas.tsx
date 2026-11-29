@@ -1,11 +1,13 @@
 import {useState} from 'react';
-import {atlas,findingSource,findResearch} from '../../research/catalog';
+import {atlas,findingSource,findResearch,reportedHz} from '../../research/catalog';
 import {track,parseProtocol} from '../../composer/protocol';
 import {useProposal} from '../../composer/proposals';
 
 export function EffectAtlas({query}:{query:string}){
-  const [method,filter]=useState(''),[id,pick]=useState(''),[frequency,tune]=useState(''),[route,setRoute]=useState('rate');
+  const [method,filter]=useState(''),[id,pick]=useState(''),[entryValue,setEntryValue]=useState({id:'',hz:''}),[route,setRoute]=useState('rate');
   const found=findResearch(query,method),r=found.find(x=>x.id===id)??found[0];
+  const frequency=entryValue.id===r?.id?entryValue.hz:'';
+  function tune(hz:string){setEntryValue({id:r?.id??'',hz});}
   function stage(){
     if(!r||frequency.trim()===''||!Number.isFinite(+frequency))return;
     const t=track(route==='visual'?'visual':'audio','study'),param=route==='visual'?'rate':route;
@@ -20,5 +22,6 @@ export function EffectAtlas({query}:{query:string}){
     {r?<article><small>{r.delivery} · {r.id}</small><h3>{r.title}</h3><p>{r.claim}</p><p><b>Reported parameters</b> · {r.parameters.join(' / ')||'No explicit Hz or timing value indexed'}</p><p><b>Evidence</b> · {r.evidence} · {r.document}</p>
     <details><summary>Source trail ({r.sources.length})</summary>{r.sources.map(s=><p key={s.id}><a href={s.url} target="_blank" rel="noreferrer">{s.id} · {s.title} ↗</a></p>)}</details>
     <details><summary>Adapt to a synthesis layer</summary><p>Choose your own Hz and destination. This creates an editable audio or screen interpretation. Equipment and outcomes described above belong to the source.</p>
+    <div className="rate-keys" aria-label="Reported Hz values">{reportedHz(r).map(n=><button key={n} aria-pressed={frequency===String(n)} onClick={()=>tune(String(n))}>{n} Hz</button>)}</div>
     <div className="design-grid"><label>Study frequency (Hz)<input type="number" step="any" value={frequency} onChange={e=>tune(e.target.value)}/></label><label>Layer destination<select value={route} onChange={e=>setRoute(e.target.value)}><option value="rate">Audio modulation</option><option value="carrier">Carrier pitch</option><option value="binaural">Interaural offset</option><option value="visual">Screen modulation</option></select></label><button disabled={!frequency.trim()||!Number.isFinite(+frequency)} onClick={stage}>Review atlas draft</button></div></details></article>:<p>No matching findings.</p>}</div></section>;
 }

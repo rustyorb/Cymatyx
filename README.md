@@ -119,12 +119,12 @@ The worker keeps up to 240 timestamped samples per region. At 30 fps this covers
 | Stage | What the engine does |
 |---|---|
 | Extract | AUTO compares GREEN, CHROM and POS. Settings also offers LGI, which projects out the dominant RGB direction before extracting the green residual. |
-| Fuse regions | The engine scores the forehead and each cheek separately. It discards regions below half the strongest regional SQI and weights the remaining traces by quality. |
+| Fuse regions | The engine scores the forehead and each cheek separately. It groups matching spectral peaks, downweights poorly exposed regions and combines the strongest cluster. |
 | Estimate frequency | Frame timestamps determine the effective sample rate. The engine scans 45–180 BPM and refines the spectral peak between bins. AUTO favors the current method until a rival clears its switching margin. |
-| Lock | At least two regional peaks must agree with the fused peak within 5 BPM. The recent 60-frame history must contain 45 gated estimates spanning at most 8 BPM and supporting the current estimate. Weak, disagreeing and settling signals have distinct acquisition states. |
+| Lock | Regional agreement supports acquisition. A single well-exposed region can qualify with a strong, stable spectrum. Tracking uses hysteresis while motion, lost tracking or stale input can interrupt a reading. |
 | Estimate variability | The engine interpolates pulse maxima between frames to estimate beat intervals and RMSSD. A beat tracker reconciles overlapping windows. |
 | Score coherence | At least 15 RR samples spanning 20 seconds are required. The worker resamples up to two minutes of intervals at 4 Hz and scores concentration around the dominant frequency in the 0.03–0.4 Hz band. A 0.03 Hz cycle takes about 33 seconds. |
-| Recover | A gap longer than one second resets the analysis window. Missing measurements render as `--`. |
+| Recover | A gap longer than one second resets the analysis window. The BPM display labels a last-valid value with its age for up to eight seconds. Feedback and session logging use current measurements. |
 
 [Engine implementation](src/engine/engine.ts) · [Coherence calculation](src/engine/coherence.ts) · [Synthetic-signal tests](tests/engine/)
 
@@ -143,6 +143,14 @@ The audio worklet generates three stereo layers with carrier multipliers of 1, 1
 <summary><b>Guided presets, optical feedback and visual timing</b></summary>
 
 On **Instrument → Session presets**, select a composition to preview its instructions and frequencies. **Apply preset** sets the sound, pacing, feedback and visual pattern. Start the session and toggle **Visuals on** for simultaneous output. The frequency bank can change just the carrier, beat or visual rate. Numeric controls accept intermediate values.
+
+**Composition library** in Experience and Composer adds 22 editable multitrack scores. Try **Phantom Root** for the missing fundamental, **Threshold of Lock** for oscillator synchronization, or **Pulse Engraver** to route the measured pulse to pitch and geometry. Select **Review editable copy** to inspect a score or **Replace slot and arm for next start** to prepare playback. **Save edited score as** keeps variations in this browser. The **Modulation matrix** adds layer waveforms or current optical measurements to a parameter on top of its keyframes.
+
+**Research → Frequency & effect atlas** indexes 129 findings, including historical designs, technical models, mixed findings, and external-hardware protocols. Inspect the reported parameters and source trail before adapting a finding into a score. A browser synthesis adaptation carries the research reference into Composer.
+
+![Editable composition library and layer map](docs/readme/hybrid/score-library.webp)
+
+![Research workspace showing a sourced Harmonic Box X finding and its reported frequencies](docs/readme/hybrid/effect-atlas.webp)
 
 **My presets** saves your settings locally under a name. Recall a saved combination after reopening the app, or save under the same name to update it. The hardware-output switch is independent of preset recall.
 
@@ -172,7 +180,7 @@ Kokoro Heart provides local speech output. **Talk to Cymatyx** starts microphone
 
 In **Settings**, choose fixed local responses or enable **LLM**. For OpenAI, Anthropic, OpenRouter, or NanoGPT, select the provider, enter an API key, choose **Save key & load models**, and pick the **Default model**. A local or custom OpenAI-compatible server can also supply a model.
 
-When you select a cloud model, your chat request can include the transcript, recent turns, and session readings. The camera frames are processed in the browser. Keep the local `.speech/` directory private.
+With a model selected, ask for an atlas lookup, a variation of a named score, or a comparison with a recorded session. The coach can stage a validated editable proposal, recall a recorded score, or save a named composition. Inspect the proposal in Composer and arm the score when ready. A cloud conversation can include the transcript, recent turns, instrument configuration and requested score or session data, including biometric summaries and experience notes. The camera frames are processed in the browser. Keep the local `.speech/` directory private.
 
 Automatic coaching responds to session events and periodic check-ins. Its validator checks generated coaching lines against a word limit, excluded claims and the numbers available in the session. A rejected line falls back to a local template. The synth ducks to 35% of its session gain while the coach speaks.
 

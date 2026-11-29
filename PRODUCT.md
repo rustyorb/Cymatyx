@@ -1,6 +1,6 @@
 # Product
 
-> Carried forward from v1 on 2026-09-04 (product truth held; the code did not). v2 is a from-scratch rebuild — see docs/superpowers/specs/2026-09-04-cymatyx-v2-design.md.
+> Updated 2026-11-29: retain v2's working engine and original research purpose; the presentation direction below supersedes the September rack-first design.
 
 <!-- impeccable:product-schema 1 -->
 
@@ -39,7 +39,9 @@ Solo sessions at a desk or couch: face visible to the webcam, reasonable lightin
 
 **NEVER cyan. Ever** (Kyle, 2026-09-01 — permanent, applies to every surface). The app's current slate-950/cyan look is incumbent code, not approved identity: it is slated for replacement by the visual world chosen for cymatyx.com. Dark-neon "biohacker dashboard" and soft wellness pastels are both named ruts to avoid.
 
-**Visual north star (Kyle, 2026-09-01): instrument-grade skeuomorphism** at the audio-plugin craft bar (UAD / Kontakt-library level — photoreal panels, sculpted controls, worn hardware). Bound by the honesty rule that plugin skeuomorphism usually breaks: every rendered control, meter, jack, and lamp maps to a real parameter or real pipeline state — no imaginary-hardware decoration, no controls that do nothing. v2 builds its face on the Stitch "Silver Rack" render (design-vault/stitch/stitch-drop-2026-09-01, variant 3): nixie readouts, coiled cables, cream VU, red mushroom START. Asset/texture waves follow the working loop.
+**Visual north star (2026-11-29): modern, immersive, powered-on instrumentation.** Graphite/near-black surfaces, restrained luminous accents, excellent typography, dimensional controls where useful, and a visually compelling live field. No cyan. The old Silver Rack and Figma component kit are historical exploration, not mandatory templates. Avoid both imitation vintage hardware and generic wellness/admin dashboards. The interface should feel like an instrument for exploration, not a DAW or a configuration form.
+
+**Experience architecture:** default to a usable session experience, with direct manual instrument controls readily accessible. Advanced composition, experiment analysis, and research browsing deserve dedicated workspaces rather than accumulating on the Instrument page. Preserve existing capabilities and data formats; reorganize access instead of removing features. The AI should ultimately help users understand, select, create and edit sessions through natural language, with inspectable protocol drafts and explicit user control over playback. See [UX direction](docs/ux-direction.md).
 
 Name: Cymatyx. Domain: cymatyx.com. Voice: honest instrumentation over wellness marketing — the author is explicitly motivated to redirect frequency/entrainment tech toward transparent, measurable, helpful use. Cited research (Oster 1973; Iaccarino et al., Nature 2016; Martorell et al., Cell 2019; Thaut 2005) is part of the product's credibility posture and must not be overstated.
 

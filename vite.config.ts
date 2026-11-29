@@ -1,3 +1,5 @@
+import { cloudProviders } from './server/cloudProviders';
+import { localSpeech } from './speech/plugin';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -40,7 +42,7 @@ function mockProviders(): Plugin {
         if (url === '/models') return send(200, { data: [{ id: 'mock-model' }, { id: 'kokoro' }] });
         if (url === '/audio/voices') return send(200, { voices: ['af_sky', 'am_adam'] });
         if (url === '/audio/speech') return send(200, beepWav(), 'audio/wav');
-        if (url === '/chat/completions') return send(200, { choices: [{ message: { content: 'Mock brain says: breathe with the ring.' } }] });
+        if (url === '/chat/completions') return send(200, { choices: [{ message: { content: 'Mock brain says: breathe with the guide.' } }] });
         send(404, { error: 'unknown mock route' });
       });
     },
@@ -48,7 +50,7 @@ function mockProviders(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [tailwindcss(), react(), mockProviders()],
-  server: { port: 3000, host: '0.0.0.0' },
+  plugins: [tailwindcss(), react(), mockProviders(), cloudProviders(), localSpeech()],
+  server: { port: 3000, host: '0.0.0.0', watch: { ignored: ['**/.speech/**'] }, fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.speech/**'] } },
   worker: { format: 'es' },
 });

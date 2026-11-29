@@ -1,3 +1,4 @@
+import { bus } from '../../bus/store';
 import { useSettings, settings } from '../../voice/settings';
 import { useSignal } from '../../bus/useSignal';
 
@@ -13,7 +14,7 @@ export function CoachModule() {
         <span className="label">{speaking ? 'speaking' : 'quiet'}</span>
       </div>
       <label className="flex items-center gap-2">
-        <input type="checkbox" checked={coach.enabled} onChange={(e) => settings.getState().set({ coach: { enabled: e.target.checked } })} />
+        <input type="checkbox" checked={coach.enabled} onChange={(e) => { settings.getState().set({ coach: { enabled: e.target.checked } }); bus.getState().set('coach_enabled', e.target.checked); }} />
         <span className="label">Enabled</span>
       </label>
       <label className="block space-y-1">

@@ -48,7 +48,7 @@ export function createSession(deps: { now: () => number } = { now: Date.now }) {
       bus.getState().reset();
     },
     /** Moves to summary first, then persists; a failed write is reported on the rack, never re-run by a second STOP. */
-    async end(): Promise<SessionRecord> {
+    async end(timeline?: SessionRecord['timeline'], partial = false): Promise<SessionRecord> {
       const avg = (xs: (number | null)[]) => {
         const v = xs.filter((x): x is number => x !== null);
         return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
@@ -63,9 +63,10 @@ export function createSession(deps: { now: () => number } = { now: Date.now }) {
         peakCoherence: coh.length ? Math.max(...coh) : null,
         samples: series.length,
         rsaBaseline: bus.getState().signals.rsa_baseline,
-        series,
+        series, timeline, partial,
       };
-      bus.getState().set('session_state', 'summary');
+      if (partial) bus.getState().reset();
+      else bus.getState().set('session_state', 'summary');
       try {
         rec.id = await db.sessions.add(rec);
       } catch (e) {

@@ -1,14 +1,15 @@
+import { settings, useSettings } from '../../voice/settings';
 import { bus } from '../../bus/store';
 import { useSignal } from '../../bus/useSignal';
 
 /** Front-of-rack coach strip: the mute latch and exactly the last line spoken. */
 export function CoachStrip() {
-  const enabled = useSignal('coach_enabled');
+  const enabled = useSettings((s) => s.coach.enabled);
   const last = useSignal('coach_last_line');
   const speaking = useSignal('coach_speaking');
   return (
     <div className="flex items-center gap-3" aria-label="Coach strip">
-      <button type="button" className="btn-round" style={{ width: 56, height: 56, fontSize: 8 }} aria-pressed={enabled} onClick={() => bus.getState().set('coach_enabled', !enabled)}>
+      <button type="button" className="btn-round" title={enabled ? 'Mute automatic coaching' : 'Enable automatic coaching'} aria-pressed={enabled} onClick={() => { settings.getState().set({ coach: { enabled: !enabled } }); bus.getState().set('coach_enabled', !enabled); }}>
         COACH
       </button>
       <div

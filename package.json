@@ -10,7 +10,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "speech:install": "node speech/install.mjs",
+    "postinstall": "npm run speech:install",
+    "predev": "npm run speech:install",
+    "prepreview": "npm run speech:install"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "0.10.35",

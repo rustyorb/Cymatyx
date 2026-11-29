@@ -6,7 +6,7 @@ import type { Player } from '../../src/voice/player';
 import type { Moment } from '../../src/voice/lines';
 
 function harness(over: Partial<VoiceSettings> = {}, brainImpl?: (m: Moment) => Promise<string>) {
-  const cfg: VoiceSettings = { ...DEFAULT_SETTINGS, ...over };
+  const cfg: VoiceSettings = { ...DEFAULT_SETTINGS, tts: { ...DEFAULT_SETTINGS.tts, output: 'server' }, ...over };
   const spoken: string[] = [];
   const played: number[] = [];
   let t = 0;
@@ -77,6 +77,15 @@ describe('coach', () => {
     expect(bus.getState().signals.coach_last_line).toBe(h.spoken.at(-1));
   });
 
+  it('answers a question before camera startup through the configured speech route without discovery', async () => {
+    const h = harness();
+    bus.getState().set('tts_status', 'off');
+    await expect(h.coach.ask('What is my pulse?')).resolves.toMatch(/reading yet/);
+    bus.getState().set('bpm', 72);
+    await expect(h.coach.ask('What is my pulse now?')).resolves.toContain('72 beats per minute');
+    expect(h.played).toHaveLength(2);
+  });
+
   it('rate-limits non-forced lines and keeps only the newest pending one', async () => {
     const h = harness();
     h.coach.start();
@@ -98,16 +107,16 @@ describe('coach', () => {
     h.coach.start();
     bus.getState().set('session_state', 'calibrating');
     await flush();
-    expect(h.spoken[0]).toMatch(/^Breathe with the ring/);
+    expect(h.spoken[0]).toMatch(/^Breathe with the guide/);
     h.coach.stop();
   });
 
   it('uses the LLM line when it is honest', async () => {
-    const h = harness({ brain: { mode: 'llm', baseUrl: 'http://x', model: 'm' } }, async () => 'Breathe slowly with the ring, I am listening.');
+    const h = harness({ brain: { mode: 'llm', baseUrl: 'http://x', model: 'm' } }, async () => 'Breathe slowly with the guide, I am listening.');
     h.coach.start();
     bus.getState().set('session_state', 'calibrating');
     await flush();
-    expect(h.spoken[0]).toBe('Breathe slowly with the ring, I am listening.');
+    expect(h.spoken[0]).toBe('Breathe slowly with the guide, I am listening.');
     h.coach.stop();
   });
 

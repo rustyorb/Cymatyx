@@ -9,7 +9,7 @@ export function PowerSwitch({ onStart, onEnd }: { onStart: () => void; onEnd: ()
       <button type="button" className={`mushroom ${idle ? '' : 'stop'}`} onClick={idle ? onStart : onEnd}>
         {idle ? 'START' : 'STOP'}
       </button>
-      <span className="label">{idle ? 'Start sequence' : `Session ${state}`}</span>
+
     </div>
   );
 }

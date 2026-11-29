@@ -8,3 +8,6 @@ test-results
 .DS_Store
 Thumbs.db
 PRODUCT.md
+
+.speech/
+speech/__pycache__/

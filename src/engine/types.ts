@@ -16,6 +16,8 @@ export interface SpectrumPoint {
 }
 export interface BioFrame {
   t: number;
+  lighting?: 'Too dark' | 'Optimal' | 'Overexposed';
+  acquisition?: 'collecting' | 'weak' | 'disagreement' | 'settling' | 'locked';
   bpm: number | null;
   hrv: number | null; // RMSSD ms
   coherence: number | null; // 0..100
@@ -29,6 +31,7 @@ export interface BioFrame {
 
 export const EMPTY_FRAME = (t: number): BioFrame => ({
   t,
+  acquisition: 'collecting',
   bpm: null,
   hrv: null,
   coherence: null,

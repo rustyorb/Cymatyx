@@ -30,3 +30,18 @@ export const bus = create<BusStore>((set) => ({
       return { signals, stamps: {} };
     }),
 }));
+
+
+// The selected device belongs to this browser origin. Camera permission stays browser-managed.
+try {
+  const saved = localStorage.getItem('cymatyx-camera');
+  if (saved) bus.getState().set('cam_device', saved);
+} catch { /* storage can be disabled */ }
+bus.subscribe((current, previous) => {
+  const device = current.signals.cam_device;
+  if (device === previous.signals.cam_device) return;
+  try {
+    if (device) localStorage.setItem('cymatyx-camera', device);
+    else localStorage.removeItem('cymatyx-camera');
+  } catch { /* in-memory selection still works */ }
+});

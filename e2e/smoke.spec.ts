@@ -37,7 +37,7 @@ test('rack boots honest, START opens the loop and lights the jacks, STOP closes 
   await expect(page.getByRole('status', { name: /camera live/i })).toBeVisible({ timeout: 45_000 });
   await expect(page.getByTestId('session-state')).toHaveText(/warming|calibrating/);
   // Rules ran: the patch bay carries the goal preset, not dashes.
-  await expect(page.getByText('Beat Hz').locator('..')).not.toContainText('--');
+  await expect(page.getByRole('region', {name:'Patch bay'}).getByText('Beat Hz', {exact:true}).locator('..')).not.toContainText('--');
   // Synth ran: the analyser sees real samples (the first patch sets master gain 0.6; the worklet glides to it per block).
   await expect.poll(() => page.evaluate(() => window.__cymatyx?.audioLevel() ?? 0), { timeout: 10_000 }).toBeGreaterThan(0.01);
   await page.getByRole('link', { name: 'Settings' }).click();

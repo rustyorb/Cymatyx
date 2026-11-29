@@ -1,13 +1,13 @@
 <p align="center"><img src="docs/readme/hero.webp" alt="Cymatyx biofeedback instrument. The console shows its resonance field beside the optical camera input." width="100%"></p>
-<p align="center"><em>A rhythm you can hear, a signal you can watch.</em></p>
-<p align="center">A desktop-browser instrument for exploring pulse, stereo sound and paced motion.<br>Track your face, tune the carrier and beat, and follow the visual field alongside the audio.<br>Camera processing and the default speech models run locally.</p>
+<p align="center">Cymatyx is a desktop-browser instrument for composing with sound, light and your optical pulse.<br>Start with a guided preset, write a multitrack score, or compare two sessions using their recorded signals.<br>Camera processing and the default speech models run locally.</p>
 <p align="center">
 <img src="https://img.shields.io/badge/sensor-webcam%20rPPG-b979f2?style=for-the-badge&amp;labelColor=19161e" alt="sensor: webcam rPPG">
-<img src="https://img.shields.io/badge/audio-binaural%20%2B%20isochronic-ea79ad?style=for-the-badge&amp;labelColor=19161e" alt="audio: binaural + isochronic">
+<img src="https://img.shields.io/badge/synthesis-multitrack%20stereo-ea79ad?style=for-the-badge&amp;labelColor=19161e" alt="Multitrack stereo synthesis">
+<img src="https://img.shields.io/badge/visuals-layered%20GLSL-c6a6f3?style=for-the-badge&amp;labelColor=19161e" alt="Layered GLSL visuals">
 <img src="https://img.shields.io/badge/voice-Kokoro%20%2B%20Whisper-ffa66b?style=for-the-badge&amp;labelColor=19161e" alt="voice: Kokoro + Whisper">
-<img src="https://img.shields.io/badge/unit%20tests-119%20passing-b979f2?style=for-the-badge&amp;labelColor=19161e" alt="unit tests: 119 passing">
+<img src="https://img.shields.io/badge/unit%20tests-Vitest-b979f2?style=for-the-badge&amp;labelColor=19161e" alt="Unit tests with Vitest">
 </p>
-<p align="center"><a href="#open-the-instrument">Open</a> · <a href="#watch-the-field-change">Watch</a> · <a href="#how-it-works">Signal path</a> · <a href="#a-look-around">Tour</a> · <a href="#your-first-session">First session</a> · <a href="#inside-the-instrument">Features</a> · <a href="#questions">Questions</a> · <a href="#for-tinkerers">Tinkerers</a></p>
+<p align="center"><a href="#open-the-instrument">Setup</a> · <a href="#choose-a-starting-point">Presets and experiments</a> · <a href="#multitrack-sessions">Composer</a> · <a href="#how-it-works">Signal path</a> · <a href="#your-first-session">First session</a> · <a href="#questions">Questions</a> · <a href="#for-tinkerers">Development</a></p>
 
 <p align="center"><img src="docs/readme/divider.svg" alt="" width="100%"></p>
 
@@ -22,6 +22,8 @@ npm run dev
 ```
 
 3. Open [localhost:3000](http://localhost:3000) in Chrome or Edge. The first installation downloads the local speech models.
+
+**Windows:** After the initial `npm install`, double-click `start.bat` to launch Cymatyx and open it in your default browser. Leave the console open while you use the app. End any active session in the instrument, then double-click `stop.bat` to shut down the server and its local speech workers.
 
 <details>
 <summary><b>Speech installation and network access</b></summary>
@@ -38,13 +40,24 @@ Set `CYMATYX_PYTHON` to your Python executable if setup cannot find it. Run `npm
 
 <p align="center"><sub>The capture script enters successive carrier values in the running app. Each frame shows the resulting preview with its carrier value captioned below. Audio and camera capture are off during this tuning demonstration.</sub></p>
 
+## Choose a starting point
+
+| If you want to… | Start here |
+|---|---|
+| Hear what a preset changes | Open **Session presets**, select **Pitch comparison · 432 / 440** and click **Apply preset**. Route 440 Hz to **Audio carrier** to change pitch while the beat and visual rate stay steady. |
+| Use your pulse as an input | Apply **Pulse mirror**, enable visual output and start a session. Once the camera acquires a pulse, the optical waveform shapes the sound envelope and field brightness. |
+| Write a score | Open **Multitrack session composer**. The opening segment pairs a Harmonic Box X voice with a cortical spiral. Add a track, draw a parameter change with keyframes and export the score as JSON. |
+| Compare two arrangements | Configure scores A and B and choose the assignment in the composer. After each run, open **Experiment log**, add a rating and inspect signal quality alongside the biometric differences. |
+
+![Pulse mirror selected in Session presets, with its carrier, beat and visual rates and the frequency routing controls visible](docs/readme/session-presets.png)
+
 <p align="center"><img src="docs/readme/divider.svg" alt="" width="100%"></p>
 
 ## How it works
 
 <p align="center"><img src="docs/readme/flow.svg" alt="The webcam feeds the pulse engine, the signal monitor displays the measurement, and session rules drive the stereo synth and audio-paced visuals." width="100%"></p>
 
-The camera measures color changes in three skin regions. The session rules read available measurements and adjust audio parameters. The visual output takes its pace from the audio clock. Before a session starts, the captured console reads:
+The camera measures color changes in the forehead and both cheeks. Session rules use pulse and coherence estimates to adjust the synth. Pulse mirror also sends the optical waveform to the audio envelope and visual brightness between rule updates. In a composed session, the audio clock advances the score and the browser presents its visual layers on available display frames. Before a session starts, the console shows the following status.
 
 ```text
 Camera offline
@@ -79,6 +92,23 @@ Static preview · visuals off
 
 ## Inside the instrument
 
+### Multitrack sessions
+
+The **Multitrack session composer** layers a score over any instrument preset. Arrange reusable segments, automate track parameters on a timeline and branch on measured BPM, SQI or coherence. Individual audio and visual layers can run freely or join a Kuramoto-style oscillator network. Both the protocol JSON and the recorded run retain source references and evidence status.
+
+![Cymatyx composer showing a Harmonic Box X voice, an independent visual layer and its scale automation curve](docs/readme/session-composer.png)
+
+| Compose | Available controls |
+|---|---|
+| Stereo audio | Multiple carriers, combined binaural and monaural offsets, Harmonic Box X, independent ear modulation, AM/FM, chirps, pulse packets, noise mix, orbit, pan and far-ear delay |
+| Procedural visuals | Independently colored left/right GLSL layers with cortical spirals, Julia fractals, interference patterns and harmonic rosettes |
+| Hardware light | Existing AudioStrobe plus SpectraStrobe stereo RGB encoding and local recording playback with reference detection |
+| Experiments | Fixed or randomized A/B arms, an instrument-only baseline, session notes, subjective ratings, quality and screen-correlation diagnostics, biometric CSV and full-run JSON |
+
+![Production capture of the procedural spiral composited over the original resonance field](docs/readme/composed-field.png)
+
+Open **Instrument → Multitrack session composer**, choose **Play score on session start**, then press **START**. Switch **Visuals on** to display the score. After **STOP**, open **Experiment log** to compare and export runs. The guide covers composing a first session, protocol fields, frequency catalog IDs, audio routing and the limits of software timing measurements. [Session composer and protocol guide](docs/session-protocol.md)
+
 <details open>
 <summary><b>Optical pulse acquisition</b></summary>
 
@@ -86,12 +116,12 @@ The worker keeps up to 240 timestamped samples per region. At 30 fps this covers
 
 | Stage | What the engine does |
 |---|---|
-| Extract | GREEN uses the green-channel trace. CHROM and POS combine color channels to reduce changes shared across channels. You can select a method in Settings or leave AUTO enabled. |
+| Extract | AUTO compares GREEN, CHROM and POS. Settings also offers LGI, which projects out the dominant RGB direction before extracting the green residual. |
 | Fuse regions | The engine scores the forehead and each cheek separately. It discards regions below half the strongest regional SQI and weights the remaining traces by quality. |
 | Estimate frequency | Frame timestamps determine the effective sample rate. The engine scans 45–180 BPM and refines the spectral peak between bins. AUTO favors the current method until a rival clears its switching margin. |
 | Lock | At least two regional peaks must agree with the fused peak within 5 BPM. The recent 60-frame history must contain 45 gated estimates spanning at most 8 BPM and supporting the current estimate. Weak, disagreeing and settling signals have distinct acquisition states. |
 | Estimate variability | The engine interpolates pulse maxima between frames to estimate beat intervals and RMSSD. A beat tracker reconciles overlapping windows. |
-| Score coherence | At least 15 RR samples spanning 20 seconds are required. The worker resamples the interval series at 4 Hz and measures the share of power around its dominant frequency between approximately 0.033 and 0.4 Hz. |
+| Score coherence | At least 15 RR samples spanning 20 seconds are required. The worker resamples up to two minutes of intervals at 4 Hz and scores concentration around the dominant frequency in the 0.03–0.4 Hz band. A 0.03 Hz cycle takes about 33 seconds. |
 | Recover | A gap longer than one second resets the analysis window. Missing measurements render as `--`. |
 
 [Engine implementation](src/engine/engine.ts) · [Coherence calculation](src/engine/coherence.ts) · [Synthetic-signal tests](tests/engine/)
@@ -108,11 +138,28 @@ The audio worklet generates three stereo layers with carrier multipliers of 1, 1
 </details>
 
 <details>
-<summary><b>Four visual methods</b></summary>
+<summary><b>Guided presets, optical feedback and visual timing</b></summary>
 
-On **Instrument → Visual entrainment**, choose Resonance field, Bilateral sweep, Radial expansion, or Orbital pursuit. Toggle **Visuals on** before or during a session. The resonance field shows a static preview at rest. Its simulated geometry responds to carrier frequency, and its motion uses the audio clock. The pulse waveform and pulse spectrum display camera measurements separately.
+On **Instrument → Session presets**, select a composition to preview its instructions and frequencies. **Apply preset** sets the sound, pacing, feedback and visual pattern. Start the session and toggle **Visuals on** for simultaneous output. The frequency bank can change just the carrier, beat or visual rate. Numeric controls accept intermediate values.
 
-**Beats per visual cycle** controls the pacing. At an 8 Hz audio beat and 16 beats per cycle, one visual cycle takes two seconds. Switching patterns or disabling visuals leaves the session running.
+**My presets** saves your settings locally under a name. Recall a saved combination after reopening the app, or save under the same name to update it. The hardware-output switch is independent of preset recall.
+
+| Start with | What to do |
+|---|---|
+| Pulse mirror | Hold your face steady until the camera locks. Each valid optical sample shapes the synth envelope and field brightness. Camera, filtering and display delays affect timing relative to the heartbeat. |
+| Coherence composition | Follow the 0.1 Hz guide. Upper harmonics crossfade at the chosen coherence threshold. |
+| Vascular tide | Breathe normally and watch the 33-second pacing guide. The controller compares HR and coherence readings across a 15-second observation interval. It measures optical pulse, without a blood pressure or vascular-tone sensor. |
+| Tension and release | Follow the hand pacer while breathing normally. With coach and TTS enabled, short cached voice cues mark rising and falling phases. |
+| Theta drift | Set two frequency rails or tell the coach “set drift rails from 4 to 8 Hz”. Linked visuals follow the changing audio beat. |
+| Fundamental and octave | Compare one audio beat with two visual pulses. Quadrature study instead offsets the two sides by 90 degrees. |
+
+The seven-frequency sweep replaces the default 30-second baseline when selected before START. The guide steps through 0.5, 0.25, 0.15, 0.10, 0.075, 0.05 and 0.04 Hz. Each stage allows one settling cycle, three analysis cycles and 2.5 seconds for beat collection. Fourier projection estimates gain in BPM per unit cue and phase relative to the guide. At least two usable stages with a fit of 50% or higher are needed to select the strongest tested frequency. The reference is the displayed cue. Actual respiration and muscle force are unmeasured.
+
+**Visual entrainment** includes the four geometric modes plus pulse field, orthogonal split, red frequency ramp and uniform Ganzfeld. An 8 Hz beat divided by 16 produces one visual cycle every two seconds. Display timing offers duty or pulse width, phase and a hold-time/scan-out model. Browser output is frame-quantized. Fast settings may alias and saturated red flicker can provoke photosensitive seizures.
+
+**AudioStrobe** accepts local stereo recordings through the browser audio player. Each channel is demodulated at 19.2 kHz. The separate hardware-output switch encodes a stereo pulse train on the session audio output. Use a compatible decoder and a signal path that preserves the carrier. Hardware brightness and actual monitor persistence require external measurement. Named frequency bands and presets describe signal settings and creative intent.
+
+The pacing modes and cue-response sweep are Cymatyx implementations inspired by the Vaschillos’ work. The intermediate frequencies, stage lengths and fit threshold are application choices. [Seven-frequency study](https://www.scitepress.org/Papers/2009/14340/) · [Cardiovascular loop model](https://www.scitepress.org/Papers/2010/26912/) · [Rhythmical muscle tension study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3094735/)
 
 </details>
 
@@ -182,11 +229,12 @@ The browser processes camera frames. Local Whisper transcribes microphone turns 
 | Instrument detail | Current implementation |
 |---|---|
 | Optical input | Forehead and both cheeks, timestamped RGB samples |
-| Pulse extraction | GREEN, CHROM and POS, plus AUTO selection |
+| Pulse extraction | GREEN, CHROM, POS and LGI, with AUTO selection among GREEN, CHROM and POS |
 | Analysis window | Up to 240 frames; analysis starts at 90 samples and publication also requires a stable candidate |
-| Calibration | 30 seconds; at least five BPM readings for an RSA baseline |
-| Rules | Goal-based modulation on a 500 ms tick |
-| Verification | 119 passing unit tests; three Playwright scenarios cover session lifecycle, provider checks, and dictated conversation |
+| Calibration | Default 30-second RSA baseline, or an optional seven-rate cue-response sweep |
+| Timing | Goal-based modulation updates every 500 ms. The audio worklet advances score segments and keyframes on the sample clock. Display updates follow the browser frame cadence. |
+| Signal tests | Vitest covers optical pulse estimation, cue-response calibration, stereo synthesis, light decoding, oscillator coupling and synthetic illumination contamination. |
+| Browser tests | Playwright covers preset recall, score editing and playback, experiment export, both light formats, session start and stop, and voice workflows. |
 
 ```sh
 npm test

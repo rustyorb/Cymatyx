@@ -1,4 +1,8 @@
 import {startTimeline} from './timeline';
+import {prepareRun,useComposition,displayClock,presentedFrame} from '../composer/state';
+import {Recorder} from '../composer/experiment';
+import { calibration, DelayBudget, paceHz, sweepHz, transfer, updatePulse, useFeedback, usePacer } from './resonance';
+import type { RrPoint } from '../engine/beats';
 import {capturePulseSample, finishPulseCapture} from '../sensor/pulseCapture';
 import { useInstrumentSettings, cycleSeconds } from '../rules/breathingPatterns';
 import { frequencies, useManualFrequency, type FrequencyAction } from '../synth/frequency';
@@ -43,16 +47,55 @@ export function createOrchestrator(workletUrl: string) {
   let frameListener: (f: BioFrame) => void = () => {};
 
   let unsubscribeControls: (() => void) | undefined;
+  let unsubscribeFeedback: (() => void) | undefined;
+  let intervals: RrPoint[] = [];
+  const delayBudget = new DelayBudget();
+  let latestSample = 0;
+  let recorder:Recorder|null=null;
+  let logging=0;
+  function beginStage(stage: number) {
+    const hz = sweepHz[stage];
+    const epoch = performance.now();
+    intervals = [];
+    usePacer.setState({stage, epoch, hz});
+    applyTuning();
+    calTimer = window.setTimeout(() => {
+      const result = transfer(hz, epoch, intervals);
+      const results = [...usePacer.getState().results, result];
+      usePacer.setState({results});
+      if (stage + 1 < sweepHz.length) return beginStage(stage + 1);
+      const candidates = results.flatMap(r => r && r.fit >= 0.5 ? [r] : []);
+      const peak = candidates.length >= 2 ? candidates.reduce((a,b) => a.amplitude > b.amplitude ? a : b).hz : null;
+      usePacer.setState({stage: -1, peak});
+      calibration.setState({results,peak});
+      if (peak) useFeedback.setState({pace: 'calibrated'});
+      applyTuning();
+      session.calibrated(null);
+    }, 4000 / hz + 2500);
+  }
   function applyTuning() {
     if (!prev) return;
     const {pattern, volume} = useInstrumentSettings.getState();
     const out = { ...prev, ...useManualFrequency.getState(), breath_rate: cycleSeconds(pattern, prev.breath_rate), master_gain: prev.master_gain * volume * (bus.getState().signals.coach_speaking ? DUCK : 1) };
-    synth.setParams(out);
+    const config = useFeedback.getState();
+    const pacer = usePacer.getState();
+    const hz = pacer.stage >= 0 ? pacer.hz : paceHz(config.pace, pacer.peak) || (config.somatic ? 0.1 : 0);
+    if (hz !== pacer.hz) {
+      usePacer.setState({hz, epoch: performance.now()});
+      delayBudget.clear();
+      usePacer.setState({response:null});
+    }
+    if (hz) out.breath_rate = 1 / hz;
+    const coherence = bus.getState().signals.coherence;
+    synth.setParams({ ...out, layer_gain: Number(!config.gate || (coherence !== null && coherence >= config.threshold)),
+      drift_low: config.drift ? config.low : 0, drift_high: config.high });
     bus.getState().patch(out);
   }
 
   function changeFrequency(action: FrequencyAction): string {
+    delayBudget.clear();
     if (action.parameter === 'auto') {
+      useFeedback.setState({drift:false});
       useManualFrequency.setState({}, true);
       applyTuning();
       return 'Adaptive tuning restored for both frequencies.';
@@ -60,6 +103,7 @@ export function createOrchestrator(workletUrl: string) {
     const { label, min, max } = frequencies[action.parameter];
     if (!Number.isFinite(action.value) || action.value < min || action.value > max)
       return `The ${label.toLowerCase()} control accepts ${min} to ${max} hertz.`;
+    if (action.parameter === 'beat_hz') useFeedback.setState({drift:false});
     useManualFrequency.setState({ [action.parameter]: action.value });
     applyTuning();
     return `${label} set to ${action.value} hertz${prev ? '.' : ' for session start.'}`;
@@ -68,6 +112,11 @@ export function createOrchestrator(workletUrl: string) {
   const startCalibration = () => {
     calBpm = [];
     clearTimeout(calTimer);
+    if (useFeedback.getState().sweep) {
+      usePacer.setState({results: [], peak: null});
+      beginStage(0);
+      return;
+    }
     calTimer = window.setTimeout(() => {
       if (bus.getState().signals.session_state !== 'calibrating') return;
       // RSA baseline = HR swing over the guided-breath window; null when there is not enough evidence.
@@ -79,6 +128,18 @@ export function createOrchestrator(workletUrl: string) {
   const onFrame = (f: BioFrame) => {
     if (bus.getState().signals.cam_status === 'lost') return;
     lastFrameAt = Date.now();
+    latestSample = f.t;
+    if(recorder) {
+      recorder.frame(f);
+      synth.metrics(performance.now()-f.t<=STALE_MS ? {bpm:f.bpm,coherence:f.coherence,sqi:f.sqi} : {bpm:null,coherence:null,sqi:null});
+    }
+    if (f.bpm === null) delayBudget.clear();
+    const ms = Math.min(100, 1000 / Math.max(10, f.fps ?? 30));
+    const pulse = useFeedback.getState().cardiac && performance.now() - f.t < 250 ? f.pulse ?? 0 : 0;
+    updatePulse(pulse, ms);
+    synth.setParams({cardiac: pulse, ramp_ms: ms});
+    if (usePacer.getState().stage >= 0 && f.interval && f.interval.t > (intervals.at(-1)?.t ?? -Infinity))
+      intervals.push(f.interval);
     frameListener(f);
     bus.getState().patch({ bpm: f.bpm, hrv_rmssd: f.hrv, coherence: f.coherence, sqi: f.sqi, confidence: f.confidence, engine_method: f.method }, f.t);
     const s = bus.getState().signals;
@@ -93,7 +154,13 @@ export function createOrchestrator(workletUrl: string) {
     const s = bus.getState().signals;
     if (s.cam_status !== status) bus.getState().set('cam_status', status);
     // No face → the tracker cannot vouch for a reading: the tubes go dark until it is back.
-    if (status === 'lost' && s.cam_status !== 'lost') bus.getState().patch({ ...NO_READING });
+    if (status === 'lost' && s.cam_status !== 'lost') {
+      if(recorder) synth.metrics({bpm:null,coherence:null,sqi:null});
+      delayBudget.clear();
+      bus.getState().patch({ ...NO_READING });
+      updatePulse(0, 30);
+      synth.setParams({cardiac: 0, layer_gain: Number(!useFeedback.getState().gate)});
+    }
   };
 
   function fail(e: Error) {
@@ -116,6 +183,7 @@ export function createOrchestrator(workletUrl: string) {
       const handle = await startCamera(cam_device, (sample) => {
         if (my !== gen) return;
         capturePulseSample(sample);
+        recorder?.camera(sample);
         engine?.push(sample, bus.getState().signals.method_select);
       }, onStatus, fail);
       if (my !== gen) {
@@ -137,6 +205,7 @@ export function createOrchestrator(workletUrl: string) {
       return;
     }
     unsubscribeControls = useInstrumentSettings.subscribe(applyTuning);
+    unsubscribeFeedback = useFeedback.subscribe(applyTuning);
     prev = modulate({ bpm: null, coherence: null, goal }, null);
     applyTuning();
     tick = window.setInterval(() => {
@@ -145,14 +214,33 @@ export function createOrchestrator(workletUrl: string) {
       if (s.cam_live && s.cam_status === 'tracking' && Date.now() - lastFrameAt > STALE_MS) onStatus('lost');
       else if (s.cam_live && s.bpm !== null && Date.now() - lastFrameAt > STALE_MS) bus.getState().patch({ ...NO_READING });
       if (s.session_state !== 'active' && s.session_state !== 'calibrating') return;
-      prev = modulate({ bpm: s.bpm, coherence: s.coherence, goal: s.goal }, prev);
+      const hz = usePacer.getState().hz;
+      const response = hz && usePacer.getState().stage < 0
+        ? delayBudget.evaluate(latestSample, hz <= 0.04 ? 15000 : 5000, bus.getState().signals.bpm, s.coherence) : null;
+      if (response) usePacer.setState({response});
+      if (!hz || response) prev = modulate({ bpm: s.bpm, coherence: s.coherence, goal: s.goal }, prev);
       applyTuning();
     }, TICK_MS);
+    const run=prepareRun();
+    if(run && synth.playProtocol(run.protocol)) {
+      const context=synth.analyser!.context as AudioContext;
+      recorder=new Recorder(run,context.sampleRate,context.outputLatency??null);
+      useComposition.setState({run,notice:''});
+      const log=()=>recorder?.log(performance.now(),bus.getState().signals.cam_status,presentedFrame(displayClock.contextTime()));
+      log();logging=window.setInterval(log,250);
+    } else if(run) useComposition.setState({notice:'This browser is using native oscillators. Protocol tracks require AudioWorklet.'});
   }
 
   async function teardown() {
     finishPulseCapture();
+    clearInterval(logging);
+    recorder=null;useComposition.setState({run:null});
     unsubscribeControls?.();
+    unsubscribeFeedback?.();
+    delayBudget.clear();
+    usePacer.setState({stage: -1, hz: 0});
+    intervals = [];
+    updatePulse(0, 1);
     unsubscribeControls = undefined;
     clearInterval(tick);
     clearTimeout(calTimer);
@@ -174,12 +262,14 @@ export function createOrchestrator(workletUrl: string) {
       const wasActive = bus.getState().signals.session_state === 'active';
       const hadCamera = !!cam;
       const timeline = finishTimeline?.();
+      recorder?.log(performance.now(),bus.getState().signals.cam_status,presentedFrame(displayClock.contextTime()));
+      const experiment=recorder?.data;
       finishTimeline = null;
       await teardown();
       if (wasActive) {
-        const rec = await session.end(timeline);
+        const rec = await session.end(timeline,false,experiment);
         void coach.sessionEnd(rec); // spoken from the record's numbers, after the live bus went dark
-      } else if (hadCamera) await session.end(timeline,true);
+      } else if (hadCamera) await session.end(timeline,true,experiment);
       else session.abort();
     })().finally(() => {
       ending = null;

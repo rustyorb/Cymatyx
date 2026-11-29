@@ -1,5 +1,6 @@
 export type SessionState = 'idle' | 'warming' | 'calibrating' | 'active' | 'summary';
-export type RppgMethod = 'green' | 'chrom' | 'pos' | 'auto';
+export type { RppgMethod } from '../engine/types';
+import type { RppgMethod } from '../engine/types';
 export type Goal = 'RELAXATION' | 'FOCUS' | 'ENERGY';
 export type BreathPhase = 'inhale' | 'hold' | 'exhale' | 'rest';
 

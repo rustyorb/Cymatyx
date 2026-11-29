@@ -1,5 +1,5 @@
 const MERGE_MS = 150; // two detections closer than this are the same beat (min plausible RR is 333 ms)
-const KEEP_MS = 60_000; // tachogram history
+const KEEP_MS = 120_000; // includes three cycles of 0.03 Hz pacing
 
 export interface RrPoint {
   t: number; // ms, time of the second beat of the pair

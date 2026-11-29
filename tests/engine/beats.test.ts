@@ -16,10 +16,12 @@ describe('BeatTracker', () => {
     expect(b.rr().map((p) => p.rr)).toEqual([1000, 1200]);
   });
 
-  it('forgets beats older than 60 s', () => {
+  it('retains slow vascular cycles and forgets beats older than 120 s', () => {
     const b = new BeatTracker();
     b.add([0, 1000, 70_000]);
-    expect(b.count).toBe(1);
+    expect(b.count).toBe(3);
+    b.add([121_001]);
+    expect(b.count).toBe(2);
   });
 
   it('accepts unsorted input and ignores non-finite times', () => {

@@ -1,5 +1,20 @@
 export type RgbRow = [number, number, number];
 
+/** LGI removes the dominant RGB direction before reading the green residual. */
+export function lgiTrace(rows: RgbRow[]) {
+  const gram = Array.from({length: 3}, () => [0, 0, 0]);
+  for (const rgb of rows)
+    for (let i = 0; i < 3; i++)
+      for (let j = 0; j < 3; j++) gram[i][j] += rgb[i] * rgb[j];
+  let axis = [1, 1, 1];
+  for (let step = 0; step < 12; step++) {
+    const next = gram.map(row => row.reduce((sum, x, i) => sum + x * axis[i], 0));
+    const length = Math.hypot(...next) || 1;
+    axis = next.map(v => v / length);
+  }
+  return rows.map(rgb => rgb[1] - axis[1] * rgb.reduce((sum, x, i) => sum + x * axis[i], 0));
+}
+
 export function std(x: number[]): number {
   if (!x.length) return 0;
   const m = x.reduce((a, v) => a + v, 0) / x.length;

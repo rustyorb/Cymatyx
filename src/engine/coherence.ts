@@ -5,7 +5,7 @@ export const COHERENCE_MIN_BEATS = 15;
 export const COHERENCE_MIN_SPAN_MS = 20_000;
 const RESAMPLE_HZ = 4;
 // Tachogram band 0.033–0.4 Hz expressed in cycles/min for powerSpectrum's BPM-unit scan.
-const BAND_LO_CPM = 2;
+const BAND_LO_CPM = 1.8;
 const BAND_HI_CPM = 24;
 
 /**

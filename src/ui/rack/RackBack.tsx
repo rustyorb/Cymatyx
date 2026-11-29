@@ -20,7 +20,7 @@ function Jack({ signal, label, digits }: { signal: NumericKey; label: string; di
   );
 }
 
-const METHODS: RppgMethod[] = ['auto', 'pos', 'chrom', 'green'];
+const METHODS: RppgMethod[] = ['auto', 'pos', 'chrom', 'green', 'lgi'];
 
 /** Back of the rack (M1 minimal): the live rules→synth patch, engine method, camera input. */
 export function RackBack() {

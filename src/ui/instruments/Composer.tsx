@@ -1,0 +1,156 @@
+import {useEffect,useState} from 'react';
+import {geometries,parseProtocol,references,shapes,track,type Kind,type Protocol,type Segment,type Signal,type Track} from '../../composer/protocol';
+import {displayClock,useComposition,useScores,type Arm} from '../../composer/state';
+import {download} from './ExperimentLog';
+
+const labels:Record<string,string>={rate:'Oscillator Hz',phase:'Initial phase °',coupling:'Coupling rad/s',evolution:'Evolution ±Hz',gain:'Gain',depth:'AM depth',
+  carrier:'Carrier Hz',binaural:'Interaural offset Hz',monaural:'Within-ear offset Hz',rightRateOffset:'Right AM offset Hz',rightPhase:'Right phase °',
+  fm:'FM deviation Hz',noise:'Noise mix',chirp:'Chirp Hz/s',packetPulses:'Pulses per packet',packetRest:'Rest cycles',pan:'Stereo pan −1…1',orbit:'Pan orbit Hz',
+  itd:'Far-ear delay µs (0–2000)',distance:'Distance factor (≥1)',lag:'Coupling phase lag °',
+  scale:'Geometry scale',movement:'Movement cycles/s',rotation:'Rotation °/s'};
+const templates=['Stereo voice','Harmonic Box X','AM/FM chirp','Noise packets','Orbiting voice','Cortical spiral','Julia fractal','Interference','Harmonic rosette'];
+function newTrack(index:number) {
+  const kind:Kind=index<5?'audio':'visual';
+  const t=track(kind,crypto.randomUUID());
+  t.name=templates[index];
+  if(index===1){Object.assign(t.params,{monaural:12,binaural:6,depth:0});t.box=true;t.sources=[references.box];}
+  if(index===2) {Object.assign(t.params,{fm:35,chirp:2,depth:.55,rightRateOffset:.25});t.sources=[references.mixed];}
+  if(index===3) {Object.assign(t.params,{noise:.85,packetPulses:3,packetRest:2,rate:4});t.sources=[references.packet];}
+  if(index===4) {Object.assign(t.params,{orbit:.1,itd:650});t.sources=[references.spatial];}
+  if(kind==='visual'){t.geometry=geometries[index-5];t.sources=[references.geometry];}
+  return t;
+}
+function Numeric({label,value,change,min}:{label:string;value:number;change:(v:number)=>void;min?:number}) {
+  return <label>{label}<input type="number" step="any" min={min} defaultValue={value} key={value} onBlur={e=>{
+    if(e.target.validity.valid && Number.isFinite(e.target.valueAsNumber))change(e.target.valueAsNumber);
+    else e.target.value=String(value);
+  }} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/></label>;
+}
+function AutomationCurve({layer,param,duration,pick}:{layer:Track;param:string;duration:number;pick:(at:number,value:number)=>void}) {
+  const base=layer.params[param],keys=layer.automation[param]??[];
+  const points=[{at:0,value:base},...keys,{at:duration,value:keys.at(-1)?.value??base}];
+  const min=Math.min(...points.map(p=>p.value)),max=Math.max(...points.map(p=>p.value));
+  const span=max-min||Math.max(1,Math.abs(base));
+  const y=(v:number)=>max===min?35:65-60*(v-min)/span;
+  return <svg viewBox="0 0 600 70" className="score-curve" role="img" aria-label={'Automation curve for '+labels[param]}
+    onClick={e=>{
+      const box=e.currentTarget.getBoundingClientRect();
+      const t=Math.max(0,Math.min(1,(e.clientX-box.left)/box.width))*duration;
+      const fraction=Math.max(0,Math.min(1,(65-(e.clientY-box.top)/box.height*70)/60));
+      pick(Number(t.toFixed(3)),Number((max===min?base:min+fraction*span).toFixed(4)));
+    }} preserveAspectRatio="none">
+    <path d="M0 35H600" stroke="#57485b" strokeDasharray="3 4"/>
+    <polyline fill="none" stroke="#b8a6eb" strokeWidth="2" points={points.map(p=>(p.at/duration*600)+','+y(p.value)).join(' ')}/>
+    {keys.map(k=><circle key={k.at} cx={k.at/duration*600} cy={y(k.value)} r="3" fill="#f3c985"/>)}
+  </svg>;
+}
+function TransportMonitor(){
+  const run=useComposition(s=>s.run);
+  const [readout,setReadout]=useState('');
+  useEffect(()=>{
+    if(!run)return;
+    const timer=setInterval(()=>{
+      const f=displayClock.frame;
+      if(!f)return;
+      const seg=run.protocol.segments.find(s=>s.id===run.protocol.sequence[f.index]);
+      const rendered=performance.now()-displayClock.renderedAt<150;
+      const hz=rendered && displayClock.refreshMs?1000/displayClock.refreshMs:0;
+      const warnings=[];
+      if(f.outOfBand)warnings.push('carrier exceeded audio Nyquist');
+      if(f.peak>1)warnings.push('mix exceeded digital full scale');
+      if(hz && f.visuals.some(v=>Math.abs(v.speed)>hz/2)) warnings.push('visual modulation exceeds half the frame rate');
+      setReadout([seg?seg.name+' · '+f.seconds.toFixed(1)+' s':'Score finished', 'synchrony '+f.order.toFixed(2),
+        hz?hz.toFixed(1)+' displayed frames/s':'overlay inactive',...warnings].join(' · '));
+    },250);
+    return ()=>clearInterval(timer);
+  },[run]);
+  return run?<output aria-label="Score transport">{readout}</output>:null;
+}
+export function Composer() {
+  const settings=useScores();
+  const {armed,run,spectra,notice}=useComposition();
+  const score=settings[settings.slot];
+  const [segId,selectSeg]=useState('');
+  const seg=score.segments.find(s=>s.id===segId)??score.segments[0];
+  const [trackId,selectTrack]=useState('');
+  const layer=seg.tracks.find(t=>t.id===trackId)??seg.tracks[0];
+  const [template,setTemplate]=useState(0);
+  const [param,setParam]=useState('gain'),[at,setAt]=useState(0),[value,setValue]=useState(.5);
+  const [message,report]=useState('');
+  const [sourceDoc,setDoc]=useState(''),[reference,setRef]=useState(''),[evidence,setEvidence]=useState('Experimental composition');
+  function update(fn:(p:Protocol,s:Segment,t:Track)=>void) {
+    const copy=structuredClone(score),s=copy.segments.find(v=>v.id===seg.id)!;
+    fn(copy,s,s.tracks.find(v=>v.id===layer?.id)!);
+    try{const valid=parseProtocol(JSON.stringify(copy));useScores.setState({[settings.slot]:valid});report('');}
+    catch(e){report(String(e));}
+  }
+  const key=layer && Object.hasOwn(layer.params,param)?param:'gain';
+  function removeSequence(i:number){update(p=>{p.sequence.splice(i,1);});}
+  return <section className="module score-panel"><details><summary>Multitrack session composer</summary>
+    <p>Choose a score, arrange segments, then enable playback for the next session. The score runs over the instrument preset. Switch Visuals on to display its layers.</p>
+    <div className="design-grid">
+      <label>Edit score<select value={settings.slot} onChange={e=>{useScores.setState({slot:e.target.value as Arm});report('');}}><option>A</option><option>B</option></select></label>
+      <label>Score name<input value={score.name} onChange={e=>update(p=>{p.name=e.target.value;})}/></label>
+      <label><input type="checkbox" checked={armed} onChange={e=>useComposition.setState({armed:e.target.checked})}/>Play score on session start</label>
+      <label><input type="checkbox" checked={settings.randomize} onChange={e=>useScores.setState({randomize:e.target.checked})}/>Randomize A/B on start</label>
+      <Numeric label="Instrument-only baseline (s)" min={0} value={settings.baseline} change={baseline=>useScores.setState({baseline})}/>
+      <label><input type="checkbox" checked={spectra} onChange={e=>useComposition.setState({spectra:e.target.checked})}/>Encode SpectraStrobe RGB from score</label>
+    </div>
+    <p>{run?'Session score: '+run.protocol.name+' · arm '+run.arm+'. Edits apply next session.':notice || 'Place a visual track on the left, right or both channels to drive its SpectraStrobe color. The hardware route requires an audio sample rate above 39.4 kHz.'}</p>
+    <h3>Arrangement</h3>
+    <TransportMonitor/>
+    <ol className="score-order">{score.sequence.map((id,i)=><li key={i}>
+      <button aria-pressed={id===seg.id} onClick={()=>selectSeg(id)}>{score.segments.find(s=>s.id===id)?.name}</button>
+      <button aria-label={'Move position '+(i+1)+' earlier'} disabled={!i} onClick={()=>update(p=>{[p.sequence[i-1],p.sequence[i]]=[p.sequence[i],p.sequence[i-1]];})}>←</button>
+      <button aria-label={'Remove position '+(i+1)} disabled={score.sequence.length===1} onClick={()=>removeSequence(i)}>×</button>
+    </li>)}</ol>
+    <div className="design-grid"><label>Segment library<select value={seg.id} onChange={e=>selectSeg(e.target.value)}>{score.segments.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+      <button onClick={()=>{const id=crypto.randomUUID();update(p=>{p.segments.push({id,name:'Segment '+(p.segments.length+1),duration:20,tracks:[]});p.sequence.push(id);});selectSeg(id);}}>New segment</button>
+      <button onClick={()=>update(p=>{p.sequence.push(seg.id);})}>Append selected segment again</button>
+      <label>Segment name<input value={seg.name} onChange={e=>update((_,s)=>{s.name=e.target.value;})}/></label>
+      <Numeric label="Segment duration (s)" value={seg.duration} min={.001} change={n=>update((_,s)=>{s.duration=n;})}/>
+    </div>
+    <div className="design-grid"><label>Early transition<select value={seg.branch?.signal??''} onChange={e=>update((p,s)=>{
+      if(e.target.value)s.branch={signal:e.target.value as Signal,above:60,after:Math.min(5,s.duration),target:p.sequence.at(-1)!};else delete s.branch;
+    })}><option value="">Duration only</option>{['bpm','coherence','sqi'].map(v=><option key={v}>{v}</option>)}</select></label>
+    {seg.branch && <><Numeric label="At or above" value={seg.branch.above} change={n=>update((_,s)=>{s.branch!.above=n;})}/>
+      <Numeric label="After seconds" value={seg.branch.after} min={0} change={n=>update((_,s)=>{s.branch!.after=n;})}/>
+      <label>Jump to segment<select value={seg.branch.target} onChange={e=>update((_,s)=>{s.branch!.target=e.target.value;})}>
+        {[...new Set(score.sequence)].map(id=><option key={id} value={id}>{score.segments.find(s=>s.id===id)!.name}</option>)}</select></label></>}</div>
+    <h3>Track timeline</h3>
+    <div className="score-lanes">{seg.tracks.map(t=><button key={t.id} aria-pressed={t.id===layer?.id} onClick={()=>selectTrack(t.id)}>
+      <span>{t.name}</span><i style={{borderColor:t.kind==='visual'?t.color:'#e3ae76'}}>{Object.entries(t.automation).flatMap(([k,ks])=>ks.map(point=><b key={k+point.at} title={k+' @ '+point.at+' s'} style={{left:(point.at/seg.duration*100)+'%'}}/>))}</i></button>)}</div>
+    <div className="design-grid"><label>Layer template<select value={template} onChange={e=>setTemplate(+e.target.value)}>{templates.map((n,i)=><option key={n} value={i}>{n}</option>)}</select></label>
+      <button onClick={()=>{const t=newTrack(template);update((_,s)=>{s.tracks.push(t);});selectTrack(t.id);}}>Add layer</button>
+      {layer && <button onClick={()=>update((_,s)=>{s.tracks=s.tracks.filter(t=>t.id!==layer.id);})}>Remove selected layer</button>}</div>
+    {layer && <div className="score-editor"><div className="design-grid">
+      <label>Layer name<input value={layer.name} onChange={e=>update((_,__,t)=>{t.name=e.target.value;})}/></label>
+      {layer.kind==='audio' && <label><input type="checkbox" checked={!!layer.box} onChange={e=>update((_,__,t)=>{t.box=e.target.checked;})}/>Harmonic Box X · within-ear spacing = 2× interaural offset</label>}
+      <label>Modulation waveform<select value={layer.shape} onChange={e=>update((_,__,t)=>{t.shape=e.target.value as Track['shape'];})}>{shapes.map(v=><option key={v}>{v}</option>)}</select></label>
+      {layer.kind==='visual' && <><label>Geometry<select value={layer.geometry} onChange={e=>update((_,__,t)=>{t.geometry=e.target.value as Track['geometry'];})}>{geometries.map(v=><option key={v}>{v}</option>)}</select></label>
+        <label>Visual channel<select value={layer.eye} onChange={e=>update((_,__,t)=>{t.eye=e.target.value as Track['eye'];})}>{['both','left','right'].map(v=><option key={v}>{v}</option>)}</select></label>
+        <label>Layer color<input type="color" value={layer.color} onChange={e=>update((_,__,t)=>{t.color=e.target.value;})}/></label></>}
+      </div><div className="score-params">{Object.entries(layer.params).filter(([k])=>!(layer.box && k==='monaural')).map(([k,n])=><Numeric key={layer.id+k} label={labels[k]??k} value={n} change={v=>update((_,__,t)=>{t.params[k]=v;})}/>)}</div>
+      <h4>Linear automation</h4>
+      <AutomationCurve layer={layer} param={key} duration={seg.duration} pick={(t,v)=>{setAt(t);setValue(v);}}/>
+      <div className="design-grid"><label>Automate<select value={key} onChange={e=>setParam(e.target.value)}>{Object.keys(layer.params).map(k=><option key={k} value={k}>{labels[k]}</option>)}</select></label>
+        <Numeric label="Keyframe time (s)" value={at} min={0} change={setAt}/><Numeric label="Keyframe value" value={value} change={setValue}/>
+        <button onClick={()=>update((_,__,t)=>{t.automation[key]=[...(t.automation[key]??[]).filter(k=>k.at!==at),{at,value}].sort((a,b)=>a.at-b.at);})}>Set keyframe</button></div>
+      {(layer.automation[key]??[]).map(k=><button key={k.at} title="Remove keyframe" onClick={()=>update((_,__,t)=>{t.automation[key]=t.automation[key].filter(v=>v.at!==k.at);})}>{k.at}s · {k.value} ×</button>)}
+    </div>}
+    <details><summary>Research metadata</summary>{score.sources.map((s,i)=><p key={i}><strong>{s.reference}</strong> · {s.status}<br/>{s.document}</p>)}
+      {layer?.sources.map((s,i)=><p key={i}>{layer.name} · {s.reference} · {s.status}</p>)}
+      <div className="design-grid"><label>Source document<input value={sourceDoc} onChange={e=>setDoc(e.target.value)}/></label>
+        <label>Source reference<input value={reference} onChange={e=>setRef(e.target.value)}/></label>
+        <label>Evidence status<input value={evidence} onChange={e=>setEvidence(e.target.value)}/></label>
+        <button disabled={!reference.trim() || !sourceDoc.trim()} onClick={()=>update((p,_,t)=>{(t??p).sources.push({document:sourceDoc,reference,status:evidence});})}>Attach source to {layer?'layer':'score'}</button>
+        {layer && <label>Catalog ID for {labels[key]}<input value={layer.frequencyIds?.[key]??''} onChange={e=>update((_,__,t)=>{t.frequencyIds={...t.frequencyIds,[key]:e.target.value};})}/></label>}
+      </div></details>
+    <div className="design-grid"><button onClick={()=>download(score.name+'.json',JSON.stringify(score,null,2),'application/json')}>Export protocol JSON</button>
+      <label>Import protocol JSON<input type="file" accept=".json,application/json" onChange={async e=>{
+        const file=e.target.files?.[0],slot=settings.slot;e.target.value='';if(!file)return;
+        try{const p=parseProtocol(await file.text());useScores.setState({[slot]:p});selectSeg(p.sequence[0]);report('Imported '+p.name+' into '+slot+'.');}
+        catch(err){report(String(err));}
+      }}/></label></div><output>{message}</output>
+    </details></section>;
+}

@@ -1,0 +1,41 @@
+{
+  "browser": "158.0.8127.88",
+  "checks": [
+    {
+      "look": "precision",
+      "width": 1440,
+      "height": 900,
+      "verified": true,
+      "screenshots": 7,
+      "blockedRequests": [],
+      "pageErrors": []
+    },
+    {
+      "look": "precision",
+      "width": 1280,
+      "height": 720,
+      "verified": true,
+      "screenshots": 7,
+      "blockedRequests": [],
+      "pageErrors": []
+    },
+    {
+      "look": "field",
+      "width": 1440,
+      "height": 900,
+      "verified": true,
+      "screenshots": 7,
+      "blockedRequests": [],
+      "pageErrors": []
+    },
+    {
+      "look": "field",
+      "width": 1280,
+      "height": 720,
+      "verified": true,
+      "screenshots": 7,
+      "blockedRequests": [],
+      "pageErrors": []
+    }
+  ]
+}

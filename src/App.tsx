@@ -1,9 +1,13 @@
 import type { BioFrame } from './engine/types';
 import { useEffect, useState } from 'react';
 import { Rack } from './ui/rack/Rack';
-import { RackBack, SettingsPage } from './ui/rack/RackBack';
+import { SettingsPage } from './ui/rack/RackBack';
 import { createOrchestrator } from './session/orchestrate';
 import { useSignal } from './bus/useSignal';
+import { GoalSelector } from './ui/instruments/GoalSelector';
+import { SessionClock } from './ui/instruments/SessionTimeline';
+import { PowerSwitch } from './ui/instruments/PowerSwitch';
+import { useComposition,useScores } from './composer/state';
 import workletUrl from './synth/worklet.ts?worker&url';
 
 // One orchestrator per page. Module scope keeps StrictMode's double-render from spawning two loops.
@@ -26,11 +30,29 @@ declare global {
 }
 if (import.meta.env.DEV) window.__cymatyx = { audioLevel }; // dev/e2e only, never in the production bundle
 
+const pages = ['Experience','Instrument','Composer','Experiments','Research','Settings'] as const;
+export type Workspace = typeof pages[number];
+const route = () => pages.find(p => '#'+p.toLowerCase() === location.hash.toLowerCase()) ?? 'Experience';
+
 export default function App() {
-  const [settingsOpen, setSettingsOpen] = useState(location.hash === '#settings');
+  const [page, setPage] = useState(route);
+  const [immersive, setImmersive] = useState(false);
+  const [visuals,setVisuals] = useState(false);
+  const [playing,setPlaying] = useState(false);
+  const session = useSignal('session_state');
+  const error = useSignal('last_error');
+  const {armed,run} = useComposition();
+  const slot = useScores(s=>s.slot);
+  const randomize = useScores(s=>s.randomize);
+  useEffect(()=>{
+    if(!immersive)return;
+    const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setImmersive(false);document.getElementById('immersive-switch')?.focus();}};
+    window.addEventListener('keydown',key);
+    return ()=>window.removeEventListener('keydown',key);
+  },[immersive]);
   useEffect(() => {
     const navigate = () => {
-      setSettingsOpen(location.hash === '#settings');
+      setPage(route()); setImmersive(false);
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', navigate);
@@ -51,24 +73,22 @@ export default function App() {
     if (!live) setFrame(null); // the scope shows a trace only while the camera is sampling
   }, [live]);
   return (
-    <>
-      <header className="masthead">
-        <div className="nameplate"><h1>Cymatyx</h1>
-          <p>Closed-loop biofeedback instrument</p>
-        </div>
-      <nav className="page-tabs" aria-label="Main navigation">
-        <a href="#instrument" aria-current={!settingsOpen ? 'page' : undefined}>Instrument</a>
-        <a href="#settings" aria-current={settingsOpen ? 'page' : undefined}>Settings</a>
-      </nav>
-      </header>
-      {window.isSecureContext === false && <aside className="connection-note">
-        This address blocks camera, microphone, and session audio. On the computer running Cymatyx, <a href={local.href}>open the local instrument</a>. For a different device, use HTTPS.
-      </aside>}
-      <div hidden={settingsOpen}>
-      <Rack visible={!settingsOpen} stereo={orch.stereo} changeFrequency={orch.changeFrequency} onAsk={orch.ask} frame={tracking ? frame : null} video={video} regions={tracking ? orch.regions : null} onStart={() => void orch.start()} onEnd={() => void orch.end()} />
-      <RackBack />
+    <div className={'instrument-shell'+(immersive?' immersive':'')} data-page={page}>
+      <header className="bridge"><a className="brand" href="#experience" aria-label="Cymatyx Experience"><i aria-hidden="true">∿</i>Cymatyx</a>
+        <nav aria-label="Main navigation">{pages.map(p=><a key={p} href={'#'+p.toLowerCase()} aria-current={p===page?'page':undefined}>{p}</a>)}</nav></header>
+      {window.isSecureContext === false && <aside className="connection-note">Camera and microphone require a secure connection. <a href={local.href}>Open the local instrument</a> or use HTTPS.</aside>}
+      {error && <div role="alert" className="fault">{error}</div>}
+      <div className="workspace-body">
+        <Rack page={page} visuals={visuals} setVisuals={setVisuals} onPlayer={setPlaying} immersive={immersive} toggleImmersive={()=>setImmersive(!immersive)}
+          stereo={orch.stereo} changeFrequency={orch.changeFrequency} onAsk={orch.ask} frame={tracking ? frame : null} video={video} regions={tracking ? orch.regions : null}/>
+        {page==='Settings' && <SettingsPage/>}
       </div>
-      {settingsOpen && <SettingsPage />}
-    </>
+      <footer className="transport" aria-label="Session controller">
+        <div className="transport-mode"><span className="legend">Session mode</span><GoalSelector/></div>
+        <div className="transport-routing"><strong>{run?'Running '+run.arm+' · '+run.protocol.name:session==='idle'||session==='summary'?'Session ready':'Instrument session'}</strong>
+          <small>{armed?'Next score · '+(randomize?'random A/B':slot):'Next · instrument only'} · {visuals?(page==='Experience'||page==='Instrument'?'Visuals enabled':'Field hidden'):'Visuals off'}{playing?' · Recording playing':''}</small></div>
+        <div className="transport-start"><SessionClock/><span className="state" data-testid="session-state">{session}</span><PowerSwitch onStart={()=>void orch.start()} onEnd={()=>void orch.end()}/></div>
+      </footer>
+    </div>
   );
 }

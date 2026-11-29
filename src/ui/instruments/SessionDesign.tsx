@@ -17,7 +17,7 @@ export function NumberSetting({label, value, min, max, change}: {
     }}/></label>;
 }
 
-export function SessionDesign({change}: { change: (action: FrequencyAction) => string }) {
+export function SessionDesign({change,technical}: { technical:boolean; change: (action: FrequencyAction) => string }) {
   const [recipe, select] = useState(0);
   const [destination, route] = useState<'beat_hz' | 'carrier_hz' | 'visual'>('beat_hz');
   const [notice, setNotice] = useState('');
@@ -34,13 +34,14 @@ export function SessionDesign({change}: { change: (action: FrequencyAction) => s
       duty:0.5, widthMs:0, phase:0});
     setNotice(entry.name + ' applied. Start the instrument and switch Visuals on to see the pattern.');
   }
-  return <section className="module session-design"><h2>Session presets</h2>
+  return <section className="module session-design"><div hidden={technical}><h2>Session presets</h2>
     <div className="design-grid"><label>Guided composition<select value={recipe} onChange={e => {select(+e.target.value); setNotice('');}}>
       {recipes.map((r,i) => <option key={r.name} value={i}>{r.name}</option>)}</select></label>
       <button className="btn-round" onClick={apply}>Apply preset</button></div>
     <p>{entry.guide}</p><p className="settings-note">Carrier {entry.carrier} Hz · Beat {entry.beat} Hz · Visual {entry.visual ? entry.visual + ' Hz' : (entry.ratio ?? 1) + ' × beat'} · {entry.pattern}</p>
     <p role="status">{notice}</p>
     <SavedPresets change={change} report={setNotice}/>
+    </div><div hidden={!technical}><h2>Feedback &amp; routing</h2>
     <details><summary>Frequency bank and manual routing</summary>
       <p>Choose a destination and a frequency. Carrier sets pitch, beat sets the stereo difference and amplitude rhythm, and visual sets an independent rate. Band names describe frequencies. Individual effects are experimental.</p>
       <div className="design-grid"><label>Destination<select value={destination} onChange={e => route(e.target.value as typeof destination)}>
@@ -81,5 +82,5 @@ export function SessionDesign({change}: { change: (action: FrequencyAction) => s
       <div className="design-grid"><label><input type="checkbox" checked={config.drift} onChange={e => useFeedback.setState({drift:e.target.checked})}/> Enable drift</label>
       <NumberSetting label="Lower rail (Hz)" value={config.low} min={0.01} max={config.high} change={low => useFeedback.setState({low})}/>
       <NumberSetting label="Upper rail (Hz)" value={config.high} min={config.low} max={240} change={high => useFeedback.setState({high})}/></div></details>
-  </section>;
+    </div></section>;
 }

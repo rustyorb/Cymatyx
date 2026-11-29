@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { bus } from '../../bus/store';
 import { useSignal } from '../../bus/useSignal';
 
@@ -23,8 +23,7 @@ const methods = {
 };
 type Method = keyof typeof methods;
 
-export function VisualEntrainment({ stereo, visible }: { stereo: AnalyserNode[], visible: boolean }) {
-  const [enabled, setEnabled] = useState(false);
+export function VisualEntrainment({ stereo, visible, enabled, setEnabled, onPlayer }: { stereo: AnalyserNode[], visible: boolean, enabled:boolean, setEnabled:(v:boolean)=>void, onPlayer:(v:boolean)=>void }) {
   const light = useLight();
   const method = light.pattern as Method;
   const flat = ['strobe','split','red','ganzfeld'].includes(method);
@@ -147,6 +146,6 @@ export function VisualEntrainment({ stereo, visible }: { stereo: AnalyserNode[],
     </div>
     {active && <div className="screen-foot"><span ref={timing}/></div>}
     <LightTiming/>
-    <AudioStrobePlayer visible={visible && enabled}/>
+    <AudioStrobePlayer onPlayer={onPlayer} visible={visible && enabled}/>
   </section>;
 }

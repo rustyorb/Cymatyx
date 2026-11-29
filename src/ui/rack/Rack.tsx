@@ -5,7 +5,7 @@ import {ExperimentLog} from '../instruments/ExperimentLog';
 import { usePacer } from '../../session/resonance';
 import { StereoScope } from '../instruments/StereoScope';
 import { Mixer } from '../instruments/Mixer';
-import { SessionClock, SessionTimeline } from '../instruments/SessionTimeline';
+import { SessionTimeline } from '../instruments/SessionTimeline';
 import { PulseCapture } from '../instruments/PulseCapture';
 import { FrequencyControls } from '../instruments/FrequencyControls';
 import type { FrequencyAction } from '../../synth/frequency';
@@ -15,8 +15,9 @@ import type { BioFrame } from '../../engine/types';
 import { TalkPanel } from '../instruments/TalkPanel';
 import { Nixie } from '../instruments/Nixie';
 import { VuMeter } from '../instruments/VuMeter';
-import { GoalSelector } from '../instruments/GoalSelector';
-import { PowerSwitch } from '../instruments/PowerSwitch';
+import type { Workspace } from '../../App';
+import { RackBack } from './RackBack';
+
 import { BreathingGuide } from '../instruments/BreathingGuide';
 import { Scope, Spectrum } from '../instruments/Scope';
 import { SubjectMonitor } from '../instruments/SubjectMonitor';
@@ -24,24 +25,24 @@ import { CoachStrip } from '../instruments/CoachStrip';
 import { useSignal, fmt } from '../../bus/useSignal';
 
 export interface RackProps {
-  visible?: boolean;
+  page: Workspace; visuals: boolean; setVisuals:(enabled:boolean)=>void; onPlayer:(playing:boolean)=>void;
+  immersive:boolean; toggleImmersive:()=>void;
   stereo: AnalyserNode[];
   changeFrequency: (action: FrequencyAction) => string;
   onAsk: (question: string) => Promise<string>;
   frame: BioFrame | null;
   regions?: CameraHandle['rects'];
   video: HTMLVideoElement | null;
-  onStart: () => void;
-  onEnd: () => void;
+
 }
 
 /** Front of the rack: three modules, every readout a bus signal. */
-export function Rack({ visible = true, stereo, changeFrequency, onAsk, frame, video, regions, onStart, onEnd }: RackProps) {
+export function Rack({ page, visuals, setVisuals, onPlayer, immersive, toggleImmersive, stereo, changeFrequency, onAsk, frame, video, regions }: RackProps) {
   const method = useSignal('engine_method');
   const sqi = useSignal('sqi');
   const rsa = useSignal('rsa_baseline');
   const state = useSignal('session_state');
-  const err = useSignal('last_error');
+  const fieldVisible = page==='Experience' || page==='Instrument';
   const camera = useSignal('cam_status');
   const stage = usePacer(s => s.stage);
   const [view, setView] = useState<'waveform' | 'spectrum' | 'stereo phase'>('waveform');
@@ -51,14 +52,11 @@ export function Rack({ visible = true, stereo, changeFrequency, onAsk, frame, vi
     : state === 'active' ? 'Audio is adapting to your readings.'
     : state === 'summary' ? 'Session complete.' : 'Wear headphones and face the camera.';
   return (
-    <main className="workbench">
-      <section className="transport" aria-label="Session controller">
-        <div className="transport-mode"><span className="legend">Session mode</span><GoalSelector /></div>
-        <div className="transport-start"><SessionClock /><span className="state" data-testid="session-state">{state}</span><PowerSwitch onStart={onStart} onEnd={onEnd} /></div>
-      </section>
-      {err && <div className="fault" role="alert">{err}</div>}
-      <div className="bench-grid">
-        <section className="signal-panel" aria-label="Bio-telemetry">
+    <div className="workspace-rack" hidden={page==='Settings'}>
+      <header className="workspace-heading"><div><small>{page==='Experience'?'Field series':'Precision series'}</small><h1>{page}</h1></div>
+      {page==='Experience' && <button id="immersive-switch" aria-pressed={immersive} onClick={toggleImmersive}>{immersive?'Exit immersive':'Immersive view'}</button>}</header>
+      <main className={'workbench '+page.toLowerCase()} hidden={!fieldVisible}>
+        <section hidden={page!=='Instrument'} className="signal-panel" aria-label="Bio-telemetry">
           <div className="panel-title"><h2>Signal monitor</h2>
             <div className="view-switch" role="group" aria-label="Signal display">
               {(['waveform','spectrum','stereo phase'] as const).map(v => <button type="button" key={v} aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
@@ -83,18 +81,17 @@ export function Rack({ visible = true, stereo, changeFrequency, onAsk, frame, vi
           <BreathingGuide />
           <div className="baseline">RSA baseline <strong>{fmt(rsa, 1)} BPM</strong></div>
         </section>
-      </div>
-      <SessionDesign change={changeFrequency}/>
-      <Composer/>
-      <FrequencyControls change={changeFrequency} />
-      <VisualEntrainment stereo={stereo} visible={visible} />
-      <Mixer stereo={stereo}/>
-      <SessionTimeline/>
-      <ExperimentLog/>
+      <SessionDesign change={changeFrequency} technical={page==='Instrument'}/>
+      <details key={page==='Instrument'?'bench':'field'} open={page==='Instrument'} className="direct"><summary>Direct synth controls</summary><FrequencyControls change={changeFrequency}/></details>
+      <VisualEntrainment stereo={stereo} visible={fieldVisible} enabled={visuals} setEnabled={setVisuals} onPlayer={onPlayer} />
+      <div hidden={page!=='Instrument'} className="outputs"><Mixer stereo={stereo}/><RackBack/></div>
       <section className="voice-console" aria-label="Session voice">
         <div className="voice-readback"><h2>Voice console</h2><CoachStrip /></div>
         <TalkPanel onAsk={onAsk} />
       </section>
-    </main>
+      </main>
+      <div hidden={page!=='Composer'}><Composer/></div>
+      <div hidden={page!=='Experiments'}><ExperimentLog/><SessionTimeline/></div>
+    </div>
   );
 }

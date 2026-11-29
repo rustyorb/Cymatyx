@@ -1,4 +1,4 @@
-import { parameters, type Protocol, type Segment, type Signal, type Track } from './protocol';
+import { parameters, type BioSource, type ModRoute, type Protocol, type Segment, type Signal, type Track } from './protocol';
 import type { SpectraEncoder } from './spectra';
 
 const tau=2*Math.PI;
@@ -14,6 +14,9 @@ export function waveform(shape:Track['shape'], phase:number) {
   }
 }
 export class Layer {
+  routes:{route:ModRoute; oscillator?:Layer}[]=[];
+  routedBase:Record<string,number>={};
+  modulationValue=0;
   p:Record<string,number>={};
   phase:number;
   speed=0;
@@ -31,12 +34,26 @@ export class Layer {
     this.color=[1,3,5].map(i=>parseInt(track.color.slice(i,i+2),16)/255);
   }
 }
-export function network(layers:Layer[],time:number) {
+type Metrics=Partial<Record<BioSource,number|null>>;
+export function network(layers:Layer[],time:number,signals:Metrics={},refresh=true) {
   let x=0,y=0;
-  for (const l of layers) {x+=Math.cos(tau*l.phase);y+=Math.sin(tau*l.phase);}
+  for (const l of layers) {
+    x+=Math.cos(tau*l.phase);y+=Math.sin(tau*l.phase);
+    l.modulationValue=waveform(l.track.shape,l.phase);
+  }
   const n=layers.length || 1;
   for (const [i,l] of layers.entries()) {
-    const p=parameters(l.track,time,l.p);
+    const p=l.p;
+    if(refresh){
+      parameters(l.track,time,p);
+      for(const {route} of l.routes)l.routedBase[route.parameter]=p[route.parameter];
+    }else{
+      for(const {route} of l.routes)p[route.parameter]=l.routedBase[route.parameter];
+    }
+    for(const {route,oscillator} of l.routes){
+      const value=oscillator?.modulationValue??('signal' in route.source?signals[route.source.signal]:null);
+      if(value!=null)p[route.parameter]+=value*route.amount;
+    }
     l.phase=wrap(l.phase+p.phase/360-l.offset);l.offset=p.phase/360;
     const angle=tau*(l.phase+p.lag/360);
     const pull=(y*Math.cos(angle)-x*Math.sin(angle))/n;
@@ -57,7 +74,8 @@ export class ScorePlayer {
   rendered=0;
   transitions:{ms:number;index:number;segment:string|null}[]=[];
   lights=new Float64Array(6);
-  signals:Record<Signal,number|null>={bpm:null,coherence:null,sqi:null};
+  private oscillatorRouting=false;
+  signals:Record<Signal,number|null>&Metrics={bpm:null,coherence:null,sqi:null};
   private noiseState=127735;
   constructor(readonly score:Protocol, readonly sampleRate:number) {
     this.segment=score.segments[0];
@@ -67,6 +85,12 @@ export class ScorePlayer {
     this.index=index; this.seconds=0;
     this.segment=this.score.segments.find(s=>s.id===this.score.sequence[index])!;
     this.layers=this.segment.tracks.map(t=>new Layer(t,this.sampleRate));
+    this.oscillatorRouting=false;
+    const byId=new Map(this.layers.map(l=>[l.track.id,l]));
+    for(const l of this.layers){
+      l.routes=(l.track.modulation??[]).map(route=>({route,oscillator:'layer' in route.source?byId.get(route.source.layer):undefined}));
+      if(l.routes.some(r=>r.oscillator))this.oscillatorRouting=true;
+    }
     this.transitions.push({ms:this.rendered*1000/this.sampleRate,index,segment:this.segment.id});
   }
   snapshot(time:number):RenderFrame {
@@ -90,8 +114,9 @@ export class ScorePlayer {
         this.enter(next);
       }
       const count=Math.min(left.length-start, Math.max(1,Math.ceil((this.segment.duration-this.seconds)*this.sampleRate-1e-8)));
-      this.order=network(this.layers,this.seconds);
+      this.order=network(this.layers,this.seconds,this.signals);
       for(let i=start;i<start+count;i++) {
+        if(i>start && this.oscillatorRouting)this.order=network(this.layers,this.seconds,this.signals,false);
         this.lights.fill(0);
         let a=0,b=0;
         for(const l of this.layers) {

@@ -17,7 +17,7 @@ export interface SynthParams {
 
 export interface Synth {
   playProtocol(score:Protocol):boolean;
-  metrics(s:Record<Signal,number|null>):void;
+  metrics(s:Record<Signal,number|null>&{pulse?:number|null;rmssd?:number|null}):void;
   start(): Promise<void>;
   stop(): void;
   setParams(p: Partial<SynthParams>): void;

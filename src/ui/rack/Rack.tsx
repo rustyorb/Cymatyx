@@ -1,3 +1,4 @@
+import {ScoreLibrary} from '../instruments/ScoreLibrary';
 import { VisualEntrainment } from '../instruments/VisualEntrainment';
 import { SessionDesign } from '../instruments/SessionDesign';
 import {Composer} from '../instruments/Composer';
@@ -87,6 +88,7 @@ export function Rack({ page, visuals, setVisuals, onPlayer, immersive, toggleImm
           <BreathingGuide />
           <div className="baseline">RSA baseline <strong>{fmt(rsa, 1)} BPM</strong></div>
         </section>
+      {page==='Experience' && <ScoreLibrary/>}
       <SessionDesign change={changeFrequency} technical={page==='Instrument'}/>
       <details key={page==='Instrument'?'bench':'field'} open={page==='Instrument'} className="direct"><summary>Direct synth controls</summary><FrequencyControls change={changeFrequency}/></details>
       <VisualEntrainment precision={page==='Instrument'} stereo={stereo} visible={fieldVisible} enabled={visuals} setEnabled={setVisuals} onPlayer={onPlayer} />

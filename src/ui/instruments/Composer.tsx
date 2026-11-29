@@ -1,7 +1,9 @@
+import {ScoreLibrary} from './ScoreLibrary';
 import {useEffect,useMemo,useState} from 'react';
 import {geometries,parseProtocol,references,shapes,track,type Kind,type Protocol,type Segment,type Signal,type Track} from '../../composer/protocol';
 import {displayClock,useComposition,useScores,type Arm} from '../../composer/state';
 import {ScorePlayer,waveform} from '../../composer/synthesis';
+import {ModulationMatrix} from './ModulationMatrix';
 import {ProtocolAuthor} from './ProtocolAuthor';
 import {download} from './ExperimentLog';
 
@@ -151,7 +153,7 @@ export function Composer() {
       <label><input type="checkbox" checked={spectra} onChange={e=>useComposition.setState({spectra:e.target.checked})}/>Encode SpectraStrobe RGB from score</label>
     </div>
     <p>{run?'Session score: '+run.protocol.name+' · arm '+run.arm+'. Edits apply next session.':notice || (armed?'Armed for next start':'Draft saved locally')}</p>
-    </div><TransportMonitor/><div className="editor-console"><div className="arranger precision-panel"><header className="panel-title"><h2>Arrangement</h2><span className="unit-tag">Slot {settings.slot} · v{score.version}</span></header>
+    </div><ScoreLibrary editor/><TransportMonitor/><div className="editor-console"><div className="arranger precision-panel"><header className="panel-title"><h2>Arrangement</h2><span className="unit-tag">Slot {settings.slot} · v{score.version}</span></header>
     <ol className="score-order">{score.sequence.map((id,i)=><li key={i}>
       <button aria-pressed={id===seg.id} onClick={()=>selectSeg(id)}>{score.segments.find(s=>s.id===id)?.name}</button>
       <button aria-label={'Move position '+(i+1)+' earlier'} disabled={!i} onClick={()=>update(p=>{[p.sequence[i-1],p.sequence[i]]=[p.sequence[i],p.sequence[i-1]];})}>←</button>
@@ -177,7 +179,7 @@ export function Composer() {
       <span><small>{t.kind} · {t.shape}</small>{t.name}</span><i style={{borderColor:t.kind==='visual'?t.color:'#e3ae76'}}><LaneEnvelope layer={t} duration={seg.duration}/>{Object.entries(t.automation).flatMap(([k,ks])=>ks.map(point=><b key={k+point.at} title={k+' @ '+point.at+' s'} style={{left:(point.at/seg.duration*100)+'%'}}/>))}</i></button>)}</div>
     <div className="design-grid"><label>Layer template<select value={template} onChange={e=>setTemplate(+e.target.value)}>{templates.map((n,i)=><option key={n} value={i}>{n}</option>)}</select></label>
       <button onClick={()=>{const t=newTrack(template);update((_,s)=>{s.tracks.push(t);});selectTrack(t.id);}}>Add layer</button>
-      {layer && <button onClick={()=>update((_,s)=>{s.tracks=s.tracks.filter(t=>t.id!==layer.id);})}>Remove selected layer</button>}</div>
+      {layer && <button onClick={()=>update((_,s)=>{s.tracks=s.tracks.filter(t=>t.id!==layer.id);for(const t of s.tracks)if(t.modulation)t.modulation=t.modulation.filter(r=>!('layer' in r.source)||r.source.layer!==layer.id);})}>Remove selected layer</button>}</div>
     {layer && <div className="automation-module"><header className="panel-title"><h3>Linear automation</h3><span className="unit-tag">{labels[key]} · {at} s</span></header>
       <AutomationCurve layer={layer} cursor={at} param={key} duration={seg.duration} pick={(t,v)=>{setAt(t);setValue(v);}}/>
       <div className="design-grid"><label>Automate<select value={key} onChange={e=>setParam(e.target.value)}>{Object.keys(layer.params).map(k=><option key={k} value={k}>{labels[k]}</option>)}</select></label>
@@ -193,7 +195,7 @@ export function Composer() {
       {layer.kind==='visual' && <><label>Geometry<select value={layer.geometry} onChange={e=>update((_,__,t)=>{t.geometry=e.target.value as Track['geometry'];})}>{geometries.map(v=><option key={v}>{v}</option>)}</select></label>
         <label>Visual channel<select value={layer.eye} onChange={e=>update((_,__,t)=>{t.eye=e.target.value as Track['eye'];})}>{['both','left','right'].map(v=><option key={v}>{v}</option>)}</select></label>
         <label>Layer color<input type="color" value={layer.color} onChange={e=>update((_,__,t)=>{t.color=e.target.value;})}/></label></>}
-      </div><div className="score-params">{Object.entries(layer.params).filter(([k])=>!(layer.box && k==='monaural')).map(([k,n])=><Numeric key={layer.id+k} label={labels[k]??k} value={n} change={v=>update((_,__,t)=>{t.params[k]=v;})}/>)}</div>
+      </div><ModulationMatrix key={layer.id} layer={layer} tracks={seg.tracks} labels={labels} save={routes=>update((_,__,t)=>{t.modulation=routes;})} tune={(k,v)=>update((_,__,t)=>{t.params[k]=v;})}/><div className="score-params">{Object.entries(layer.params).filter(([k])=>!(layer.box && k==='monaural')).map(([k,n])=><Numeric key={layer.id+k} label={labels[k]??k} value={n} change={v=>update((_,__,t)=>{t.params[k]=v;})}/>)}</div>
     </>}</aside></div>
 
     <details className="metadata"><summary>Research metadata</summary>{score.sources.map((s,i)=><p key={i}><strong>{s.reference}</strong> · {s.status}<br/>{s.document}</p>)}

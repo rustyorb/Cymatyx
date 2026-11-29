@@ -57,14 +57,14 @@ class CymatyxProcessor extends AudioWorkletProcessor {
 
   constructor() {
     super();
-    this.port.onmessage = (e: MessageEvent<Partial<Params>>) => {
+    this.port.onmessage = (e: MessageEvent<Partial<Params> & {metrics?:ScorePlayer['signals']}>) => {
       if ('protocol' in e.data) {
         this.composition=e.data.protocol ? new ScorePlayer(e.data.protocol as import('../composer/protocol').Protocol,sampleRate) : undefined;
         return;
       }
       if ('spectra' in e.data) { this.spectra=e.data.spectra?new SpectraEncoder(sampleRate):undefined;return; }
-      if ('metrics' in e.data && this.composition) {
-        Object.assign(this.composition.signals,e.data.metrics);this.metricsAt=currentTime;return;
+      if (e.data.metrics && this.composition) {
+        this.composition.signals=e.data.metrics;this.metricsAt=currentTime;return;
       }
       for (const k of Object.keys(this.target) as (keyof Params)[]) {
         const v = e.data[k];

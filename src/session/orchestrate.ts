@@ -131,7 +131,7 @@ export function createOrchestrator(workletUrl: string) {
     latestSample = f.t;
     if(recorder) {
       recorder.frame(f);
-      synth.metrics(performance.now()-f.t<=STALE_MS ? {bpm:f.bpm,coherence:f.coherence,sqi:f.sqi} : {bpm:null,coherence:null,sqi:null});
+      synth.metrics(performance.now()-f.t<=STALE_MS ? {bpm:f.bpm,coherence:f.coherence,sqi:f.sqi,pulse:f.pulse??null,rmssd:f.hrv} : {bpm:null,coherence:null,sqi:null});
     }
     if (f.bpm === null) delayBudget.clear();
     const ms = Math.min(100, 1000 / Math.max(10, f.fps ?? 30));

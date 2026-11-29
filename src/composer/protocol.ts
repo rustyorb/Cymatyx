@@ -3,7 +3,11 @@ export const shapes = ['sine','triangle','pulse','saw'] as const;
 export const geometries = ['cortical','fractal','interference','harmonic'] as const;
 export interface Source { document:string; reference:string; status:string; url?:string }
 export interface Key { at:number; value:number }
+export const bioSources=['bpm','coherence','sqi','pulse','rmssd'] as const;
+export type BioSource=typeof bioSources[number];
+export type ModRoute={source:{layer:string}|{signal:BioSource};parameter:string;amount:number};
 export interface Track {
+  modulation?:ModRoute[];
   id:string; name:string; kind:Kind; shape:typeof shapes[number]; geometry:typeof geometries[number];
   color:string; eye:'both'|'left'|'right'; params:Record<string,number>;
   automation:Record<string,Key[]>; sources:Source[]; frequencyIds?:Record<string,string>; box?:boolean;
@@ -88,6 +92,16 @@ export function parseProtocol(json:string):Protocol {
         if (!Object.hasOwn(defaults,key) || !Array.isArray(keys) || keys.some((v,i)=>!v || !Number.isFinite(v.at) || !Number.isFinite(v.value) || v.at<0 || v.at>s.duration || (i>0 && v.at<=keys[i-1].at)))
           throw new Error('Keyframes need increasing times inside the segment.');
       }
+    }
+  }
+  for(const segment of p.segments){
+    const ids=new Set(segment.tracks.map(t=>t.id));
+    for(const t of segment.tracks){
+      if(t.modulation===undefined)continue;
+      if(!Array.isArray(t.modulation) || t.modulation.some(r=>{
+        if(!r || !Object.hasOwn(t.params,r.parameter) || !Number.isFinite(r.amount) || !r.source || typeof r.source!=='object' || Object.keys(r.source).length!==1)return true;
+        return 'layer' in r.source?!ids.has(r.source.layer):!bioSources.includes(r.source.signal);
+      }))throw new Error('Invalid modulation route: choose a source in this segment and a registered parameter.');
     }
   }
   if (p.sequence.some(id=>!ids.has(id))) throw new Error('Sequence references an unknown segment.');

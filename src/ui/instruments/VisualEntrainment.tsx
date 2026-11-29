@@ -9,6 +9,7 @@ import { audioClock, useLight } from '../../synth/light';
 import { pulseAt, useFeedback } from '../../session/resonance';
 import { LightTiming, paintLight } from './LightTiming';
 import { AudioStrobePlayer } from './AudioStrobePlayer';
+import {TransportMonitor} from './Composer';
 import {ProtocolField} from './ProtocolField';
 
 const methods = {
@@ -147,6 +148,7 @@ export function VisualEntrainment({ stereo, visible, precision, enabled, setEnab
       </svg> : <span>{enabled ? 'Armed · waiting for session audio' : 'Visual output off'}</span>}
     </div>
     {active && <div className="screen-foot"><span ref={timing}/></div>}
+    <TransportMonitor/>
     <LightTiming/>
     <AudioStrobePlayer onPlayer={onPlayer} visible={visible && enabled}/>
   </section>;

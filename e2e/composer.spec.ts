@@ -13,7 +13,7 @@ test('recalls a pre-composer preset and retains the current draft after a bad im
   await page.getByRole('combobox',{name:'Recall preset'}).selectOption('Original tuning');
   await expect(page.locator('#number-carrier_hz')).toHaveValue('432');
   await expect(page.getByLabel('Motion pattern')).toHaveValue('orbit');
-  await page.getByText('Multitrack session composer',{exact:true}).click();
+  await page.getByRole('link',{name:'Composer',exact:true}).click();
   const before=await page.getByLabel('Score name',{exact:true}).inputValue();
   await page.getByLabel('Import protocol JSON').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"version":97}')});
   await expect(page.getByText(/Expected a version 1 protocol/)).toBeVisible();
@@ -23,7 +23,7 @@ test('recalls a pre-composer preset and retains the current draft after a bad im
 
 test('authors, reopens and plays a layered score and exports its measured run', async({page})=>{
   await page.goto('/');
-  await page.getByText('Multitrack session composer',{exact:true}).click();
+  await page.getByRole('link',{name:'Composer',exact:true}).click();
   const score=example();
   score.name='Stereo geometry test';
   const v=track('visual','right');v.geometry='fractal';v.eye='right';v.color='#30de79';
@@ -41,22 +41,23 @@ test('authors, reopens and plays a layered score and exports its measured run', 
   const authored=JSON.parse(await readFile((await (await exporting).path())!,'utf8'));
   expect(authored.segments[0].tracks.at(-1).automation.gain).toEqual([{at:5,value:.2}]);
   await page.reload();
-  await page.getByText('Multitrack session composer',{exact:true}).click();
+  await page.getByRole('link',{name:'Composer',exact:true}).click();
   await expect(page.getByLabel('Score name',{exact:true})).toHaveValue(score.name);
   await page.getByLabel('Instrument-only baseline (s)').fill('0.25');
   await page.getByLabel('Play score on session start').check();
   await page.getByLabel('Encode SpectraStrobe RGB from score').check();
+  await page.getByRole('link',{name:'Experience',exact:true}).click();
   await page.getByRole('button',{name:'Visual output'}).click();
   await page.getByRole('button',{name:'START',exact:true}).click();
   await expect(page.getByLabel('Composed visual layers')).toBeVisible({timeout:45000});
-  await expect(page.getByLabel('Score transport')).toContainText('Opening');
+  await expect(page.locator('.visual-entrainment').getByLabel('Score transport')).toContainText('Opening');
   await expect.poll(()=>page.evaluate(async()=>{
     const path='/src/composer/state.ts';
     return (await import(path)).displayClock.light;
   })).toBeGreaterThan(.005);
-  await expect(page.getByLabel('Score transport')).toContainText('exceeds half the frame rate');
+  await expect(page.locator('.visual-entrainment').getByLabel('Score transport')).toContainText('exceeds half the frame rate');
   await page.getByRole('button',{name:'STOP',exact:true}).click();
-  await page.getByText('Experiment log',{exact:true}).click();
+  await page.getByRole('link',{name:'Experiments',exact:true}).click();
   await page.getByLabel('Experience notes').fill('Pattern was visible.');
   await page.getByLabel('Subjective rating (1–10)').fill('6');
   await page.getByRole('button',{name:'Save experience'}).click();

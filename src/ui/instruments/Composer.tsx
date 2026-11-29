@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {geometries,parseProtocol,references,shapes,track,type Kind,type Protocol,type Segment,type Signal,type Track} from '../../composer/protocol';
 import {displayClock,useComposition,useScores,type Arm} from '../../composer/state';
+import {ProtocolAuthor} from './ProtocolAuthor';
 import {download} from './ExperimentLog';
 
 const labels:Record<string,string>={rate:'Oscillator Hz',phase:'Initial phase °',coupling:'Coupling rad/s',evolution:'Evolution ±Hz',gain:'Gain',depth:'AM depth',
@@ -169,5 +170,5 @@ export function Composer() {
         try{const p=parseProtocol(await file.text());useScores.setState({[slot]:p});selectSeg(p.sequence[0]);report('Imported '+p.name+' into '+slot+'.');}
         catch(err){report(String(err));}
       }}/></label></div><output>{message}</output>
-    </section>;
+    <ProtocolAuthor/></section>;
 }

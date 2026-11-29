@@ -1,6 +1,7 @@
 import { VisualEntrainment } from '../instruments/VisualEntrainment';
 import { SessionDesign } from '../instruments/SessionDesign';
 import {Composer} from '../instruments/Composer';
+import {Research} from '../instruments/Research';
 import {ExperimentLog} from '../instruments/ExperimentLog';
 import { usePacer } from '../../session/resonance';
 import { StereoScope } from '../instruments/StereoScope';
@@ -90,6 +91,7 @@ export function Rack({ page, visuals, setVisuals, onPlayer, immersive, toggleImm
         <TalkPanel onAsk={onAsk} />
       </section>
       </main>
+      <div hidden={page!=='Research'}><Research/></div>
       <div hidden={page!=='Composer'}><Composer/></div>
       <div hidden={page!=='Experiments'}><ExperimentLog/></div>
     </div>

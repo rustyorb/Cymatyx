@@ -1,6 +1,10 @@
 # Composing a Cymatyx session
 
-Open **Instrument → Multitrack session composer**. A score layers sound and light over the currently configured instrument. **Play score on session start** arms the next START. STOP ends acquisition, score playback and recording together. Completing the final segment leaves the underlying instrument running.
+Open **Composer**. A score layers sound and light over the currently configured instrument. **Play score on session start** arms the next START. STOP ends acquisition, score playback and recording together. Completing the final segment leaves the underlying instrument running.
+
+The timeline edits the locally saved slot. The session transport identifies the assigned score, which is captured on START. A running score has its own segment playhead. Selecting a point in the automation graph sets the proposed keyframe time and value. **Set keyframe** writes it. **Segment settings & transitions** opens the reusable segment library and branch editor.
+
+**Research → Review frequency draft** prepares a new v1 document using the selected bank, value and delivery parameter. In **Composer → Protocol author & draft review**, a configured model can also propose a score. The request sends your composition prompt and the v1 registry to the selected provider. Review and edit the JSON, select a destination slot and choose **Replace slot … and leave unarmed**. The existing JSON import/export also accepts independently authored scores.
 
 ## First composition
 
@@ -48,7 +52,7 @@ The parameter registry and default document live in [protocol.ts](../src/compose
 
 Prepare scores A and B, set a baseline duration and choose either a fixed arm or **Randomize A/B on start**. The baseline plays the underlying instrument without score layers. Randomization chooses an arm independently per run. For a controlled comparison, keep the underlying instrument preset, hardware route and acquisition conditions consistent.
 
-After STOP, open **Experiment log**. Select two recorded runs to compare baseline BPM, score BPM, within-run change, average SQI, valid-reading fraction and mean absolute light/brightness correlation. Add notes and a subjective rating. Browser-local IndexedDB stores the assigned score snapshot, initial instrument configuration, sample-clock transition events, audio sample rate, reported latency and 4 Hz observations. Logs also cover partial sessions that reached camera startup.
+After STOP, open **Experiments**. Select two recorded runs to compare baseline BPM, score BPM, within-run change, average SQI, valid-reading fraction and mean absolute light/brightness correlation. Add notes and a subjective rating. Browser-local IndexedDB stores the assigned score snapshot, initial instrument configuration, sample-clock transition events, audio sample rate, reported latency and 4 Hz observations. Logs also cover partial sessions that reached camera startup.
 
 **Export biometrics CSV** includes relative milliseconds, segment, optical BPM, RMSSD, coherence, SQI, confidence, acquisition method, camera status and FPS, base beat and carrier settings, screen cadence, oscillator synchrony, cumulative score-mix peak, out-of-band flags and presentation-clock snapshot age. Missing values are empty. **Export experiment JSON** includes the score, provenance, events, notes and legacy session data.
 

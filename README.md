@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/readme/hero.webp" alt="Cymatyx biofeedback instrument. The console shows its resonance field beside the optical camera input." width="100%"></p>
+<p align="center"><img src="docs/readme/hybrid/experience.webp" alt="Cymatyx biofeedback instrument. The console shows its resonance field beside the optical camera input." width="100%"></p>
 <p align="center">Cymatyx is a desktop-browser instrument for composing with sound, light and your optical pulse.<br>Start with a guided preset, write a multitrack score, or compare two sessions using their recorded signals.<br>Camera processing and the default speech models run locally.</p>
 <p align="center">
 <img src="https://img.shields.io/badge/sensor-webcam%20rPPG-b979f2?style=for-the-badge&amp;labelColor=19161e" alt="sensor: webcam rPPG">
@@ -44,12 +44,12 @@ Set `CYMATYX_PYTHON` to your Python executable if setup cannot find it. Run `npm
 
 | If you want to… | Start here |
 |---|---|
-| Hear what a preset changes | Open **Session presets**, select **Pitch comparison · 432 / 440** and click **Apply preset**. Route 440 Hz to **Audio carrier** to change pitch while the beat and visual rate stay steady. |
+| Hear what a preset changes | Open **Session presets**, select **Pitch comparison · 432 / 440** and click **Apply preset**. In **Instrument → Frequency bank and manual routing**, route 440 Hz to **Audio carrier** to change pitch while the beat and visual rate stay steady. |
 | Use your pulse as an input | Apply **Pulse mirror**, enable visual output and start a session. Once the camera acquires a pulse, the optical waveform shapes the sound envelope and field brightness. |
-| Write a score | Open **Multitrack session composer**. The opening segment pairs a Harmonic Box X voice with a cortical spiral. Add a track, draw a parameter change with keyframes and export the score as JSON. |
-| Compare two arrangements | Configure scores A and B and choose the assignment in the composer. After each run, open **Experiment log**, add a rating and inspect signal quality alongside the biometric differences. |
+| Write a score | Open **Composer**. The opening segment pairs a Harmonic Box X voice with a cortical spiral. Add a track, draw a parameter change with keyframes and export the score as JSON. |
+| Compare two arrangements | Configure scores A and B and choose the assignment in the composer. After each run, open **Experiments**, add a rating and inspect signal quality alongside the biometric differences. |
 
-![Pulse mirror selected in Session presets, with its carrier, beat and visual rates and the frequency routing controls visible](docs/readme/session-presets.png)
+Use **Research** to search the built-in frequency banks and their source references. **Review frequency draft** opens an editable v1 proposal in Composer. Saving a proposal and arming its score are separate actions.
 
 <p align="center"><img src="docs/readme/divider.svg" alt="" width="100%"></p>
 
@@ -68,25 +68,27 @@ Static preview · visuals off
 
 ## A look around
 
-<table>
-<tr>
-<td width="50%"><img src="docs/readme/camera.png" alt="Session input with camera status, pulse comparison and breathing controls"><br><sub><b>Session input.</b> At rest the camera says offline. During acquisition this tile carries the face overlay, sampled skin regions and tracking feedback.</sub></td>
-<td width="50%"><img src="docs/readme/controls.png" alt="Carrier, beat and synth volume controls"><br><sub><b>Synth tuning.</b> Set frequencies with the knobs or enter Hz directly. Resume adaptive tuning returns the frequencies to session control.</sub></td>
-</tr><tr>
-<td><img src="docs/readme/channels.png" alt="Ambient channel faders and stereo output meters"><br><sub><b>Soundscape mixer.</b> Balance the ambient channels, set their master level, or solo the synth. The output meters show the instrument’s stereo peaks.</sub></td>
-<td><img src="docs/readme/configuration.png" alt="Settings for camera, signal method, voice, chat model and coaching"><br><sub><b>Settings.</b> Preview a webcam, select the pulse extraction method, test speech and configure a chat provider.</sub></td>
-</tr></table>
+| Workspace | What you can do |
+|---|---|
+| Experience | Browse and apply guided presets, see effective tuning, talk to the coach, or enter the immersive field. Escape leaves immersive view. |
+| Instrument | Inspect the optical waveform, spectrum and stereo phase. Tune the carrier and beat, set feedback rules, route light and mix ambient channels. |
+| Composer | Edit either score slot, reuse segments, set conditional transitions and draw automation. The inspector shows an isolated stereo render or the visual modulation shape. |
+| Experiments | Select a current, partial, historical or scored run. Scrub the timeline, compare scored intervals, annotate and export. |
+| Research | Search built-in frequency references, inspect their evidentiary status and route a value into a review draft. |
+| Settings | Select and preview the camera, choose the optical method, configure voice and model providers, and test the connections. |
 
-<p align="center"><sub>Captured in Chrome at 1.5× display scale with the session idle. The camera was offline during capture.</sub></p>
+![Instrument workspace with an oscillator field, live stereo phase scope and test camera input](docs/readme/hybrid/instrument-live.webp)
+
+The transport stays visible across all six workspaces. The field renders in Experience and Instrument. Leaving those screens keeps the audio session and score running. A local recording has its own player and pause control. [Workspace gallery and verification](docs/hybrid-workspaces.md)
 
 <p align="center"><img src="docs/readme/divider.svg" alt="" width="100%"></p>
 
 ## Your first session
 
 1. Open **Settings** and enable the camera preview. Grant browser permission, choose your webcam, and check framing. For access from another device, use HTTPS.
-2. On **Instrument**, select Relaxation, Focus, or Energy. Put on stereo headphones and press **Start**. The camera view shows the forehead and cheek sampling regions when face tracking is available.
-3. Watch the signal monitor for pulse acquisition. Heart rate, RMSSD, and coherence appear as their measurement windows fill and the signal passes quality checks. An unavailable reading appears as `--`. Face tracking can succeed before a pulse estimate is available.
-4. Use **Synth tuning** to change carrier frequency, beat frequency, or volume. **Resume adaptive tuning** returns manual frequency overrides to session control. The soundscape mixer adds ambient layers, and the timeline lets you inspect current and saved runs.
+2. On **Experience**, select Relaxation, Focus, or Energy. Put on stereo headphones and press **Start**. The camera view shows the forehead and cheek sampling regions when face tracking is available.
+3. Open **Instrument** and watch the signal monitor for pulse acquisition. Heart rate, RMSSD, and coherence appear as their measurement windows fill and the signal passes quality checks. An unavailable reading appears as `--`. Face tracking can succeed before a pulse estimate is available.
+4. Use **Synth tuning** to change carrier frequency, beat frequency, or volume. **Resume adaptive tuning** returns manual frequency overrides to session control. The soundscape mixer adds ambient layers, and **Experiments** lets you inspect current and saved runs.
 
 <p align="center"><img src="docs/readme/divider.svg" alt="" width="100%"></p>
 
@@ -96,7 +98,7 @@ Static preview · visuals off
 
 The **Multitrack session composer** layers a score over any instrument preset. Arrange reusable segments, automate track parameters on a timeline and branch on measured BPM, SQI or coherence. Individual audio and visual layers can run freely or join a Kuramoto-style oscillator network. Both the protocol JSON and the recorded run retain source references and evidence status.
 
-![Cymatyx composer showing a Harmonic Box X voice, an independent visual layer and its scale automation curve](docs/readme/session-composer.png)
+![Cymatyx composer showing a Harmonic Box X voice, an independent visual layer and its scale automation curve](docs/readme/hybrid/composer.webp)
 
 | Compose | Available controls |
 |---|---|
@@ -105,9 +107,9 @@ The **Multitrack session composer** layers a score over any instrument preset. A
 | Hardware light | Existing AudioStrobe plus SpectraStrobe stereo RGB encoding and local recording playback with reference detection |
 | Experiments | Fixed or randomized A/B arms, an instrument-only baseline, session notes, subjective ratings, quality and screen-correlation diagnostics, biometric CSV and full-run JSON |
 
-![Production capture of the procedural spiral composited over the original resonance field](docs/readme/composed-field.png)
+![Production score overlay and audio-clock-driven interference field during acquisition](docs/readme/hybrid/output.webp)
 
-Open **Instrument → Multitrack session composer**, choose **Play score on session start**, then press **START**. Switch **Visuals on** to display the score. After **STOP**, open **Experiment log** to compare and export runs. The guide covers composing a first session, protocol fields, frequency catalog IDs, audio routing and the limits of software timing measurements. [Session composer and protocol guide](docs/session-protocol.md)
+Open **Composer**, choose **Play score on session start**, then press **START**. Switch **Visuals on** to display the score. After **STOP**, open **Experiments** to compare and export runs. The guide covers composing a first session, protocol fields, frequency catalog IDs, audio routing and the limits of software timing measurements. [Session composer and protocol guide](docs/session-protocol.md)
 
 <details open>
 <summary><b>Optical pulse acquisition</b></summary>

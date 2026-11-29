@@ -70,6 +70,56 @@ describe('orchestrator lifecycle', () => {
     expect(bus.getState().signals.session_state).toBe('idle');
   });
 
+  it('applies a spoken setting to the synth, keeps it across adaptive ticks, then restores the preset', async () => {
+    const {settings} = await import('../../src/voice/settings');
+    settings.getState().set({tts:{enabled:false},coach:{enabled:false}});
+    const o = createOrchestrator('blob:w');
+    try {
+      const started = o.start(); await flush(); cam.resolve!(handle()); await started;
+      const original = bus.getState().signals.beat_hz;
+      expect(await o.ask('Please set the beat to ten hertz.')).toContain('10 hertz');
+      expect(syn.setParams).toHaveBeenLastCalledWith(expect.objectContaining({beat_hz:10}));
+      eng.onFrame!(frame(72));
+      vi.advanceTimersByTime(1100);
+      expect(bus.getState().signals.beat_hz).toBe(10);
+      expect(await o.ask('Resume adaptive tuning')).toContain('restored');
+      expect(bus.getState().signals.beat_hz).toBe(original);
+    } finally { await o.end(); settings.getState().reset(); }
+  });
+
+  it('sends a measured low BPM in Energy mode through the adaptive tick to the synth', async () => {
+    const o = createOrchestrator('blob:w');
+    bus.getState().set('goal','ENERGY');
+    const started = o.start(); await flush(); cam.resolve!(handle()); await started;
+    try {
+      expect(bus.getState().signals.beat_hz).toBe(18);
+      eng.onFrame!(frame(55.6));
+      vi.advanceTimersByTime(500);
+      expect(bus.getState().signals.beat_hz).toBe(18.5);
+      expect(syn.setParams).toHaveBeenLastCalledWith(expect.objectContaining({beat_hz:18.5, carrier_hz:260}));
+    } finally { await o.end(); }
+  });
+
+  it('retains the partial session timeline with a lock, a face loss and a manual tuning change', async () => {
+    const {db} = await import('../../src/session/db');
+    const o = createOrchestrator('blob:w');
+    const started=o.start(); await flush(); cam.resolve!(handle()); await started;
+    vi.advanceTimersByTime(1000);
+    cam.status!('tracking'); eng.onFrame!(frame(72));
+    vi.advanceTimersByTime(500);
+    o.changeFrequency({parameter:'carrier_hz',value:432});
+    vi.advanceTimersByTime(500); cam.status!('lost');
+    vi.advanceTimersByTime(1000); await o.end();
+    const record=await db.sessions.orderBy('id').last();
+    expect(record?.partial).toBe(true);
+    expect(record?.timeline).toEqual(expect.arrayContaining([
+      expect.objectContaining({ms:1000,bpm:72}),
+      expect.objectContaining({ms:1500,carrier:432}),
+      expect.objectContaining({ms:3000,camera:'lost',bpm:null,carrier:432})
+    ]));
+    o.changeFrequency({parameter:'auto'});
+  });
+
   it('END while the camera is still opening releases the camera and does not revive the session', async () => {
     const o = createOrchestrator('blob:w');
     const p = o.start();

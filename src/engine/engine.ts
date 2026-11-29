@@ -65,7 +65,7 @@ export class HeartbeatEngine {
 
   process(sample: RoiSample, method: RppgMethod): BioFrame {
     const last = this.ts[this.ts.length - 1];
-    if (last !== undefined && sample.t - last > GAP_MS) this.clearWindow();
+    if (last !== undefined && sample.t - last > GAP_MS) this.reset();
     this.ts.push(sample.t);
     for (const roi of ROIS) {
       const c = sample.rois[roi];
@@ -73,25 +73,33 @@ export class HeartbeatEngine {
       if (this.win[roi].length > WINDOW) this.win[roi].shift();
     }
     if (this.ts.length > WINDOW) this.ts.shift();
-    if (this.ts.length < MIN) return EMPTY_FRAME(sample.t);
+    // July v1 classified exposure from the mean RGB of the tracked forehead.
+    const { r, g, b } = sample.rois.forehead;
+    const brightness = (r + g + b) / 3;
+    const lighting: BioFrame['lighting'] = brightness < 40 ? 'Too dark' : brightness > 230 ? 'Overexposed' : 'Optimal';
+    const initial = { ...EMPTY_FRAME(sample.t), lighting };
+    if (this.ts.length < MIN) return initial;
 
     const fps = this.fps;
     const binBpm = (60 * fps) / this.ts.length; // one native FFT bin, in BPM
     const methods: Method[] = method === 'auto' ? ['pos', 'chrom', 'green'] : [method];
     const candidates = methods.map((m) => this.evaluate(m, fps, binBpm));
-    let best = candidates.reduce((a, c) => (c.sqi > a.sqi ? c : a));
+    const usable = candidates.filter(c => c.bpm > 0 && c.sqi >= SQI_FLOOR && c.prominence >= PROMINENCE_FLOOR && c.agree >= ROI_AGREE_MIN);
+    const pool = usable.length ? usable : candidates;
+    let best = pool.reduce((a, c) => (c.sqi > a.sqi ? c : a));
     if (method === 'auto' && this.incumbent) {
-      const inc = candidates.find((c) => c.method === this.incumbent);
+      const inc = pool.find((c) => c.method === this.incumbent);
       if (inc && inc.sqi * SWITCH_MARGIN >= best.sqi) best = inc;
     }
     this.incumbent = best.method;
     const sqi = Math.round(best.sqi * 100) / 100;
-    const base: BioFrame = { ...EMPTY_FRAME(sample.t), fps: Math.round(fps * 10) / 10, sqi, method: best.method, waveform: best.waveform, spectrum: best.spectrum };
+    const base: BioFrame = { ...initial, fps: Math.round(fps * 10) / 10, sqi, method: best.method, waveform: best.waveform, spectrum: best.spectrum };
 
-    const frameOk = best.bpm > 0 && best.sqi >= SQI_FLOOR && best.prominence >= PROMINENCE_FLOOR && best.agree >= ROI_AGREE_MIN;
+    const frameOk = usable.length > 0;
     this.lock.push(frameOk ? best.bpm : null);
     if (this.lock.length > LOCK_FRAMES) this.lock.shift();
-    if (!frameOk || !this.locked()) return base;
+    if (!frameOk) return { ...base, acquisition: best.prominence < PROMINENCE_FLOOR || best.sqi < SQI_FLOOR ? 'weak' : 'disagreement' };
+    if (!stablePulse(this.lock, best.bpm)) return { ...base, acquisition: 'settling' };
 
     const confidence = Math.max(0, Math.min(1, (best.sqi - SQI_FLOOR) / (SQI_FULL - SQI_FLOOR)));
     const peaks = detectPeaks(best.waveform, fps);
@@ -100,18 +108,12 @@ export class HeartbeatEngine {
 
     return {
       ...base,
+      acquisition: 'locked',
       bpm: Math.round(best.bpm * 10) / 10,
       hrv: hrv > 0 ? Math.round(hrv * 10) / 10 : null,
       coherence: coherenceFromRR(this.beats.rr()),
       confidence: Math.round(confidence * 100) / 100,
     };
-  }
-
-  /** Temporal lock: enough recent gated estimates, and they agree with each other. */
-  private locked(): boolean {
-    const ok = this.lock.filter((b): b is number => b !== null);
-    if (ok.length < LOCK_MIN) return false;
-    return Math.max(...ok) - Math.min(...ok) <= LOCK_SPREAD_BPM;
   }
 
   private evaluate(m: Method, fps: number, binBpm: number): Candidate {
@@ -150,4 +152,14 @@ export class HeartbeatEngine {
     this.beats.reset();
     this.incumbent = null;
   }
+}
+
+/** Require a quorum in a narrow band that also contains the current estimate. */
+export function stablePulse(history: (number | null)[], current: number): boolean {
+  const sorted = history.filter((b): b is number => b !== null).sort((a,b) => a-b);
+  for (let i = LOCK_MIN - 1; i < sorted.length; i++) {
+    const low = sorted[i - LOCK_MIN + 1], high = sorted[i];
+    if (low <= current && current <= high && high - low <= LOCK_SPREAD_BPM) return true;
+  }
+  return false;
 }

@@ -8,9 +8,10 @@ export interface Player {
 export function createPlayer(): Player {
   let el: HTMLAudioElement | null = null;
   let url: string | null = null;
-  let finish: (() => void) | null = null;
-  const cleanup = () => {
+  let finish: ((error?: Error) => void) | null = null;
+  const cleanup = (error?: Error) => {
     if (el) {
+      el.onended = el.onerror = null;
       el.pause();
       el.removeAttribute('src');
       el.load();
@@ -20,7 +21,7 @@ export function createPlayer(): Player {
     url = null;
     const f = finish;
     finish = null;
-    f?.();
+    f?.(error);
   };
   return {
     get playing() {
@@ -33,15 +34,11 @@ export function createPlayer(): Player {
       a.src = url;
       el = a;
       await new Promise<void>((resolve, reject) => {
-        finish = resolve;
+        finish = (error) => error ? reject(error) : resolve();
         a.onended = () => cleanup();
-        a.onerror = () => {
-          cleanup();
-          reject(new Error('audio playback failed'));
-        };
-        a.play().catch((e) => {
-          cleanup();
-          reject(e instanceof Error ? e : new Error(String(e)));
+        a.onerror = () => cleanup(new Error('Audio playback failed'));
+        a.play().catch((error) => {
+          if (el === a) cleanup(error instanceof Error ? error : new Error(String(error)));
         });
       });
     },

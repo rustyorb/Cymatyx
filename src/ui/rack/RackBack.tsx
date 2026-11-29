@@ -24,12 +24,9 @@ const METHODS: RppgMethod[] = ['auto', 'pos', 'chrom', 'green'];
 
 /** Back of the rack (M1 minimal): the live rules→synth patch, engine method, camera input. */
 export function RackBack() {
-  const method = useSignal('method_select');
-  const state = useSignal('session_state');
-  const conf = useSignal('confidence');
   return (
-    <section className="module max-w-6xl mx-auto mt-2 mb-8 space-y-3" aria-label="Patch bay">
-      <span className="tape">Patch bay — rules → synth</span>
+    <section className="module patch-panel space-y-3" aria-label="Patch bay">
+      <h2 className="tape">Synth output</h2>
       <ul className="grid grid-cols-2 md:grid-cols-5 gap-3 font-mono">
         <Jack signal="beat_hz" label="Beat Hz" digits={2} />
         <Jack signal="carrier_hz" label="Carrier Hz" digits={0} />
@@ -37,6 +34,20 @@ export function RackBack() {
         <Jack signal="master_gain" label="Master" digits={2} />
         <Jack signal="breath_rate" label="Breath s" digits={1} />
       </ul>
+    </section>
+  );
+}
+
+export function SettingsPage() {
+  const method = useSignal('method_select');
+  const state = useSignal('session_state');
+  const conf = useSignal('confidence');
+  const error = useSignal('last_error');
+  return (
+    <main className="settings-page routing" aria-label="Settings">
+      <h2>Settings</h2>
+      <section className="module camera-settings" aria-label="Camera settings">
+      <h3>Camera &amp; signal</h3>
       <div className="grid md:grid-cols-3 gap-4 pt-1">
         <label className="block space-y-1">
           <span className="label" style={{ color: 'var(--color-nixie-dim)' }}>
@@ -58,11 +69,13 @@ export function RackBack() {
           <div className="glass px-3 py-2 text-lg">{conf === null ? '--' : `${Math.round(conf * 100)}%`}</div>
         </div>
       </div>
+      </section>
       <div className="grid md:grid-cols-3 gap-4 pt-2">
         <VoiceJack />
         <BrainJack />
         <CoachModule />
       </div>
-    </section>
+      {error && <p className="fault" role="alert">{error}</p>}
+    </main>
   );
 }

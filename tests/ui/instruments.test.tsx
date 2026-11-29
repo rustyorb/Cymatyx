@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, act, fireEvent } from '@testing-library/react';
 import { bus } from '../../src/bus/store';
+import { SubjectMonitor } from '../../src/ui/instruments/SubjectMonitor';
+import { EMPTY_FRAME } from '../../src/engine/types';
 import { Nixie } from '../../src/ui/instruments/Nixie';
 import { TallyLamp } from '../../src/ui/instruments/TallyLamp';
 import { VuMeter } from '../../src/ui/instruments/VuMeter';
@@ -11,6 +13,26 @@ describe('instruments read the bus honestly', () => {
   beforeEach(() => {
     bus.getState().reset();
     bus.getState().set('goal', 'RELAXATION');
+  });
+
+  it('shows forehead lighting before pulse lock and clears the tracking display on face loss', () => {
+    const video = document.createElement('video');
+    Object.defineProperty(video, 'videoWidth', { value: 640 });
+    Object.defineProperty(video, 'videoHeight', { value: 480 });
+    const rect = { x: 40, y: 15, w: 10, h: 8 };
+    const regions = { forehead: rect, cheekL: rect, cheekR: rect };
+    act(() => bus.getState().patch({cam_live:true, cam_status:'tracking'}));
+    const frame = { ...EMPTY_FRAME(0), lighting: 'Too dark' as const };
+    const view = render(<SubjectMonitor video={video} regions={regions} frame={frame} />);
+    expect(screen.getByText(/Lighting · Too dark/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Forehead and cheek sampling regions').querySelectorAll('rect')).toHaveLength(3);
+    expect(screen.queryByText(/Pulse confidence/)).toBeNull();
+    view.rerender(<SubjectMonitor video={video} regions={regions} frame={{...frame, acquisition:'locked', confidence:0.72}} />);
+    expect(screen.getByText(/Pulse confidence · 72%/)).toBeInTheDocument();
+    act(() => bus.getState().set('cam_status','lost'));
+    expect(screen.getByText('Looking for face')).toBeInTheDocument();
+    expect(screen.queryByText(/Lighting ·/)).toBeNull();
+    expect(screen.queryByLabelText('Forehead and cheek sampling regions')).toBeNull();
   });
 
   it('Nixie shows -- when bpm is null and digits when measured', () => {

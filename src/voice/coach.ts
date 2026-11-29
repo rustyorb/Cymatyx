@@ -1,3 +1,6 @@
+import { frequencyCommand, type FrequencyAction } from '../synth/frequency';
+import { answerReading } from './dialogue';
+import { chat, type Message } from './brain';
 import { bus } from '../bus/store';
 import type { BusSignals, SessionState } from '../bus/types';
 import { settings, type VoiceSettings } from './settings';
@@ -19,6 +22,7 @@ export interface CoachDeps {
   brain?: (m: Moment, signal: AbortSignal) => Promise<string>;
   tts?: (text: string, signal: AbortSignal) => Promise<Blob>;
   player?: Player;
+  changeFrequency?: (action: FrequencyAction) => string;
   now?: () => number;
   variant?: () => number;
 }
@@ -30,6 +34,9 @@ export function createCoach(deps: CoachDeps = {}) {
   const player = deps.player ?? createPlayer();
   const brain = deps.brain ?? ((m, signal) => brainGenerate(getSettings().brain, m, signal));
   const tts = deps.tts ?? ((text, signal) => ttsSynthesize(getSettings().tts, text, signal));
+  let conversation: Message[] = [];
+  let turn = 0;
+  let answering = false;
   let variantCounter = 0;
   const variant = deps.variant ?? (() => variantCounter++);
 
@@ -41,7 +48,7 @@ export function createCoach(deps: CoachDeps = {}) {
   let band: Band | null = null;
   let locked = false;
   let busy = false;
-  let pending: Moment | null = null;
+  let pending: { moment: Moment; force: boolean } | null = null;
 
   const bandOf = (c: number | null, prev: Band | null): Band | null => {
     if (c === null) return prev;
@@ -86,12 +93,16 @@ export function createCoach(deps: CoachDeps = {}) {
 
   async function speak(text: string): Promise<void> {
     bus.getState().set('coach_last_line', text);
+    const generation = turn;
     const s = getSettings().tts;
-    if (!s.enabled || bus.getState().signals.tts_status !== 'ok') return;
+    if (!s.enabled) return;
     try {
-      const blob = await tts(text, AbortSignal.timeout(TTS_TIMEOUT_MS));
+      const blob = await tts(text, AbortSignal.timeout(s.output === 'local' ? 240000 : TTS_TIMEOUT_MS));
+      if (generation !== turn || !getSettings().tts.enabled || bus.getState().signals.coach_listening) return;
       bus.getState().set('coach_speaking', true);
       await player.play(blob);
+      bus.getState().set('tts_status', 'ok');
+      if (bus.getState().signals.last_error?.startsWith('Voice jack:')) bus.getState().set('last_error', null);
     } catch (e) {
       bus.getState().patch({ tts_status: 'error', last_error: `Voice jack: ${e instanceof Error ? e.message : String(e)}` });
     } finally {
@@ -103,14 +114,16 @@ export function createCoach(deps: CoachDeps = {}) {
   async function say(m: Moment, force = false): Promise<void> {
     if (!bus.getState().signals.coach_enabled || !getSettings().coach.enabled) return;
     if (!force && now() - lastSpokeAt < MIN_GAP_MS) return;
+    if (answering || bus.getState().signals.coach_listening) return;
     if (busy) {
-      pending = m;
+      pending = { moment: m, force };
       return;
     }
     busy = true;
+    const generation = turn;
     try {
       const line = await compose(m);
-      if (line) {
+      if (line && generation === turn && !bus.getState().signals.coach_listening && bus.getState().signals.coach_enabled && getSettings().coach.enabled) {
         lastSpokeAt = now();
         if (m.coherence !== null) lastCoherence = m.coherence;
         await speak(line);
@@ -119,7 +132,7 @@ export function createCoach(deps: CoachDeps = {}) {
       busy = false;
       const next = pending;
       pending = null;
-      if (next) void say(next);
+      if (next) void say(next.moment, next.force);
     }
   }
 
@@ -137,7 +150,7 @@ export function createCoach(deps: CoachDeps = {}) {
         checkin = 0;
       }
     }
-    if (!locked && s.bpm !== null && prev.bpm === null && (state === 'calibrating' || state === 'active')) {
+    if (!locked && s.bpm !== null && (state === 'calibrating' || state === 'active')) {
       locked = true;
       void say(moment('first_lock'), true);
     }
@@ -150,7 +163,38 @@ export function createCoach(deps: CoachDeps = {}) {
   }
 
   return {
+    async ask(question: string): Promise<string> {
+      if (busy || answering) throw new Error('Let the current line finish, then ask again.');
+      const id = ++turn;
+      answering = true;
+      try {
+        const signals = bus.getState().signals;
+        const config = getSettings();
+        const command = frequencyCommand(question);
+        let reply = typeof command === 'string' ? command : command && deps.changeFrequency
+          ? deps.changeFrequency(command) : answerReading(question, signals);
+        if (!command && config.brain.mode === 'llm') {
+          const prompt = 'You are the conversational voice of Cymatyx. Answer the user briefly. Use the following current instrument readings. Null means unavailable. Pulse is estimated optically from color changes in the forehead and cheeks. The microphone is for spoken questions only. The user can say “set the beat to 10 Hz”, “set the carrier to 240 Hz”, or “resume adaptive tuning”. These commands also exist under Synth tuning. If asked to adjust without a clear setting, ask for the control and target Hz. Never claim a change from this discussion. ' + JSON.stringify({
+            state: signals.session_state, goal: signals.goal, bpm: signals.bpm, rmssd_ms: signals.hrv_rmssd, coherence: signals.coherence,
+            beat_hz: signals.beat_hz, carrier_hz: signals.carrier_hz, seconds_per_breath: signals.breath_rate, camera: signals.cam_status,
+          });
+          try {
+            reply = await chat(config.brain, [{ role: 'system', content: prompt }, ...conversation, { role: 'user', content: question }], AbortSignal.timeout(20000), 180);
+          } catch {
+            reply = 'The conversation server is unavailable. ' + reply;
+          }
+        }
+        if (turn !== id) throw new Error('The session changed. Ask again for the current readings.');
+        conversation = [...conversation, { role: 'user' as const, content: question }, { role: 'assistant' as const, content: reply }].slice(-8);
+        await speak(reply);
+        return reply;
+      } finally {
+        answering = false;
+      }
+    },
     start() {
+      conversation = [];
+      turn++;
       startedAt = now();
       lastSpokeAt = -Infinity;
       lastCoherence = null;
@@ -169,6 +213,8 @@ export function createCoach(deps: CoachDeps = {}) {
       });
     },
     stop() {
+      turn++;
+      conversation = [];
       unsub?.();
       unsub = null;
       clearInterval(checkin);

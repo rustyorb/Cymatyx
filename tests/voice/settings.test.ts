@@ -6,6 +6,7 @@ describe('voice settings', () => {
 
   it('defaults point at local jacks only', () => {
     const s = settings.getState();
+    expect(s.tts.output).toBe('local');
     expect(s.tts.baseUrl).toMatch(/^http:\/\/localhost/);
     expect(s.brain.baseUrl).toMatch(/^http:\/\/localhost/);
     expect(s.brain.mode).toBe('fixed');

@@ -1,14 +1,16 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
+import type { Provider } from './providers';
+
 export type BrainMode = 'off' | 'fixed' | 'llm';
 export interface VoiceSettings {
-  tts: { enabled: boolean; baseUrl: string; model: string; voice: string };
-  brain: { mode: BrainMode; baseUrl: string; model: string };
+  tts: { output?: 'local' | 'server'; enabled: boolean; baseUrl: string; model: string; voice: string };
+  brain: { provider?: Provider; defaults?: Partial<Record<Provider, string>>; mode: BrainMode; baseUrl: string; model: string };
   coach: { enabled: boolean; intervalS: number };
 }
 export const DEFAULT_SETTINGS: VoiceSettings = {
-  tts: { enabled: true, baseUrl: 'http://localhost:8880/v1', model: 'kokoro', voice: 'af_sky' },
+  tts: { output: 'local', enabled: true, baseUrl: 'http://localhost:8880/v1', model: 'kokoro', voice: 'af_heart' },
   brain: { mode: 'fixed', baseUrl: 'http://localhost:11434/v1', model: '' },
   coach: { enabled: true, intervalS: 90 },
 };
@@ -33,6 +35,12 @@ export const settings = create<SettingsStore>()(
     }),
     {
       name: 'cymatyx-voice-settings',
+      version: 1,
+      migrate: (raw) => {
+        const saved = raw as { tts?: { output?: string } };
+        if (saved.tts?.output === 'device') saved.tts.output = 'local';
+        return saved as VoiceSettings;
+      },
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ tts: s.tts, brain: s.brain, coach: s.coach }),
     },

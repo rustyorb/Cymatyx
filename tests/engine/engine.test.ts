@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { HeartbeatEngine, MIN } from '../../src/engine/engine';
+import { HeartbeatEngine, MIN, stablePulse } from '../../src/engine/engine';
 import type { BioFrame, RoiSample, RppgMethod } from '../../src/engine/types';
 import { prng, synthRgb } from './synthetic';
 
@@ -34,6 +34,23 @@ function feed(method: RppgMethod, o: FeedOpts, engine = new HeartbeatEngine()): 
 }
 
 describe('HeartbeatEngine', () => {
+  it('keeps the current pulse cluster through a stray peak and rejects the stray peak itself', () => {
+    const recent = [...Array(46).fill(72), 131, ...Array(13).fill(null)];
+    expect(stablePulse(recent, 72)).toBe(true);
+    expect(stablePulse(recent, 131)).toBe(false);
+    expect(stablePulse(Array(44).fill(72), 72)).toBe(false);
+  });
+
+  it.each([[39, 'Too dark'], [40, 'Optimal'], [230, 'Optimal'], [231, 'Overexposed']])(
+    'reports the archived forehead lighting threshold at %s during acquisition', (value, expected) => {
+      const v = Number(value);
+      const rgb = { r: v, g: v, b: v };
+      const frame = new HeartbeatEngine().process({ t: 0, rois: { forehead: rgb, cheekL: rgb, cheekR: rgb } }, 'auto');
+      expect(frame.lighting).toBe(expected);
+      expect(frame.bpm).toBeNull();
+    },
+  );
+
   it('returns nulls before MIN samples and never a spurious BPM', () => {
     const e = new HeartbeatEngine();
     let f: BioFrame | null = null;

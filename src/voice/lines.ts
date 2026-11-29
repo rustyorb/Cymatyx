@@ -30,20 +30,20 @@ const n = (v: number | null, d = 0) => (v === null ? null : v.toFixed(d));
 export function templateLine(m: Moment, variant = 0): string {
   const bpm = n(m.bpm);
   const coh = n(m.coherence);
-  const tail = m.band === 'high' ? 'Stay right there.' : m.band === 'mid' ? 'Keep the breath long.' : 'No rush — follow the ring and let it come.';
+  const tail = m.band === 'high' ? 'Stay right there.' : m.band === 'mid' ? 'Keep the breath long.' : 'No rush — follow the guide and let it come.';
   switch (m.event) {
     case 'calibration_start':
       return pick(
-        ["Breathe with the ring. Slow in, slow out. I'm listening for your pulse.", 'Let the ring set your pace. In as it grows, out as it shrinks. I am listening for your pulse.'],
+        ["Breathe with the guide. Slow in, slow out. The camera tracks your pulse.", 'Let the guide set your pace. In as it grows, out as it shrinks. Keep your face in view of the camera.'],
         variant,
       );
     case 'first_lock':
       return bpm
-        ? pick([`Got you — ${bpm} beats a minute. Keep breathing with the ring.`, `There's your pulse, ${bpm} a minute. Stay with the ring.`], variant)
-        : 'I have your pulse. Keep breathing with the ring.';
+        ? pick([`Got you — ${bpm} beats a minute. Keep breathing with the guide.`, `There's your pulse, ${bpm} a minute. Stay with the guide.`], variant)
+        : 'I have your pulse. Keep breathing with the guide.';
     case 'active_start': {
       const rsa = n(m.rsa_baseline, 1);
-      return rsa && Number(rsa) > 0 ? `Calibration done. Your breath moves your heart by about ${rsa} beats. Let's settle in.` : "Calibration done. Let's settle in.";
+      return rsa && Number(rsa) > 0 ? `Calibration done. Your heart rate varied by ${rsa} beats per minute during the baseline. Let's settle in.` : "Calibration done. Let's settle in.";
     }
     case 'band_change':
       if (coh === null) return tail;
@@ -59,7 +59,7 @@ export function templateLine(m: Moment, variant = 0): string {
     case 'session_end': {
       const parts = ['Session complete.'];
       if (m.avgBpm) parts.push(`Average heart rate ${Math.round(m.avgBpm)}.`);
-      if (m.peakCoherence) parts.push(`Peak coherence ${Math.round(m.peakCoherence)}.`);
+      if (m.peakCoherence != null) parts.push(`Peak coherence ${Math.round(m.peakCoherence)}.`);
       parts.push('Well done.');
       return parts.join(' ');
     }

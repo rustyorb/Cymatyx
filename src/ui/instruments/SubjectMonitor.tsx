@@ -1,36 +1,49 @@
-import { useEffect, useRef } from 'react';
+import { getPreview, subscribePreview, stopPreview, SAMPLE_WIDTH, SAMPLE_HEIGHT, type CameraHandle } from '../../sensor/camera';
+import type { BioFrame } from '../../engine/types';
+import { CameraFeed } from './CameraFeed';
+import { useSyncExternalStore } from 'react';
 import { TallyLamp } from './TallyLamp';
 import { useSignal } from '../../bus/useSignal';
 
 /** The camera is never invisible: whenever it samples, it is on the rack, with its tally lit. */
-export function SubjectMonitor({ video }: { video: HTMLVideoElement | null }) {
-  // The video element is owned by the camera module and mounted by hand, so this box must have NO
-  // React children of its own (mixing the two makes React's removeChild explode).
-  const box = useRef<HTMLDivElement>(null);
-  const live = useSignal('cam_live');
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    if (video && live) {
-      video.className = 'w-full h-full object-cover';
-      video.style.filter = 'grayscale(1) sepia(.35) contrast(1.1) brightness(.85)';
-      el.replaceChildren(video);
-    } else el.replaceChildren();
-  }, [video, live]);
+export function SubjectMonitor({ video, regions, frame }: {
+  video: HTMLVideoElement | null; regions?: CameraHandle['rects']; frame?: BioFrame | null;
+}) {
+  const status = useSignal('cam_status');
+  const captions = { collecting: 'Collecting pulse samples', weak: 'Weak pulse signal', disagreement: 'Waiting for regions to agree', settling: 'Stabilizing pulse', locked: 'Pulse locked' };
+  const caption = status === 'tracking' ? captions[frame?.acquisition ?? 'collecting']
+    : status === 'lost' || status === 'ready' ? 'Looking for face' : null;
+  const preview = useSyncExternalStore(subscribePreview, getPreview);
+  const state = useSignal('session_state');
+  const source = preview?.video ?? video;
   return (
-    <div className="space-y-2">
+    <div className="camera-unit">
       <div className="flex justify-between items-center">
-        <span className="tape">Subject</span>
+        <span className="tape">Camera</span>
         <TallyLamp />
       </div>
       <div className="glass aspect-4/3 overflow-hidden relative">
-        <div ref={box} className="absolute inset-0" />
-        {!live && (
+        <div className="absolute inset-0">{source && <CameraFeed source={source} />}</div>
+        {source && status === 'tracking' && regions && source.videoWidth > 0 && (
+          <svg className="tracking-overlay" aria-label="Forehead and cheek sampling regions"
+            viewBox={`0 0 ${source.videoWidth} ${source.videoHeight}`} preserveAspectRatio="xMidYMid slice">
+            <g transform={`scale(${source.videoWidth/SAMPLE_WIDTH} ${source.videoHeight/SAMPLE_HEIGHT})`}>
+              {Object.entries(regions).map(([name,r]) => <rect key={name} x={r.x} y={r.y} width={r.w} height={r.h} vectorEffect="non-scaling-stroke" />)}
+            </g>
+          </svg>
+        )}
+        {source && caption && <div className="tracking-caption">
+          <div>{caption}</div>
+          {status === 'tracking' && frame?.lighting && <div>Lighting · {frame.lighting}</div>}
+          {status === 'tracking' && frame?.confidence != null && <div>Pulse confidence · {Math.round(frame.confidence * 100)}%</div>}
+        </div>}
+        {!source && (
           <span className="absolute inset-0 flex items-center justify-center label" style={{ color: 'var(--color-nixie-dim)' }}>
-            no signal
+            Camera offline
           </span>
         )}
       </div>
+      {preview && (state === 'idle' || state === 'summary') && <button type="button" className="btn-round" onClick={stopPreview}>Turn camera off</button>}
     </div>
   );
 }

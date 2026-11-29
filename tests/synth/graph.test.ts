@@ -7,6 +7,7 @@ function fakeContext(posted: unknown[]) {
     state: 'suspended',
     destination: {},
     audioWorklet: { addModule: vi.fn().mockResolvedValue(undefined) },
+    createChannelSplitter: () => ({ connect }),
     createAnalyser: () => ({ fftSize: 0, connect }),
     resume: vi.fn().mockResolvedValue(undefined),
     close: vi.fn().mockResolvedValue(undefined),

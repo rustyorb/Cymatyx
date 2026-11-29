@@ -1,7 +1,7 @@
 export type SessionState = 'idle' | 'warming' | 'calibrating' | 'active' | 'summary';
 export type RppgMethod = 'green' | 'chrom' | 'pos' | 'auto';
 export type Goal = 'RELAXATION' | 'FOCUS' | 'ENERGY';
-export type BreathPhase = 'inhale' | 'hold' | 'exhale';
+export type BreathPhase = 'inhale' | 'hold' | 'exhale' | 'rest';
 
 /** Every named control signal on the bus. Measurements are null until measured. */
 export interface BusSignals {
@@ -31,6 +31,7 @@ export interface BusSignals {
   last_error: string | null; // e.g. camera denied — shown on the rack, cleared on the next start
   // coach (M2)
   coach_enabled: boolean; // front latch; persists across resets
+  coach_listening: boolean;
   coach_speaking: boolean;
   coach_last_line: string | null; // exactly what was spoken (or would have been, TTS off)
   tts_status: 'off' | 'ok' | 'error';
@@ -59,6 +60,7 @@ export const INITIAL_SIGNALS: BusSignals = {
   method_select: 'auto',
   last_error: null,
   coach_enabled: true,
+  coach_listening: false,
   coach_speaking: false,
   coach_last_line: null,
   tts_status: 'off',

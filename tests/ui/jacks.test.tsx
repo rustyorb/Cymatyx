@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, act, fireEvent } from '@testing-library/react';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render, screen, act, fireEvent, waitFor } from '@testing-library/react';
 import { bus } from '../../src/bus/store';
 import { settings } from '../../src/voice/settings';
 import { VoiceJack } from '../../src/ui/instruments/VoiceJack';
@@ -32,6 +32,33 @@ describe('jacks', () => {
     fireEvent.click(screen.getByRole('button', { name: 'OFF' }));
     expect(settings.getState().brain.mode).toBe('off');
     expect(bus.getState().signals.brain_status).toBe('off');
+  });
+
+  it('connects by provider name and restores the chosen default after switching providers', async () => {
+    const fetch = vi.fn(async (url: string, init: RequestInit) => {
+      if (url.endsWith('/status')) return Response.json({saved:false});
+      expect(url).toBe('/api/providers/anthropic/models');
+      expect(JSON.parse(String(init.body))).toEqual({key:'dummy-test-key'});
+      return Response.json({models:['model-a','model-b']});
+    });
+    vi.stubGlobal('fetch',fetch);
+    try {
+      render(<BrainJack />);
+      const select = screen.getByLabelText('AI provider');
+      fireEvent.change(select,{target:{value:'anthropic'}});
+      const input = screen.getByLabelText('API key');
+      await waitFor(() => expect(input).toBeEnabled());
+      fireEvent.change(input,{target:{value:'dummy-test-key'}});
+      fireEvent.click(screen.getByRole('button',{name:'Save key & load models'}));
+      await screen.findByRole('option',{name:'model-b'});
+      fireEvent.change(screen.getByLabelText('Default model'),{target:{value:'model-b'}});
+      expect(localStorage.getItem('cymatyx-voice-settings')).not.toContain('dummy-test-key');
+      fireEvent.change(select,{target:{value:'openai'}});
+      fireEvent.change(select,{target:{value:'anthropic'}});
+      await waitFor(() => expect(screen.getByLabelText('API key')).toBeEnabled());
+      expect(screen.getByLabelText('Default model')).toHaveValue('model-b');
+      expect(settings.getState().brain).toMatchObject({mode:'llm',provider:'anthropic',model:'model-b'});
+    } finally { vi.unstubAllGlobals(); }
   });
 
   it('the strip shows exactly the last line and the mute latch writes the bus', () => {

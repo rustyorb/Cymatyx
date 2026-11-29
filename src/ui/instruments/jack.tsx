@@ -22,4 +22,4 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 }
 
 export const inputClass = 'jack-select';
-export const smallButton = { width: 64, height: 64, fontSize: 8 } as const;
+export const smallButton = { minHeight: 36, fontSize: 12 } as const;

@@ -1,5 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 
+import type { TimelinePoint } from './timeline';
+
 export interface SessionPoint {
   t: number;
   bpm: number;
@@ -18,6 +20,8 @@ export interface SessionRecord {
   samples: number;
   rsaBaseline: number | null;
   series: SessionPoint[];
+  timeline?: TimelinePoint[];
+  partial?: boolean;
 }
 
 class CymatyxDb extends Dexie {

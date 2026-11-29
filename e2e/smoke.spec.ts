@@ -93,3 +93,26 @@ test('a dictated question and typed follow-up share context and use the configur
   await expect(page.getByTestId('coach-strip')).toHaveText('No pulse reading yet.');
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
+test('coach reads an authored score through the provider bridge and stages an editable variation',async({page})=>{
+  let turns=0;
+  await page.route('**/mock/v1/chat/completions',async route=>{
+    const msgs=route.request().postDataJSON().messages;
+    let action;
+    if(++turns===1)action={tool:'read_score',args:{key:'library:Pulse Engraver'}};
+    else {
+      const result=msgs.at(-1).content;
+      const score=JSON.parse(result.slice('Instrument tool result '.length,result.lastIndexOf('. Use this data')));
+      score.name='Engraver in thirds';score.segments[0].tracks[0].params.carrier=330;
+      action={tool:'propose_protocol',args:{protocol:score}};
+    }
+    await route.fulfill({json:{choices:[{message:{content:JSON.stringify(action)}}]}});
+  });
+  await page.goto('/');
+  await page.getByLabel('Ask the instrument').fill('Vary Pulse Engraver with a higher carrier.');
+  await page.getByRole('button',{name:'Ask',exact:true}).click();
+  await page.getByRole('link',{name:/Review Coach .* draft in Composer/}).click();
+  const score=JSON.parse(await page.getByLabel('Review and edit protocol JSON').inputValue());
+  expect(score.segments[0].tracks[0].params.carrier).toBe(330);
+  expect(score.segments[0].tracks[0].modulation).toHaveLength(1);
+  await expect(page.getByLabel('Play score on session start')).not.toBeChecked();
+});

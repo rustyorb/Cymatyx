@@ -7,10 +7,10 @@ export type Destination='carrier'|'binaural'|'visual';
 export const generatedSource:Source={document:'Cymatyx protocol author',reference:'Generated composition',status:'Unvalidated session design'};
 const knownSources:Source[]=[...Object.values(references),...atlas.map(findingSource),generatedSource];
 
-export function readProposal(text:string) {
+export function readProposal(text:string,trusted:Source[]=[]) {
   const p=parseProtocol(text.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
   for(const source of [...p.sources,...p.segments.flatMap(s=>s.tracks.flatMap(t=>t.sources))]){
-    if(!knownSources.some(k=>k.document===source.document && k.reference===source.reference && k.status===source.status && k.url===source.url))
+    if(![...knownSources,...trusted].some(k=>k.document===source.document && k.reference===source.reference && k.status===source.status && k.url===source.url))
       throw new Error('Unrecognized source in provider proposal: '+source.reference);
   }
   if(!p.sources.some(s=>s.document===generatedSource.document))p.sources.push(generatedSource);

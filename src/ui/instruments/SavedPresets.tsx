@@ -1,20 +1,11 @@
 import { useState } from 'react';
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import {snapshot,useSaved} from '../../composer/savedPresets';
 import { bus } from '../../bus/store';
 import { useInstrumentSettings } from '../../rules/breathingPatterns';
 import { useFeedback } from '../../session/resonance';
-import { useManualFrequency, type FrequencyAction } from '../../synth/frequency';
+import { type FrequencyAction } from '../../synth/frequency';
 import { useLight } from '../../synth/light';
 import {useScores,useComposition} from '../../composer/state';
-
-function snapshot(name: string) {
-  const {encode: _output, ...light} = useLight.getState();
-  return {name, composer:{...structuredClone(useScores.getState()),armed:useComposition.getState().armed},goal:bus.getState().signals.goal, tuning:{...useManualFrequency.getState()},
-    feedback:{...useFeedback.getState()}, instrument:{...useInstrumentSettings.getState()}, light};
-}
-interface Saved { entries: ReturnType<typeof snapshot>[] }
-const useSaved = create<Saved>()(persist((): Saved => ({entries:[]}), {name:'cymatyx-user-presets'}));
 
 export function SavedPresets({change, report,onRecall}: {onRecall:(name:string)=>void; change:(action:FrequencyAction)=>string; report:(message:string)=>void}) {
   const [name, setName] = useState('');

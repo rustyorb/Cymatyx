@@ -1,7 +1,8 @@
 import { frequencyCommand, type FrequencyAction } from '../synth/frequency';
 import { useFeedback, usePacer } from '../session/resonance';
 import { answerReading } from './dialogue';
-import { chat, type Message } from './brain';
+import type {Message} from './brain';
+import {instrumentConversation} from './instrumentTools';
 import { bus } from '../bus/store';
 import type { BusSignals, SessionState } from '../bus/types';
 import { settings, type VoiceSettings } from './settings';
@@ -228,14 +229,10 @@ export function createCoach(deps: CoachDeps = {}) {
         let reply = typeof command === 'string' ? command : command && deps.changeFrequency
           ? deps.changeFrequency(command) : answerReading(question, signals);
         if (!command && config.brain.mode === 'llm') {
-          const prompt = 'You are the conversational voice of Cymatyx. Answer the user briefly. Use the following current instrument readings. Null means unavailable. Pulse is estimated optically from color changes in the forehead and cheeks. The microphone is for spoken questions only. The user can say “set the beat to 10 Hz”, “set the carrier to 240 Hz”, or “resume adaptive tuning”. These commands also exist under Synth tuning. If asked to adjust without a clear setting, ask for the control and target Hz. Never claim a change from this discussion. ' + JSON.stringify({
-            state: signals.session_state, goal: signals.goal, bpm: signals.bpm, rmssd_ms: signals.hrv_rmssd, coherence: signals.coherence,
-            beat_hz: signals.beat_hz, carrier_hz: signals.carrier_hz, seconds_per_breath: signals.breath_rate, camera: signals.cam_status,
-          });
           try {
-            reply = await chat(config.brain, [{ role: 'system', content: prompt }, ...conversation, { role: 'user', content: question }], AbortSignal.timeout(20000), 180);
-          } catch {
-            reply = 'The conversation server is unavailable. ' + reply;
+            reply=await instrumentConversation(config.brain,conversation,question,()=>id===turn);
+          } catch(e) {
+            reply='Conversation request failed. '+(e instanceof Error?e.message:String(e))+' '+reply;
           }
         }
         if (turn !== id) throw new Error('The session changed. Ask again for the current readings.');

@@ -1,8 +1,10 @@
+import {useProposal} from '../../composer/proposals';
 import { useEffect, useRef, useState } from 'react';
 import { bus } from '../../bus/store';
 import { useSignal } from '../../bus/useSignal';
 
 export function TalkPanel({ onAsk }: { onAsk: (question: string) => Promise<string> }) {
+  const proposal=useProposal(s=>s.origin);
   const [draft, setDraft] = useState('');
   const [listening, setListening] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -110,6 +112,8 @@ export function TalkPanel({ onAsk }: { onAsk: (question: string) => Promise<stri
       <button type="button" className="talk-key" onClick={talk} disabled={phase !== 'ready' || busy || (speaking && !listening)} aria-pressed={listening}>{listening ? 'Finish speaking' : phase === 'opening' ? 'Opening microphone…' : phase === 'transcribing' ? 'Transcribing…' : 'Talk to Cymatyx'}</button>
       <small>Local Whisper · Press again to finish.</small>
     </> : <small>Microphone recording is unavailable. Use localhost or HTTPS, or type a question.</small>}
+    <small>With a model in Settings, ask for a score variation, an atlas finding, or a comparison with a saved session.</small>
+    {proposal && <a href="#composer" onClick={()=>requestAnimationFrame(()=>document.getElementById('protocol-author')?.scrollIntoView())}>Review {proposal} draft in Composer</a>}
     {lastQuestion && <p className="turn-note">{busy ? 'Answering' : 'Last question'} · {lastQuestion}</p>}
     {error && <p role="alert">{error}</p>}
   </form>;

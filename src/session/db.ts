@@ -10,6 +10,7 @@ export interface SessionPoint {
 }
 
 export interface SessionRecord {
+  name?:string;
   experiment?:import('../composer/experiment').Experiment;
   id?: number;
   goal: string;

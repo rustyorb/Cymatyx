@@ -8,7 +8,7 @@ import {findResearch,findingSource} from '../research/catalog';
 import {recipes,rateBanks} from '../synth/presets';
 import {bus} from '../bus/store';
 import {db} from '../session/db';
-import {summary} from '../composer/experiment';
+import {openRecordedSession,summary} from '../composer/experiment';
 
 export function provenance(p?:Protocol){
   return p?[...p.sources,...p.segments.flatMap(s=>s.tracks.flatMap(t=>t.sources))]:[];
@@ -41,7 +41,7 @@ function inspect(){
 const toolGuide={
   search_atlas:{query:'keywords'},read_schema:{query:'technique'},inspect_instrument:{},
   list_scores:{},read_score:{key:'A | B | draft | saved:name | library:name | preset:name'},
-  list_sessions:{},read_session:{id:'database id'},recall_session:{id:'database id'},
+  list_sessions:{query:'optional name, goal or composition'},read_session:{id:'database id'},recall_session:{id:'database id'},save_session:{id:'existing database id',name:'requested session name'},
   stage_score:{key:'existing score key'},propose_protocol:{protocol:'complete version 1 object'},
   save_composition:{key:'draft or score key',name:'user requested name'},
 };
@@ -70,7 +70,14 @@ export async function instrumentConversation(config:BrainConfig,history:Message[
       case 'list_scores':return {data:{slots:['A','B'],draft:!!useProposal.getState().text,library:compositions.map(c=>({key:'library:'+c.name,guide:c.guide})),saved:Object.keys(useShelf.getState().entries).map(n=>'saved:'+n),
         presets:useSaved.getState().entries.map(e=>({key:'preset:'+e.name,goal:e.goal,tuning:e.tuning,feedback:e.feedback,hasScore:!!e.composer})),recipes,rateBanks}};
       case 'read_score':{const p=scoreAt(key);trusted.push(...provenance(p));return {data:p};}
-      case 'list_sessions':return {data:(await db.sessions.orderBy('startedAt').reverse().limit(20).toArray()).map(s=>({id:s.id,startedAt:s.startedAt,goal:s.goal,duration:s.duration,bpm:s.avgBpm,score:s.experiment?.run.protocol.name}))};
+      case 'list_sessions':return {data:(await db.sessions.orderBy('startedAt').reverse().filter(s=>!q || [s.name,s.goal,s.experiment?.run.protocol.name].join(' ').toLowerCase().includes(q.toLowerCase())).limit(20).toArray()).map(s=>({id:s.id,name:s.name,startedAt:s.startedAt,goal:s.goal,duration:s.duration,bpm:s.avgBpm,score:s.experiment?.run.protocol.name}))};
+      case 'save_session':{
+        const name=typeof a.name==='string'?a.name.trim():'';
+        if(!name)throw Error('Choose a session name.');
+        const updated=await db.sessions.update(Number(a.id),{name});
+        if(!updated)throw Error('No recorded session with that ID.');
+        return {reply:'Saved the recorded session as “'+name+'” in Experiments.'};
+      }
       case 'read_session':
       case 'recall_session':{
         const r=await db.sessions.get(Number(a.id));
@@ -78,11 +85,11 @@ export async function instrumentConversation(config:BrainConfig,history:Message[
         const e=r.experiment;
         if(tool==='read_session'){
           trusted.push(...provenance(e?.run.protocol));
-          return {data:{id:r.id,goal:r.goal,duration:r.duration,avgBpm:r.avgBpm,avgHrv:r.avgHrv,peakCoherence:r.peakCoherence,baseline:r.rsaBaseline,
+          return {data:{id:r.id,name:r.name,goal:r.goal,duration:r.duration,avgBpm:r.avgBpm,avgHrv:r.avgHrv,peakCoherence:r.peakCoherence,baseline:r.rsaBaseline,
             experiment:e?{metrics:summary(e),notes:e.notes,rating:e.rating,protocol:e.run.protocol,configuration:e.run.instrument}:null}};
         }
-        if(!e)throw Error('This session has no recorded score.');
         if(!current())throw Error('Session changed.');
+        if(!e){openRecordedSession(Number(a.id));return {reply:'Opened the recorded session in Experiments.'};}
         const p=structuredClone(e.run.protocol);
         if(e.run.baseline>0 && p.segments[0]?.name==='Baseline · instrument only'){p.segments.shift();p.sequence.shift();}
         return {reply:stage(p,'Session '+r.id)};

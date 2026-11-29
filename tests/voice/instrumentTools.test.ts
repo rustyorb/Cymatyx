@@ -26,9 +26,13 @@ it('saves a requested named copy and recalls it without changing transport',asyn
 });
 it('reads recorded session statistics from IndexedDB',async()=>{
   const id=await db.sessions.add({goal:'FOCUS',startedAt:12,duration:90,samples:12,avgBpm:72,avgHrv:null,peakCoherence:null,rsaBaseline:null,series:[]});
+  await instrumentConversation(cfg,[],'Name my session Archive One',()=>true,vi.fn().mockResolvedValue(call('save_session',{id,name:'Archive One'})));
+  expect((await db.sessions.get(id))?.name).toBe('Archive One');
   const request=vi.fn().mockResolvedValueOnce(call('read_session',{id})).mockResolvedValueOnce('Your recorded average was 72 BPM.');
   expect(await instrumentConversation(cfg,[],'What was my average?',()=>true,request)).toContain('72');
   expect(JSON.stringify(request.mock.calls.at(-1)![1])).toContain('avgBpm');
+  await instrumentConversation(cfg,[],'Recall Archive One',()=>true,vi.fn().mockResolvedValue(call('recall_session',{id})));
+  expect(location.hash).toBe('#experiments');
 });
 it('discards stale responses before they can write',async()=>{
   const before=useProposal.getState();

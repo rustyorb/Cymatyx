@@ -1,7 +1,14 @@
+import {create} from 'zustand';
 import type {BioFrame,RoiSample} from '../engine/types';
 import {displayClock,useComposition,type Run} from './state';
 import {bus} from '../bus/store';
 import type {RenderFrame} from './synthesis';
+
+export const useNotebookRequest=create(()=>({id:0,sequence:0}));
+export function openRecordedSession(id:number){
+  useNotebookRequest.setState(s=>({id,sequence:s.sequence+1}));
+  location.hash='experiments';
+}
 
 const lightHistory:{t:number;value:number}[]=[];
 export function recordLight(t:number,value:number) {

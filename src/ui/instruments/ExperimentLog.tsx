@@ -3,7 +3,7 @@ import {liveQuery} from 'dexie';
 import {db,type SessionRecord} from '../../session/db';
 import {SessionTimeline} from './SessionTimeline';
 import {useTimeline,elapsed} from '../../session/timeline';
-import {biometricCSV,summary,type Experiment} from '../../composer/experiment';
+import {biometricCSV,summary,useNotebookRequest,type Experiment} from '../../composer/experiment';
 
 export function download(filename:string,text:string,type:string) {
   const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');
@@ -24,13 +24,17 @@ function QualityTrace({experiment}:{experiment:Experiment}){
 }
 export function ExperimentLog() {
   const [rows,setRows]=useState<SessionRecord[]>([]),[id,pick]=useState<number|null>(null),[other,compare]=useState(0);
+  const [title,setTitle]=useState('');
   const [notes,note]=useState(''),[rating,rate]=useState(''),[message,report]=useState('');
   useEffect(()=>{const sub=liveQuery(()=>db.sessions.orderBy('startedAt').reverse().toArray()).subscribe({
     next:setRows,error:e=>report(String(e))});return ()=>sub.unsubscribe();},[]);
+  const requested=useNotebookRequest();
   const running=useTimeline(s=>s.running);
   const start=useTimeline(s=>s.start);
   useEffect(()=>{if(running)pick(0);else pick(null);},[running,start]);
+  useEffect(()=>{if(requested.sequence)pick(requested.id);},[requested]);
   const row=id===0?undefined:rows.find(r=>r.id===id)??rows[0],e=row?.experiment;
+  useEffect(()=>setTitle(row?.name??''),[row?.id,row?.name]);
   const comparison=rows.find(r=>r.id===other)?.experiment;
   useEffect(()=>{note(e?.notes??'');rate(e?.rating?.toString()??'');},[row?.id,e?.notes,e?.rating]);
   const options=rows.filter(r=>r.experiment).map(r=><option key={r.id} value={r.id}>{new Date(r.startedAt).toLocaleString()} · {r.experiment!.run.arm} · {r.experiment!.run.protocol.name}</option>);
@@ -38,11 +42,12 @@ export function ExperimentLog() {
   return <div className="notebook">
     <aside className="run-index precision-panel"><header className="panel-title"><h2>Run index</h2><span className="unit-tag">{rows.length} saved</span></header>
     <button aria-pressed={!row} onClick={()=>pick(0)}><strong>{running?'Live session':'Current session'}</strong><small>{running?'Acquiring':'Instrument timeline'}</small></button>
-    {rows.map(r=><button key={r.id} aria-pressed={r.id===row?.id} onClick={()=>{pick(r.id!);report('');}}><strong>{r.experiment?.run.protocol.name??r.goal}</strong>
+    {rows.map(r=><button key={r.id} aria-pressed={r.id===row?.id} onClick={()=>{pick(r.id!);report('');}}><strong>{r.name??r.experiment?.run.protocol.name??r.goal}</strong>
       <small>{new Date(r.startedAt).toLocaleString()} · {r.partial?'Partial':r.timeline?'Recorded':'Legacy'}</small></button>)}</aside>
     <div className="run-detail"><div className="precision-panel run-summary"><span className="unit-tag">{row?.partial?'Partial run':row?'Saved run':running?'Acquiring':'Standby'}</span>
-    <h2>{row?.experiment?.run.protocol.name??row?.goal??'Current session'}</h2>
+    <h2>{row?.name??row?.experiment?.run.protocol.name??row?.goal??'Current session'}</h2>
     <dl>{[['Duration',row?elapsed(row.duration*1000):'—'],['Average pulse',row?.avgBpm==null?'—':row.avgBpm.toFixed(1)+' BPM'],['RSA swing',row?.rsaBaseline==null?'—':row.rsaBaseline.toFixed(1)+' BPM'],['Score baseline',e?e.run.baseline+' s':'—']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+    {row?.id && <div className="design-grid precision-panel"><label>Recorded session name<input value={title} onChange={e=>setTitle(e.target.value)}/></label><button disabled={!title.trim()||title.trim()===row.name} onClick={async()=>{try{await db.sessions.update(row.id!,{name:title.trim()});report('Session name saved.');}catch(e){report(String(e));}}}>Save session name</button></div>}
     <SessionTimeline record={row}/>
     <section className="score-panel analysis"><h2>Experiment analysis</h2>
     {!e?<><p>{row?'This instrument run has no assigned score.':'Select a recorded score to compare its baseline and active intervals.'}</p>

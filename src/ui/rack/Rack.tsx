@@ -1,4 +1,8 @@
 import { VisualEntrainment } from '../instruments/VisualEntrainment';
+import { SessionDesign } from '../instruments/SessionDesign';
+import {Composer} from '../instruments/Composer';
+import {ExperimentLog} from '../instruments/ExperimentLog';
+import { usePacer } from '../../session/resonance';
 import { StereoScope } from '../instruments/StereoScope';
 import { Mixer } from '../instruments/Mixer';
 import { SessionClock, SessionTimeline } from '../instruments/SessionTimeline';
@@ -39,10 +43,11 @@ export function Rack({ visible = true, stereo, changeFrequency, onAsk, frame, vi
   const state = useSignal('session_state');
   const err = useSignal('last_error');
   const camera = useSignal('cam_status');
+  const stage = usePacer(s => s.stage);
   const [view, setView] = useState<'waveform' | 'spectrum' | 'stereo phase'>('waveform');
   const hint = state === 'warming'
     ? camera === 'loading' ? 'Opening camera and face tracker.' : camera === 'lost' ? 'Face the camera to acquire a signal.' : 'Hold still while the pulse trace settles.'
-    : state === 'calibrating' ? 'Follow the guide for the 30-second baseline.'
+    : state === 'calibrating' ? stage >= 0 ? 'Follow the sinusoidal sweep guide.' : 'Follow the guide for the 30-second baseline.'
     : state === 'active' ? 'Audio is adapting to your readings.'
     : state === 'summary' ? 'Session complete.' : 'Wear headphones and face the camera.';
   return (
@@ -79,10 +84,13 @@ export function Rack({ visible = true, stereo, changeFrequency, onAsk, frame, vi
           <div className="baseline">RSA baseline <strong>{fmt(rsa, 1)} BPM</strong></div>
         </section>
       </div>
+      <SessionDesign change={changeFrequency}/>
+      <Composer/>
       <FrequencyControls change={changeFrequency} />
       <VisualEntrainment stereo={stereo} visible={visible} />
       <Mixer stereo={stereo}/>
       <SessionTimeline/>
+      <ExperimentLog/>
       <section className="voice-console" aria-label="Session voice">
         <div className="voice-readback"><h2>Voice console</h2><CoachStrip /></div>
         <TalkPanel onAsk={onAsk} />

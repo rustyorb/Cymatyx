@@ -45,7 +45,7 @@ describe('synth graph', () => {
     s.setParams({ beat_hz: 10 }); // before start: dropped, no throw
     await s.start();
     s.setParams({ beat_hz: 10, carrier_hz: 200, breath_rate: 6 } as Record<string, number>);
-    expect(posted[0]).toEqual({ beat_hz: 10, carrier_hz: 200 });
+    expect(posted.at(-1)).toEqual({ beat_hz: 10, carrier_hz: 200 });
   });
 
   it('stop during start abandons the loading context instead of wiring a dead one', async () => {
@@ -83,7 +83,7 @@ describe('synth graph', () => {
     const s = createSynth('blob:worklet', () => ctx as unknown as AudioContext);
     await s.start();
     s.stop();
-    expect(posted.at(-1)).toEqual({ master_gain: 0 });
+    expect(posted.at(-1)).toEqual({ master_gain: 0, encode: 0 });
     expect(s.running).toBe(false);
     expect(ctx.close).not.toHaveBeenCalled();
     vi.advanceTimersByTime(700);

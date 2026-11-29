@@ -1,4 +1,4 @@
-import { greenTrace, chromTrace, posTrace, postProcess, type RgbRow } from './candidates';
+import { greenTrace, chromTrace, posTrace, lgiTrace, postProcess, type RgbRow } from './candidates';
 import { powerSpectrum, analyzeSpectrum } from './spectrum';
 import { detectPeaks, rmssd, peakTimes } from './peaks';
 import { coherenceFromRR } from './coherence';
@@ -29,7 +29,7 @@ const SWITCH_MARGIN = 1.15; // AUTO only switches when a rival beats the incumbe
 const ROI_KEEP = 0.5; // ROIs below half the best ROI's SQI are dropped from fusion
 
 type Method = Exclude<RppgMethod, 'auto'>;
-const TRACE: Record<Method, (rows: RgbRow[]) => number[]> = { green: greenTrace, chrom: chromTrace, pos: posTrace };
+const TRACE: Record<Method, (rows: RgbRow[]) => number[]> = { green: greenTrace, chrom: chromTrace, pos: posTrace, lgi: lgiTrace };
 
 interface Candidate {
   method: Method;
@@ -106,12 +106,15 @@ export class HeartbeatEngine {
     const hrv = rmssd(peaks, this.ts);
     this.beats.add(peakTimes(peaks, this.ts)); // one identity per real beat, across overlapping windows
 
+    const intervals = this.beats.rr();
     return {
       ...base,
+      pulse: Math.tanh(best.waveform[best.waveform.length - 1] / 2),
+      interval: intervals.at(-1),
       acquisition: 'locked',
       bpm: Math.round(best.bpm * 10) / 10,
       hrv: hrv > 0 ? Math.round(hrv * 10) / 10 : null,
-      coherence: coherenceFromRR(this.beats.rr()),
+      coherence: coherenceFromRR(intervals),
       confidence: Math.round(confidence * 100) / 100,
     };
   }

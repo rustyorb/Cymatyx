@@ -36,6 +36,7 @@ vi.mock('../../src/synth/graph', () => ({
 }));
 
 import { createOrchestrator, CALIBRATION_MS } from '../../src/session/orchestrate';
+import { sweepHz, useFeedback, usePacer } from '../../src/session/resonance';
 
 const frame = (bpm: number | null): BioFrame => ({ t: 0, bpm, hrv: null, coherence: null, sqi: 0.5, confidence: 0.5, method: 'pos', fps: 30, waveform: [], spectrum: [] });
 const handle = () => ({ stop: cam.stop, video: null, rects: null, label: 'fake' });
@@ -201,5 +202,37 @@ describe('orchestrator lifecycle', () => {
     await o.start();
     expect(syn.start).toHaveBeenCalledTimes(1);
     await o.end();
+  });
+
+  it('runs all seven cue frequencies and selects the strongest synthetic response', async () => {
+    const before = useFeedback.getState();
+    const pacing = usePacer.getState();
+    useFeedback.setState({sweep:true});
+    const o = createOrchestrator('blob:w');
+    const pending = o.start(); await flush(); cam.resolve!(handle()); await pending;
+    try {
+      eng.onFrame!(frame(72));
+      for (const [stage,hz] of sweepHz.entries()) {
+        const {epoch} = usePacer.getState();
+        expect(usePacer.getState().stage).toBe(stage);
+        let elapsed = 0;
+        const end = 4000/hz + 2500;
+        while (elapsed < end) {
+          const bpm = 90 + (hz === .1 ? 8 : 2)*Math.sin(2*Math.PI*hz*elapsed/1000);
+          const rr = 60000/bpm, t = epoch+elapsed;
+          eng.onFrame!({...frame(bpm),t,interval:{t,rr}});
+          const advance = Math.min(Math.round(rr),end-elapsed);
+          vi.advanceTimersByTime(advance);
+          elapsed += advance;
+        }
+      }
+      expect(bus.getState().signals.session_state).toBe('active');
+      expect(usePacer.getState().peak).toBe(.1);
+      expect(usePacer.getState().results).toHaveLength(7);
+    } finally {
+      await o.end();
+      useFeedback.setState(before);
+      usePacer.setState(pacing);
+    }
   });
 });

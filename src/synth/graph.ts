@@ -1,13 +1,23 @@
 import { connectMixer } from './mixer';
+import { audioClock, useLight } from './light';
 import { oscillatorVoice } from './oscillatorVoice';
+import {displayClock,useComposition} from '../composer/state';
+import type {Protocol,Signal} from '../composer/protocol';
 export interface SynthParams {
   beat_hz: number;
   carrier_hz: number;
   pulse_depth: number;
   master_gain: number;
+  cardiac?: number;
+  ramp_ms?: number;
+  layer_gain?: number;
+  drift_low?: number;
+  drift_high?: number;
 }
 
 export interface Synth {
+  playProtocol(score:Protocol):boolean;
+  metrics(s:Record<Signal,number|null>):void;
   start(): Promise<void>;
   stop(): void;
   setParams(p: Partial<SynthParams>): void;
@@ -28,8 +38,26 @@ export function createSynth(workletUrl: string, makeContext: () => AudioContext 
   let analyser: AnalyserNode | null = null;
   let stereo: AnalyserNode[] = [];
   let stopMix: (()=>void) | undefined;
-  const KEYS: (keyof SynthParams)[] = ['beat_hz', 'carrier_hz', 'pulse_depth', 'master_gain'];
+  let unsubscribeLight: (() => void) | undefined;
+  let stopHardware:(()=>void)|undefined;
+  const KEYS: (keyof SynthParams)[] = ['beat_hz', 'carrier_hz', 'pulse_depth', 'master_gain', 'cardiac', 'ramp_ms', 'layer_gain', 'drift_low', 'drift_high'];
   return {
+    playProtocol(score) {
+      if(!node || !ctx) return false;
+      const c=ctx,n=node;
+      displayClock.transitions=[];
+      displayClock.frames=[];
+      displayClock.contextTime=()=>{
+        const stamp=c.getOutputTimestamp?.();
+        return stamp?.performanceTime && stamp.contextTime!==undefined ? stamp.contextTime+(performance.now()-stamp.performanceTime)/1000 : c.currentTime;
+      };
+      const output=()=>n.port.postMessage({spectra:useComposition.getState().spectra});
+      output();
+      stopHardware=useComposition.subscribe((s,p)=>{if(s.spectra!==p.spectra) output();});
+      n.port.postMessage({protocol:score});
+      return true;
+    },
+    metrics(s) {node?.port.postMessage({metrics:s});},
     get analyser() {
       return analyser;
     },
@@ -57,6 +85,20 @@ export function createSynth(workletUrl: string, makeContext: () => AudioContext 
           const n = new AudioWorkletNode(c, 'cymatyx-synth', { outputChannelCount: [2] });
           n.onprocessorerror = () => onError?.(new Error('Synth processor failed'));
           n.connect(a);
+          n.port.onmessage = e => {
+            const {composition,transitions,...clock}=e.data;
+            if(transitions?.length) displayClock.transitions.push(...transitions);
+            Object.assign(audioClock,clock);
+            if(composition) {
+              displayClock.frame=composition;displayClock.frames.push(composition);
+              if(displayClock.frames.length>120)displayClock.frames.shift();
+            }
+          };
+          const sendLight = (light: ReturnType<typeof useLight.getState>) => n.port.postMessage({
+            ...light, encode: Number(light.encode), split: Number(light.split),
+          });
+          sendLight(useLight.getState());
+          unsubscribeLight = useLight.subscribe(sendLight);
           node = n;
         } else fallback = oscillatorVoice(c, a);
         const split = c.createChannelSplitter(2);
@@ -73,6 +115,8 @@ export function createSynth(workletUrl: string, makeContext: () => AudioContext 
         if (c.state === 'suspended') await c.resume();
       } catch (error) {
         if (ctx === c) {
+          unsubscribeLight?.();
+          unsubscribeLight = undefined;
           stopMix?.();
           stopMix = undefined;
           stereo = [];
@@ -93,6 +137,12 @@ export function createSynth(workletUrl: string, makeContext: () => AudioContext 
       fallback?.update(msg);
     },
     stop() {
+      if(stopHardware) node?.port.postMessage({protocol:null});
+      stopHardware?.(); stopHardware=undefined;
+      displayClock.frame=null;displayClock.frames=[];displayClock.contextTime=()=>0;displayClock.renderedAt=-Infinity;
+      unsubscribeLight?.();
+      unsubscribeLight = undefined;
+      if (node) node.port.onmessage = null;
       const c = ctx;
       const n = node;
       stopMix?.();
@@ -100,8 +150,10 @@ export function createSynth(workletUrl: string, makeContext: () => AudioContext 
       stereo = [];
       const native = fallback;
       native?.update({ master_gain: 0 });
+      native?.stopClock();
+      Object.assign(audioClock, {time: 0, hz: 0, cycles: 0, lightCycles: 0});
       fallback = null;
-      n?.port.postMessage({ master_gain: 0 });
+      n?.port.postMessage({ master_gain: 0, encode: 0 });
       ctx = null;
       node = null;
       analyser = null;

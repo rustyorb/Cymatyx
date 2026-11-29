@@ -30,7 +30,7 @@ export function powerSpectrum(signal: number[], fps: number, minBpm = 45, maxBpm
   const mean = signal.reduce((a, v) => a + v, 0) / n;
   const w = new Float64Array(n);
   for (let i = 0; i < n; i++) w[i] = (signal[i] - mean) * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (n - 1)));
-  const bins = maxBpm - minBpm + 1;
+  const bins = Math.floor(maxBpm - minBpm) + 1;
   const t = trig(n, Math.round(fps * 10) / 10, minBpm, bins);
   const out: SpectrumPoint[] = new Array(bins);
   for (let k = 0; k < bins; k++) {

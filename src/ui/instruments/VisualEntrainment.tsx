@@ -5,19 +5,31 @@ import { useSignal } from '../../bus/useSignal';
 import { drawWaveField } from './waveField';
 import { GOALS } from '../../rules/goals';
 import { useManualFrequency } from '../../synth/frequency';
+import { audioClock, useLight } from '../../synth/light';
+import { pulseAt, useFeedback } from '../../session/resonance';
+import { LightTiming, paintLight } from './LightTiming';
+import { AudioStrobePlayer } from './AudioStrobePlayer';
+import {ProtocolField} from './ProtocolField';
 
 const methods = {
   field: 'Resonance field',
   sweep: 'Bilateral sweep',
   radial: 'Radial expansion',
   orbit: 'Orbital pursuit',
+  strobe: 'Pulse field',
+  split: 'Orthogonal phase · 90°',
+  red: 'Red frequency ramp',
+  ganzfeld: 'Ganzfeld · even field',
 };
 type Method = keyof typeof methods;
 
 export function VisualEntrainment({ stereo, visible }: { stereo: AnalyserNode[], visible: boolean }) {
   const [enabled, setEnabled] = useState(false);
-  const [method, setMethod] = useState<Method>('field');
-  const [division, setDivision] = useState(16);
+  const light = useLight();
+  const method = light.pattern as Method;
+  const flat = ['strobe','split','red','ganzfeld'].includes(method);
+  const field = useRef<HTMLDivElement>(null);
+  const timing = useRef<HTMLSpanElement>(null);
   const state = useSignal('session_state');
   const beat = useSignal('beat_hz');
   const surface = useRef<HTMLCanvasElement>(null);
@@ -46,12 +58,40 @@ export function VisualEntrainment({ stereo, visible }: { stereo: AnalyserNode[],
     let previous = clock.currentTime;
     let frame = 0;
     let lastPaint = -1;
+    let frameMs = 1000/60;
+    let lastReport = -1;
+    const started = previous;
+    let redCycles = 0;
     function draw() {
       if (!clock) return;
       const now = clock.currentTime;
-      const hz = bus.getState().signals.beat_hz ?? 0;
-      phase.current = (phase.current + (now - previous) * hz / division) % 1;
+      const dt = Math.max(0, now - previous);
+      if (dt > 0 && dt < .1) frameMs += .1 * (dt * 1000 - frameMs);
+      const hz = audioClock.hz || bus.getState().signals.beat_hz || 0;
+      let rate = light.independent || hz * light.ratio;
+      const elapsed = now - audioClock.time;
+      if (method === 'red') {
+        const ramp = 1 - Math.abs(1 - ((now-started)/light.redSeconds)%2);
+        rate = light.redLow + (light.redHigh-light.redLow) * ramp;
+        redCycles += dt * rate;
+        phase.current = redCycles % 1;
+      } else if (audioClock.hz) {
+        const cycles = light.independent ? audioClock.lightCycles : audioClock.cycles * light.ratio;
+        phase.current = (cycles + elapsed * rate) % 1;
+      } else phase.current = (phase.current + dt * rate) % 1;
+      if (field.current) field.current.style.filter = useFeedback.getState().cardiac
+        ? 'brightness('+(1+0.35*pulseAt(performance.now()))+')' : '';
+      if (timing.current && now - lastReport > .3) {
+        timing.current.textContent = 'Audio '+hz.toFixed(2)+' Hz · Visual '+rate.toFixed(3)+' Hz · Frame '+frameMs.toFixed(1)+' ms'
+          + (rate > 500/frameMs ? ' · Above display Nyquist rate' : '');
+        lastReport = now;
+      }
       previous = now;
+      if (flat && surface.current) {
+        paintLight(surface.current, method, phase.current, rate, frameMs);
+        frame = requestAnimationFrame(draw);
+        return;
+      }
       if (method === 'field' && surface.current) {
         if (now - lastPaint >= 1/30) {
           drawWaveField(surface.current, phase.current, tuning);
@@ -69,8 +109,8 @@ export function VisualEntrainment({ stereo, visible }: { stereo: AnalyserNode[],
       frame = requestAnimationFrame(draw);
     }
     draw();
-    return () => cancelAnimationFrame(frame);
-  }, [active, clock, division, method, visible, tuning]);
+    return () => { cancelAnimationFrame(frame); if (field.current) field.current.style.filter = ''; };
+  }, [active, clock, light, method, flat, visible, tuning]);
 
   return <section className="module visual-entrainment" aria-label="Visual entrainment">
     <div className="panel-title"><h2>Visual entrainment</h2>
@@ -79,16 +119,18 @@ export function VisualEntrainment({ stereo, visible }: { stereo: AnalyserNode[],
     </div>
     <div className="visual-controls">
       <label>Motion pattern<select className="jack-select" value={method}
-        onChange={e => setMethod(e.target.value as Method)}>
+        onChange={e => useLight.setState({pattern:e.target.value, split:e.target.value === 'split'})}>
         {Object.entries(methods).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
       </select></label>
-      <label>Beats per visual cycle<select className="jack-select" value={division}
-        onChange={e => setDivision(Number(e.target.value))}>
-        {[4, 8, 16, 32, 64].map(n => <option key={n}>{n}</option>)}
+      <label>Visual rhythm<select className="jack-select" value={light.independent ? 'free' : light.ratio}
+        onChange={e => e.target.value === 'free' ? useLight.setState({independent:1}) : useLight.setState({ratio:+e.target.value, independent:0})}>
+        <option value="free">Independent Hz</option>
+        {[1/64,1/32,1/16,1/8,1/4,1/2,1,2].map(n => <option key={n} value={n}>{n < 1 ? 'One per '+1/n+' beats' : n+' × audio beat'}</option>)}
       </select></label>
     </div>
-    <div className="visual-field">
-      {method === 'field' ? <>
+    <div className="visual-field" ref={field}>
+      <ProtocolField visible={visible && active}/>
+      {flat && active ? <canvas ref={surface} width={600} height={180} aria-label={methods[method]}/> : method === 'field' ? <>
         <canvas ref={surface} aria-label="Simulated resonance field" />
         {!active && <span className="field-caption">{enabled ? 'Armed · waiting for session audio' : 'Static preview · visuals off'}</span>}
       </> : active ? <svg viewBox="-210 -65 420 130" role="img" aria-label={methods[method]}>
@@ -103,7 +145,8 @@ export function VisualEntrainment({ stereo, visible }: { stereo: AnalyserNode[],
         </g>
       </svg> : <span>{enabled ? 'Armed · waiting for session audio' : 'Visual output off'}</span>}
     </div>
-    {active && <div className="screen-foot"><span>Audio beat {beat?.toFixed(2)} Hz</span>
-      <span>Visual cycle {((beat ?? 0) / division).toFixed(2)} Hz</span></div>}
+    {active && <div className="screen-foot"><span ref={timing}/></div>}
+    <LightTiming/>
+    <AudioStrobePlayer visible={visible && enabled}/>
   </section>;
 }

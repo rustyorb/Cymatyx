@@ -1,4 +1,4 @@
-export type RppgMethod = 'green' | 'chrom' | 'pos' | 'auto';
+export type RppgMethod = 'green' | 'chrom' | 'pos' | 'lgi' | 'auto';
 export type RoiName = 'forehead' | 'cheekL' | 'cheekR';
 export interface Rgb {
   r: number;
@@ -15,6 +15,8 @@ export interface SpectrumPoint {
   power: number;
 }
 export interface BioFrame {
+  pulse?: number;
+  interval?: import('./beats').RrPoint;
   t: number;
   lighting?: 'Too dark' | 'Optimal' | 'Overexposed';
   acquisition?: 'collecting' | 'weak' | 'disagreement' | 'settling' | 'locked';

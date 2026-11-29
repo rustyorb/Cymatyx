@@ -15,11 +15,11 @@ function Control({ name, change }: Props & { name: Frequency }) {
   return <div className="frequency-field">
     <label htmlFor={'number-'+name}>{label} <small>Hz · {manual === undefined ? 'Adaptive' : 'Manual'}</small></label>
     <div className="rotary" title={label+' · drag horizontally or use arrow keys'}>
-      <span className="rotary-cap" aria-hidden="true"><i style={{transform:`rotate(${-135+270*(value-min)/(max-min)}deg)`}} /></span>
-      <input type="range" min={min} max={max} step="0.01" value={value} aria-label={label+' slider'}
-      onChange={e => change({parameter:name,value:e.target.valueAsNumber})}/>
+      <span className="rotary-cap" aria-hidden="true"><i style={{transform:`rotate(${-135+270*Math.log(value/min)/Math.log(max/min)}deg)`}} /></span>
+      <input type="range" min={0} max={1} step="0.0001" value={Math.log(value/min)/Math.log(max/min)} aria-label={label+' slider'} aria-valuetext={value+' Hz'}
+      onChange={e => change({parameter:name,value:Number((min*(max/min)**e.target.valueAsNumber).toPrecision(5))})}/>
     </div>
-    <input id={'number-'+name} type="number" step="any" min={min} max={max} value={draft ?? Number(value.toFixed(2))}
+    <input id={'number-'+name} type="number" step="any" min={min} max={max} value={draft ?? Number(value.toPrecision(7))}
       onChange={e => { setDraft(e.target.value); if(e.target.validity.valid && Number.isFinite(e.target.valueAsNumber)) change({parameter:name,value:e.target.valueAsNumber}); }}
       onBlur={() => setDraft(null)} onKeyDown={e => {if(e.key === 'Enter') e.currentTarget.blur();}} />
   </div>;

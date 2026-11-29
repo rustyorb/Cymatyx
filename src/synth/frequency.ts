@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 
 export const frequencies = {
-  carrier_hz: { label: 'Carrier', min: 20, max: 2000 },
-  beat_hz: { label: 'Beat', min: 0.1, max: 80 },
+  carrier_hz: { label: 'Carrier', min: 0.01, max: 40000 },
+  beat_hz: { label: 'Beat', min: 0.01, max: 240 },
 };
 export type Frequency = keyof typeof frequencies;
 export type FrequencyAction = { parameter: Frequency; value: number } | { parameter: 'auto' };

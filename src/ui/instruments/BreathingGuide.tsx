@@ -2,6 +2,7 @@ import { breathPhase, patterns, useInstrumentSettings, type PatternId } from '..
 import { useEffect, useRef } from 'react';
 import { bus } from '../../bus/store';
 import { useSignal } from '../../bus/useSignal';
+import { useFeedback, usePacer } from '../../session/resonance';
 
 /**
  * Paced-breath ring. Runs a clock while calibrating/active and writes `breath_phase` to the bus;
@@ -9,6 +10,34 @@ import { useSignal } from '../../bus/useSignal';
  * rate change bends the current breath instead of restarting it from "inhale" every tick.
  */
 export function BreathingGuide() {
+  const hz = usePacer(s => s.hz);
+  const state = useSignal('session_state');
+  return hz && (state === 'active' || state === 'calibrating') ? <ResonanceGuide/> : <StandardGuide/>;
+}
+
+function ResonanceGuide() {
+  const {hz, epoch, stage} = usePacer();
+  const {somatic, pace} = useFeedback();
+  const bar = useRef<HTMLDivElement>(null);
+  const cue = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    function paint() {
+      const angle = (performance.now() - epoch) / 1000 * hz * Math.PI * 2;
+      const rising = Math.cos(angle) >= 0;
+      const label = somatic ? rising ? 'Tense gently' : 'Release' : pace === 'vascular' && stage < 0 ? 'Breathe normally' : rising ? 'Inhale' : 'Exhale';
+      if (bar.current) bar.current.style.transform = 'scaleX('+ (0.52 + 0.48*Math.sin(angle)) +')';
+      if (cue.current) cue.current.textContent = label;
+      frame = requestAnimationFrame(paint);
+    }
+    paint();
+    return () => cancelAnimationFrame(frame);
+  }, [hz, epoch, somatic, pace, stage]);
+  return <div className="breath-unit"><div className="breath-title"><span>{stage >= 0 ? 'Sweep '+(stage+1)+'/7' : somatic ? 'Hand pacer' : 'Resonance guide'} · {hz} Hz</span><strong ref={cue}/></div>
+    <div className="breath-track"><div ref={bar} className="resonance-bar"/></div></div>;
+}
+
+function StandardGuide() {
   const pattern = useInstrumentSettings(s => s.pattern);
   const rate = useSignal('breath_rate');
   const phase = useSignal('breath_phase');

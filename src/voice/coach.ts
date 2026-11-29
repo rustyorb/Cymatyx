@@ -1,4 +1,5 @@
 import { frequencyCommand, type FrequencyAction } from '../synth/frequency';
+import { useFeedback, usePacer } from '../session/resonance';
 import { answerReading } from './dialogue';
 import { chat, type Message } from './brain';
 import { bus } from '../bus/store';
@@ -48,6 +49,49 @@ export function createCoach(deps: CoachDeps = {}) {
   let band: Band | null = null;
   let locked = false;
   let busy = false;
+  let cueTimer = 0;
+  let lastCue = '';
+  const cueAudio = new Map<string,Blob>();
+  let cueController: AbortController | undefined;
+  let cueLoading = false;
+  let retryCueAfter = 0;
+  let cuePlayer: Player | undefined;
+  function cueHand() {
+    const {hz, epoch} = usePacer.getState();
+    const s = bus.getState().signals;
+    const config = getSettings();
+    if (!useFeedback.getState().somatic || !hz || (s.session_state !== 'calibrating' && s.session_state !== 'active') ||
+        !s.coach_enabled || !config.coach.enabled || !config.tts.enabled || answering || s.coach_listening || s.coach_speaking) {
+      lastCue = '';
+      cuePlayer?.stop();
+      return;
+    }
+    const angle = (performance.now() - epoch) * hz * Math.PI / 500;
+    const cue = Math.cos(angle) >= 0 ? 'Tense gently.' : 'Release.';
+    const key = JSON.stringify(config.tts) + cue;
+    const cached = cueAudio.get(key);
+    if (!cached) {
+      if (!cueLoading && now() >= retryCueAfter) {
+        cueLoading = true;
+        const controller = new AbortController();
+        cueController = controller;
+        void tts(cue,controller.signal).then(blob => {
+          if (!controller.signal.aborted) cueAudio.set(key, blob);
+        }).catch(() => { if (!controller.signal.aborted) {
+          retryCueAfter = now() + 15000;
+          bus.getState().set('tts_status','error');
+        } })
+          .finally(() => { if (cueController === controller) cueLoading = false; });
+      }
+      lastCue = cue;
+      return;
+    }
+    if (lastCue === cue) return;
+    lastCue = cue;
+    cuePlayer ??= createPlayer();
+    bus.getState().set('coach_last_line', cue);
+    void cuePlayer.play(cached).catch(() => bus.getState().set('tts_status','error'));
+  }
   let pending: { moment: Moment; force: boolean } | null = null;
 
   const bandOf = (c: number | null, prev: Band | null): Band | null => {
@@ -112,6 +156,7 @@ export function createCoach(deps: CoachDeps = {}) {
 
   /** Rate-limited entry point for events. A newer pending moment replaces an older one; nothing interrupts a line in progress. */
   async function say(m: Moment, force = false): Promise<void> {
+    if ((useFeedback.getState().somatic || useFeedback.getState().pace === 'vascular') && m.event !== 'session_end' && m.event !== 'test') return;
     if (!bus.getState().signals.coach_enabled || !getSettings().coach.enabled) return;
     if (!force && now() - lastSpokeAt < MIN_GAP_MS) return;
     if (answering || bus.getState().signals.coach_listening) return;
@@ -170,7 +215,16 @@ export function createCoach(deps: CoachDeps = {}) {
       try {
         const signals = bus.getState().signals;
         const config = getSettings();
-        const command = frequencyCommand(question);
+        const rails = /^\s*(?:please\s+)?set (?:the )?drift rails (?:to |from )?(\d+(?:\.\d+)?)\s*(?:hz\s*)?(?:to|and|-)\s*(\d+(?:\.\d+)?)\s*(?:hz|hertz)?[.!]?\s*$/i.exec(question);
+        let driftReply: string | null = null;
+        if (rails) {
+          const low = Number(rails[1]), high = Number(rails[2]);
+          if (low >= 0.01 && high <= 240 && low <= high) {
+            useFeedback.setState({drift:true, low, high});
+            driftReply = 'Drift is enabled from '+low+' to '+high+' hertz.';
+          } else driftReply = 'Choose increasing drift rails between 0.01 and 240 hertz.';
+        }
+        const command = driftReply ?? frequencyCommand(question);
         let reply = typeof command === 'string' ? command : command && deps.changeFrequency
           ? deps.changeFrequency(command) : answerReading(question, signals);
         if (!command && config.brain.mode === 'llm') {
@@ -193,6 +247,9 @@ export function createCoach(deps: CoachDeps = {}) {
       }
     },
     start() {
+      retryCueAfter = 0;
+      clearInterval(cueTimer);
+      cueTimer = window.setInterval(cueHand, 50);
       conversation = [];
       turn++;
       startedAt = now();
@@ -213,6 +270,13 @@ export function createCoach(deps: CoachDeps = {}) {
       });
     },
     stop() {
+      clearInterval(cueTimer);
+      cueController?.abort();
+      cueController = undefined;
+      cueLoading = false;
+      cueAudio.clear();
+      cuePlayer?.stop();
+      lastCue = '';
       turn++;
       conversation = [];
       unsub?.();

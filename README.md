@@ -146,11 +146,13 @@ On **Instrument → Session presets**, select a composition to preview its instr
 
 **Composition library** in Experience and Composer adds 22 editable multitrack scores. Try **Phantom Root** for the missing fundamental, **Threshold of Lock** for oscillator synchronization, or **Pulse Engraver** to route the measured pulse to pitch and geometry. Select **Review editable copy** to inspect a score or **Replace slot and arm for next start** to prepare playback. **Save edited score as** keeps variations in this browser. The **Modulation matrix** adds layer waveforms or current optical measurements to a parameter on top of its keyframes.
 
-**Research → Frequency & effect atlas** indexes 129 findings, including historical designs, technical models, mixed findings, and external-hardware protocols. Inspect the reported parameters and source trail before adapting a finding into a score. A browser synthesis adaptation carries the research reference into Composer.
+**Research → Frequency & effect atlas** combines the earlier 129 findings with the 219 supplied Atlas v2 rows. The browser counts actual records, including local imports. Search by ID, claim, source, contradiction or unit. Wavelength, sound level, acceleration and other exposure quantities retain their units. Inspect the reported parameters and source trail before adapting a finding into a score. A browser synthesis adaptation carries the research reference into Composer.
 
 ![Editable composition library and layer map](docs/readme/hybrid/score-library.webp)
 
 ![Research workspace showing a sourced Harmonic Box X finding and its reported frequencies](docs/readme/hybrid/effect-atlas.webp)
+
+**Atlas composition concepts** in Research or Composer lists the 30 supplied templates with their research parameters, app parameters, evidence notes and implementation status. Review a score variant or load a pair into A/B for randomized playback with blinded condition labels. Record impressions and physiological observations in Experiments, then reveal the assignment. Raw experiment JSON retains the condition key. The atlas and template JSON exchange panels merge new IDs into this browser. Composer retains its separate score JSON import and export.
 
 **My presets** saves your settings locally under a name. Recall a saved combination after reopening the app, or save under the same name to update it. The hardware-output switch is independent of preset recall.
 

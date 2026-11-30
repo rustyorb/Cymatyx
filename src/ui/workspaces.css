@@ -1506,3 +1506,4 @@ html {
 .library-map dd {font-size:.75rem;margin:0;color:#c5b8cf;}
 .library-map dd small {color:#cfa8e7;}
 @media(max-width:760px){.library-display{grid-template-columns:1fr;}}
+.atlas-panel pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:20rem;overflow:auto;padding:.75rem;background:#151119;color:#ddcbe5;}

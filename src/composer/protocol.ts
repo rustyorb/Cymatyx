@@ -1,6 +1,6 @@
 export type Kind = 'audio' | 'visual';
 export const shapes = ['sine','triangle','pulse','saw'] as const;
-export const geometries = ['cortical','fractal','interference','harmonic'] as const;
+export const geometries = ['cortical','fractal','interference','harmonic','uniform'] as const;
 export interface Source { document:string; reference:string; status:string; url?:string }
 export interface Key { at:number; value:number }
 export const bioSources=['bpm','coherence','sqi','pulse','rmssd'] as const;
@@ -8,6 +8,7 @@ export type BioSource=typeof bioSources[number];
 export type ModRoute={source:{layer:string}|{signal:BioSource};parameter:string;amount:number};
 export interface Track {
   modulation?:ModRoute[];
+  minDisplayHz?:number;
   id:string; name:string; kind:Kind; shape:typeof shapes[number]; geometry:typeof geometries[number];
   color:string; eye:'both'|'left'|'right'; params:Record<string,number>;
   automation:Record<string,Key[]>; sources:Source[]; frequencyIds?:Record<string,string>; box?:boolean;
@@ -32,7 +33,7 @@ export const references = {
 };
 // Defaults are also the numeric parameter registry for editors and database clients.
 export const common = {rate:1, phase:0, coupling:0, lag:0, evolution:0, gain:0.25, depth:0.5};
-export const audioDefaults = {...common, carrier:220, binaural:6, monaural:0, rightRateOffset:0, rightPhase:0,
+export const audioDefaults = {...common, carrier:220, binaural:6, monaural:0, rightRateOffset:0, rightPhase:0, carrierPhaseR:0,
   fm:0, noise:0, chirp:0, packetPulses:0, packetRest:0, pan:0, orbit:0, itd:0, distance:1};
 export const visualDefaults = {...common, scale:5, movement:0.12, rotation:0, gain:0.6};
 export function track(kind:Kind, id:string):Track {
@@ -81,6 +82,7 @@ export function parseProtocol(json:string):Protocol {
           !['left','right','both'].includes(t.eye) || !sourcesValid(t.sources) || !t.params || typeof t.params!=='object' || Array.isArray(t.params) ||
           !t.automation || typeof t.automation!=='object' || Array.isArray(t.automation))
         throw new Error('Invalid track identity, appearance or metadata.');
+      if(t.minDisplayHz!==undefined && (t.kind!=='visual'||!Number.isFinite(t.minDisplayHz)||t.minDisplayHz<=0))throw Error('Invalid minimum display cadence.');
       tracks.add(t.id);
       const defaults = t.kind==='audio'?audioDefaults:visualDefaults;
       if(t.box!==undefined && typeof t.box!=='boolean') throw new Error('Harmonic Box pairing must be true or false.');

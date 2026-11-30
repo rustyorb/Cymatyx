@@ -8,7 +8,7 @@ varying vec2 uv;
 uniform vec3 pigment;
 uniform float pixelsY, aspect, phase, travel, scale, rotation, intensity, geometry, eye;
 void main(){
-  if(geometry>3.5){
+  if(geometry>4.5){
     vec2 xy=uv*vec2(min(aspect,4.)*1.23,1.62);
     xy.x*=1.+.085*uv.y;
     float x=xy.x*(1.85+.13*scale), y=xy.y*2.26;
@@ -52,10 +52,11 @@ void main(){
     float u=length(p-vec2(.45,.1))*scale*3.-travel;
     float v=length(p+vec2(.45,.1))*scale*3.-travel;
     f=pow((sin(u)+sin(v))*.25+.5,2.);
-  }else{
+  }else if(geometry<3.5){
     float ring=.48+.17*cos(5.*a+travel)+.1*cos(3.*a-travel);
     f=exp(-abs(r-ring)*max(1.,scale)*6.);
   }
+  if(geometry>3.5)f=1.;
   gl_FragColor=vec4(pigment,f*intensity);
 }`;
 
@@ -91,7 +92,7 @@ export function createField(canvas:HTMLCanvasElement) {
       gl.uniform1f(uniforms.aspect,width/height);gl.uniform1f(uniforms.pixelsY,height);
     },
     resonance(phase:number,carrier:number) {
-      gl.uniform1f(uniforms.geometry,4);
+      gl.uniform1f(uniforms.geometry,5);
       gl.uniform1f(uniforms.phase,phase*2*Math.PI);
       gl.uniform1f(uniforms.scale,Math.log2(1+carrier/100));
       gl.drawArrays(gl.TRIANGLES,0,3);

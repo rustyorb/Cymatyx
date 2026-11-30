@@ -1,3 +1,5 @@
+import {implementTemplate} from './atlasTemplates';
+import {originalTemplates} from '../research/exchange';
 import {create} from 'zustand';
 import {persist} from 'zustand/middleware';
 import {atlas,findingSource} from '../research/catalog';
@@ -66,6 +68,11 @@ export const compositions=[
   piece('Sideband Prism','Spectral exploration','Slow FM opens into an audible modulation spectrum while a second AM voice preserves the reference pitch.',['osc-10','osc-22'],[scene('Open spectrum',54,
     audio('fm','Expanding sidebands',{carrier:500,rate:72,fm:0},{automation:ramp('fm',50,90)}),audio('am','AM reference',{carrier:250,rate:36,depth:.65,pan:-.4}))]),
 ];
+export const templateScores=originalTemplates.flatMap(t=>{
+  const {detail,scores}=implementTemplate(t);
+  return scores.map(protocol=>({name:protocol.name,protocol,family:'Atlas v2 · '+t.id,guide:detail}));
+});
+export const availableScores=[...compositions,...templateScores];
 interface Shelf { entries:Record<string,Protocol> }
 export const useShelf=create<Shelf>()(persist(()=>({entries:{}} as Shelf),{name:'cymatyx-score-shelf-v1'}));
 export function saveScore(name:string,p:Protocol){

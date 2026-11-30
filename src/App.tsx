@@ -7,7 +7,7 @@ import { useSignal } from './bus/useSignal';
 import { GoalSelector } from './ui/instruments/GoalSelector';
 import { SessionClock } from './ui/instruments/SessionTimeline';
 import { PowerSwitch } from './ui/instruments/PowerSwitch';
-import { displayClock,useComposition,useScores } from './composer/state';
+import { runLabel,displayClock,useComposition,useScores } from './composer/state';
 import workletUrl from './synth/worklet.ts?worker&url';
 
 // One orchestrator per page. Module scope keeps StrictMode's double-render from spawning two loops.
@@ -88,7 +88,7 @@ export default function App() {
       </div>
       <footer className="transport" aria-label="Session controller">
         <div className="transport-mode"><span className="legend">Session mode</span><GoalSelector/></div>
-        <div className="transport-routing"><strong>{run?'Running '+run.arm+' · '+run.protocol.name:session==='idle'||session==='summary'?'Session ready':'Instrument session'}</strong>
+        <div className="transport-routing"><strong>{run?'Running '+runLabel(run):session==='idle'||session==='summary'?'Session ready':'Instrument session'}</strong>
           <small>{armed?'Next score · '+(randomize?'random A/B':slot):'Next · instrument only'} · {visuals?(page==='Experience'||page==='Instrument'?'Visuals enabled':'Field hidden'):'Visuals off'}{live?' · Camera live':''}</small></div>
         {player && <button type="button" onClick={()=>player.pause()}>Pause recording</button>}
         <div className="transport-start"><SessionClock/><span className="state" data-testid="session-state">{session}</span><PowerSwitch onStart={()=>void orch.start()} onEnd={()=>void orch.end()}/></div>

@@ -1,14 +1,15 @@
+import {TemplateBrowser} from './TemplateBrowser';
 import {ScoreLibrary} from './ScoreLibrary';
 import {useEffect,useMemo,useState} from 'react';
 import {geometries,parseProtocol,references,shapes,track,type Kind,type Protocol,type Segment,type Signal,type Track} from '../../composer/protocol';
-import {displayClock,useComposition,useScores,type Arm} from '../../composer/state';
+import {masked,runLabel,displayClock,useComposition,useScores,type Arm} from '../../composer/state';
 import {ScorePlayer,waveform} from '../../composer/synthesis';
 import {ModulationMatrix} from './ModulationMatrix';
 import {ProtocolAuthor} from './ProtocolAuthor';
 import {download} from './ExperimentLog';
 
 const labels:Record<string,string>={rate:'Oscillator Hz',phase:'Initial phase °',coupling:'Coupling rad/s',evolution:'Evolution ±Hz',gain:'Gain',depth:'AM depth',
-  carrier:'Carrier Hz',binaural:'Interaural offset Hz',monaural:'Within-ear offset Hz',rightRateOffset:'Right AM offset Hz',rightPhase:'Right phase °',
+  carrier:'Carrier Hz',binaural:'Interaural offset Hz',monaural:'Within-ear offset Hz',rightRateOffset:'Right AM offset Hz',rightPhase:'Right AM phase °',carrierPhaseR:'Right carrier phase °',
   fm:'FM deviation Hz',noise:'Noise mix',chirp:'Chirp Hz/s',packetPulses:'Pulses per packet',packetRest:'Rest cycles',pan:'Stereo pan −1…1',orbit:'Pan orbit Hz',
   itd:'Far-ear delay µs (0–2000)',distance:'Distance factor (≥1)',lag:'Coupling phase lag °',
   scale:'Geometry scale',movement:'Movement cycles/s',rotation:'Rotation °/s'};
@@ -115,12 +116,12 @@ export function TransportMonitor(){
       if(f.outOfBand)warnings.push('carrier exceeded audio Nyquist');
       if(f.peak>1)warnings.push('mix exceeded digital full scale');
       if(hz && f.visuals.some(v=>Math.abs(v.speed)>hz/2)) warnings.push('visual modulation exceeds half the frame rate');
-      setReadout([seg?seg.name+' · '+f.seconds.toFixed(1)+' s':'Score finished', 'synchrony '+f.order.toFixed(2),
+      setReadout([seg?(masked(run)?'Segment '+(f.index+1):seg.name)+' · '+f.seconds.toFixed(1)+' s':'Score finished', 'synchrony '+f.order.toFixed(2),
         hz?hz.toFixed(1)+' displayed frames/s':'overlay inactive',...warnings].join(' · '));
     },250);
     return ()=>clearInterval(timer);
   },[run]);
-  return run?<div className="snapshot-display"><strong>Playing · {run.arm} · {run.protocol.name}</strong><output aria-label="Score transport">{readout}</output><div className="playhead-track"><i style={{left:position+'%'}}/></div></div>:null;
+  return run?<div className="snapshot-display"><strong>Playing · {runLabel(run)}</strong><output aria-label="Score transport">{readout}</output><div className="playhead-track"><i style={{left:position+'%'}}/></div></div>:null;
 }
 export function Composer() {
   const settings=useScores();
@@ -149,11 +150,12 @@ export function Composer() {
       <label>Score name<input value={score.name} onChange={e=>update(p=>{p.name=e.target.value;})}/></label>
       <label><input type="checkbox" checked={armed} onChange={e=>useComposition.setState({armed:e.target.checked})}/>Play score on session start</label>
       <label><input type="checkbox" checked={settings.randomize} onChange={e=>useScores.setState({randomize:e.target.checked})}/>Randomize A/B on start</label>
+      <label><input type="checkbox" disabled={!settings.randomize} checked={!!settings.blind} onChange={e=>useScores.setState({blind:e.target.checked})}/>Blind assigned condition labels</label>
       <Numeric label="Instrument-only baseline (s)" min={0} value={settings.baseline} change={baseline=>useScores.setState({baseline})}/>
       <label><input type="checkbox" checked={spectra} onChange={e=>useComposition.setState({spectra:e.target.checked})}/>Encode SpectraStrobe RGB from score</label>
     </div>
-    <p>{run?'Session score: '+run.protocol.name+' · arm '+run.arm+'. Edits apply next session.':notice || (armed?'Armed for next start':'Draft saved locally')}</p>
-    </div><ScoreLibrary editor/><TransportMonitor/><div className="editor-console"><div className="arranger precision-panel"><header className="panel-title"><h2>Arrangement</h2><span className="unit-tag">Slot {settings.slot} · v{score.version}</span></header>
+    <p>{run?'Session score: '+runLabel(run)+'. Edits apply next session.':notice || (armed?'Armed for next start':'Draft saved locally')}</p>
+    </div><ScoreLibrary editor/><TemplateBrowser/><TransportMonitor/><div className="editor-console"><div className="arranger precision-panel"><header className="panel-title"><h2>Arrangement</h2><span className="unit-tag">Slot {settings.slot} · v{score.version}</span></header>
     <ol className="score-order">{score.sequence.map((id,i)=><li key={i}>
       <button aria-pressed={id===seg.id} onClick={()=>selectSeg(id)}>{score.segments.find(s=>s.id===id)?.name}</button>
       <button aria-label={'Move position '+(i+1)+' earlier'} disabled={!i} onClick={()=>update(p=>{[p.sequence[i-1],p.sequence[i]]=[p.sequence[i],p.sequence[i-1]];})}>←</button>

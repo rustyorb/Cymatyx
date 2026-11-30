@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {compositions,saveScore,useShelf} from '../../composer/library';
+import {availableScores,compositions,templateScores,saveScore,useShelf} from '../../composer/library';
 import {useComposition,useScores} from '../../composer/state';
 import {useProposal} from '../../composer/proposals';
 
@@ -19,11 +19,11 @@ function ScoreMap({protocol}:{protocol:import('../../composer/protocol').Protoco
 export function ScoreLibrary({editor=false}:{editor?:boolean}){
   const [query,search]=useState(''),[selection,select]=useState(''),[name,setName]=useState(''),[message,report]=useState('');
   const entries=useShelf(s=>s.entries),slot=useScores(s=>s.slot);
-  const choices=[...Object.entries(entries).map(([name,protocol])=>({name,protocol,family:'My compositions',guide:'Saved in this browser.'})),...compositions]
+  const choices=[...Object.entries(entries).map(([name,protocol])=>({name,protocol,family:'My compositions',guide:'Saved in this browser.'})),...availableScores]
     .filter(c=>(c.name+' '+c.family+' '+c.guide).toLowerCase().includes(query.toLowerCase()));
   const id=(c:typeof choices[number])=>c.family+' / '+c.name;
   const chosen=choices.find(c=>id(c)===selection)??choices[0];
-  return <details className="score-library precision-panel"><summary>Composition library · {compositions.length} authored scores</summary>
+  return <details className="score-library precision-panel"><summary>Composition library · {compositions.length} authored scores · {templateScores.length} template scores</summary>
     <div className="design-grid"><label>Search compositions<input value={query} onChange={e=>search(e.target.value)} placeholder="Spatial, cardiac, noise…"/></label>
     <label>Choose composition<select value={chosen?id(chosen):''} onChange={e=>select(e.target.value)}>{choices.map(c=><option key={id(c)}>{id(c)}</option>)}</select></label></div>
     {chosen?<><div className="library-display"><div><small>{chosen.family}</small><h3>{chosen.name}</h3><p>{chosen.guide}</p>

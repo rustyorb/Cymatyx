@@ -1,6 +1,6 @@
 import {create} from 'zustand';
 import type {BioFrame,RoiSample} from '../engine/types';
-import {displayClock,useComposition,type Run} from './state';
+import {masked,displayClock,useComposition,type Run} from './state';
 import {bus} from '../bus/store';
 import type {RenderFrame} from './synthesis';
 
@@ -79,5 +79,5 @@ export function summary(e:Experiment) {
 export function biometricCSV(e:Experiment) {
   const keys:(keyof Observation)[]=['ms','index','segment','bpm','rmssd','coherence','sqi','confidence','method','camera','screenCorrelation','cameraFps','frameMs','order','peak','outOfBand','snapshotAgeMs','visualAliasing','beatHz','carrierHz','spectra'];
   const cell=(v:unknown)=>'"'+String(v??'').replaceAll('"','""')+'"';
-  return [keys.join(','),...e.samples.map(row=>keys.map(k=>cell(row[k])).join(','))].join('\r\n');
+  return [keys.join(','),...e.samples.map(row=>keys.map(k=>cell(k==='segment' && masked(e.run) && row.index!==null?'Position '+(row.index+1):row[k])).join(','))].join('\r\n');
 }

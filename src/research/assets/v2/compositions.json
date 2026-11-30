@@ -1,0 +1,127 @@
+{"_meta":{"schema":"cymatyx.compositions/1.0","compiled":"2026-11-29","count":30,
+"rule":"research_params and app_params are SEPARATE and must both render in UI",
+"dimensions":["evidence","provenance","deliverability","effect","safety"]},
+"templates":[
+
+{"id":"TPL-01","name":"Seizure Tolerance Probe","ev":"C","pol":"adv","hw":"display","sec":600,
+"research":{"freq":"15-25 Hz","lum":"1000 cd/m2","fov":"100 deg","dur":"10 s steps"},
+"app":{"freq":[15,18,20,25],"lum_pct":70,"fullscreen":true,"dur_s":10,"refresh_min":60},
+"abort":["aura","nausea","phosphene persistence"],"prereq":["epilepsy warning accepted"],"rows":["K015","K018","K012"]},
+
+{"id":"TPL-02","name":"IAF Calibration","ev":"B","pol":"ben","hw":"display","sec":900,
+"research":{"freq":"8-13 Hz 1 Hz steps","confirm":"EEG alpha peak"},
+"app":{"self_select":"strongest subjective response","persist":"profile.iaf"},
+"note":"Notbohm 2016: outside the Arnold tongue there is nothing","rows":["K009","M015"]},
+
+{"id":"TPL-03","name":"Theta Hypnagogic","ev":"C","pol":"ben","hw":"headphones","sec":1200,
+"research":{"beat":"4-7 Hz","carrier":400,"spl":"60 dB SL"},
+"app":{"beat":5,"carrier":300,"eyes":"closed"},"ab_variant":"monaural","rows":["H001","H007"]},
+
+{"id":"TPL-04","name":"Delta Sleep Onset","ev":"C","pol":"ben","hw":"headphones","sec":1800,
+"research":{"beat":"1-3 Hz","dur":"30 min"},
+"app":{"beat":2,"carrier":200,"ramp_out_s":300,"dim":true},
+"caveat":"onset is theta/alpha dropout, not delta","rows":["M001"]},
+
+{"id":"TPL-05","name":"Beta Alerting","ev":"C","pol":"ben","hw":"headphones","sec":1800,
+"research":{"beat":"14-18 Hz"},"app":{"beat":15,"carrier":400},
+"caveat":"beat percept degrades >20 Hz","rows":["H003"]},
+
+{"id":"TPL-06","name":"40 Hz Gamma (Contaminated)","ev":"A","pol":"bi","hw":"120Hz display + headphones","sec":3600,
+"research":{"freq":40,"lum":"1000 lux eq","dur":"1 h/day months"},
+"app":{"audio":"40 Hz AM 100%","photic":"only if refresh>=120","else":"audio-only"},
+"must_label":["HOPE missed primary","Soula 2023 null","Park 2022 null"],"rows":["K040","H011","M603"]},
+
+{"id":"TPL-07","name":"Gait RAS","ev":"B","pol":"ben","hw":"speaker","sec":600,
+"research":{"cue":"metronome at preferred cadence","bpm":"individual"},
+"app":{"bpm":110,"tone":false},"note":"best-evidenced rhythm finding in atlas","rows":["M505","M504"]},
+
+{"id":"TPL-08","name":"HRV Resonance","ev":"A","pol":"ben","hw":"speaker+optional HR","sec":900,
+"research":{"rf":"individual, stepped 6.5-4.5 bpm"},
+"app":{"default_bpm":6,"in_out_s":[10,10],"feedback":"if sensor"},
+"caveat":"fixed 0.1 Hz underperforms individual RF — offer the sweep","rows":["J001","J004"]},
+
+{"id":"TPL-09","name":"Vibroacoustic Somatic","ev":"C","pol":"ben","hw":"external shaker","sec":1800,
+"research":{"freq":"30-80 Hz","site":"chair/bed","dur":"20-40 min"},
+"app":{"phone_lra":"100-300 Hz — label mismatch"},"rows":["B004","L040b"]},
+
+{"id":"TPL-10","name":"Infrasonic Overnight","ev":"B","pol":"neu","hw":"sub + room","sec":28800,
+"research":{"freq":6,"spl":"80-90 dB","dur":"8 h"},
+"app":{"requires":"subwoofer >= 8 in + room mode"},"rows":["A010","A011"]},
+
+{"id":"TPL-11","name":"Solfeggio Replication A/B","ev":"E","pol":"ben","hw":"speaker","sec":600,
+"research":{"arm":"528 vs 440 tuned piano","dur":"5 min","measure":"salivary cortisol"},
+"app":{"identical_arrangement":true,"blind_order":true},"rows":["D005","C004"]},
+
+{"id":"TPL-12","name":"Cousto Planetary Sequence","ev":"E","pol":"unk","hw":"speaker","sec":1980,
+"research":{"trial":"none exists"},"app":{"carriers":["N003","N004","N005","N006","N007","N008","N009","N010","N011","N012","N013","N014"],"per_s":180},
+"label":"astronomical derivation, no clinical literature"},
+
+{"id":"TPL-13","name":"CAFL Replication","ev":"E","pol":"unk","hw":"speaker","sec":1200,
+"research":"none","app":{"entries":"organism list","division":"/512 stated"},
+"note":"decadal ladders are generator artefacts","rows":["N050","N054","N057"]},
+
+{"id":"TPL-14","name":"Tinnitus Notched","ev":"C","pol":"ben","hw":"headphones","sec":1800,
+"research":{"notch":"individual tinnitus frequency","dur":"months"},
+"app":{"requires":"audiogram or pitch match"},"rows":[]},
+
+{"id":"TPL-15","name":"Analgesia / Perioperative","ev":"B","pol":"ben","hw":"headphones","sec":1200,
+"research":{"beat":"theta/delta pre-procedure"},
+"app":{"beat":5},"caveat":"discount published SMDs — pre-surgical samples only","rows":["H001"]},
+
+{"id":"TPL-16","name":"Attention 40 Hz AM Music","ev":"B","pol":"ben","hw":"headphones","sec":1500,
+"research":{"env":40,"depth":100,"bed":"music"},"app":{"env":40,"depth_pct":100},
+"label":"Brain.fm-funded, single lab","rows":["H010"]},
+
+{"id":"TPL-17","name":"Altered State Dreamachine","ev":"C","pol":"ben","hw":"display","sec":600,
+"research":{"freq":"8-13 Hz","colour":"white","lum":"200-1500 cd/m2"},
+"app":{"freq":10,"eyes":"closed"},"note":"rhythmicity > exact frequency","rows":["K008","K010"]},
+
+{"id":"TPL-18","name":"Cross-Modal Equivalence Test","ev":"B","pol":"neu","hw":"all","sec":1800,
+"research":"none exists — novel",
+"app":{"arms":["audio","light","haptic"],"counterbalance":true,"measure":["self-report","task"]},
+"purpose":"generate data the literature lacks","rows":["H010","K040","L040b"]},
+
+{"id":"TPL-19","name":"Sham-Controlled AB","ev":"A","pol":"neu","hw":"headphones","sec":1200,
+"research":{"arms":["active","pink-noise-embedded","silence"]},
+"app":{"three_arm":true,"identical_ui":true},"note":"pink-noise embedding is where every negative lives","rows":["H001","I008"]},
+
+{"id":"TPL-20","name":"Adaptation Probe","ev":"C","pol":"neu","hw":"headphones","sec":1800,
+"research":"continuous exposure, response decay",
+"app":{"measure":"self-reported fade time","schedule":"±0.5 Hz variation"},"rows":[]},
+
+{"id":"TPL-21","name":"Carrier Sweep","ev":"B","pol":"neu","hw":"headphones","sec":1800,
+"research":{"method":"hold beat, slide carrier 200->0 over 30 min"},
+"app":{"carrier_from":400,"carrier_to":100,"beat_hold":10},"purpose":"separates carrier from beat","rows":["C001","H007"]},
+
+{"id":"TPL-22","name":"Phase Offset Experiment","ev":"B","pol":"neu","hw":"headphones","sec":600,
+"research":{"phases":[0,180]},"app":{"mode":"two-arm"},"note":"180 deg starts at a null","rows":["O002"]},
+
+{"id":"TPL-23","name":"Multi-Layer Stacking","ev":"D","pol":"neu","hw":"headphones","sec":900,
+"research":{"septon":"5 carriers, one rate"},"app":{"max_layers":3},
+"purpose":"test layer discriminability","rows":["O002"]},
+
+{"id":"TPL-24","name":"Display Aliasing Calibration","ev":"B","pol":"neu","hw":"display","sec":30,
+"research":"n/a","app":{"detect_refresh":true,"disable_on_60Hz":[40,80,90]},
+"purpose":"prevents shipping a 20 Hz beat labelled 40 Hz","rows":["K040","K080"]},
+
+{"id":"TPL-25","name":"Vestibular / Balance","ev":"B","pol":"ben","hw":"insoles","sec":600,
+"research":{"stim":"subthreshold plantar noise"},"app":{"requires":"insoles"},
+"caveat":"suprathreshold destabilizes (inverted-U)","rows":[]},
+
+{"id":"TPL-26","name":"Tremor Entrainment","ev":"C","pol":"bi","hw":"haptic","sec":900,
+"research":{"sweep":"8-12 Hz"},"app":{"sweep":[8,12],"user_reports":"capture or extinction"},"rows":["L100"]},
+
+{"id":"TPL-27","name":"Sensory Substitution","ev":"C","pol":"ben","hw":"4-motor band","sec":1800,
+"research":{"motors":4,"map":"sound->vibration"},"app":{"requires":"external band"},"rows":[]},
+
+{"id":"TPL-28","name":"Long-Duration / Ultradian","ev":"D","pol":"unk","hw":"headphones","sec":5400,
+"research":{"cycle":"90 min (Monroe)"},"app":{"max_default_min":90,"warn_over_2h":true},"rows":["O002"]},
+
+{"id":"TPL-29","name":"Null-Replication Suite","ev":"A","pol":"neu","hw":"headphones","sec":1200,
+"research":{"known_nulls":["Goodin 2012 7/16 Hz","Ingendoh 2023 8/14 Hz"]},
+"app":{"pack":"known nulls","measure":"does user beat the literature"},"rows":["H002","H003","H005"]},
+
+{"id":"TPL-30","name":"Escalation / Holosync-style","ev":"E","pol":"ben","hw":"headphones","sec":2700,
+"research":"none","app":{"staircase":"month-long band descent"},
+"note":"commercial architecture as much as dosing","rows":[]}
+]}

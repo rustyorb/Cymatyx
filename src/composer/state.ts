@@ -13,7 +13,7 @@ export type Arm='A'|'B';
 const a=example(), b=example();
 b.name='Uncoupled comparison';
 b.segments[0].tracks.forEach(t=>{t.params.coupling=0;if(t.kind==='audio'){t.params.monaural=0;t.box=false;t.name='Binaural comparison voice';}});
-interface Scores {A:Protocol;B:Protocol;slot:Arm;randomize:boolean;baseline:number}
+interface Scores {A:Protocol;B:Protocol;slot:Arm;randomize:boolean;blind?:boolean;baseline:number}
 export const useScores=create<Scores>()(persist(():Scores => ({
   A:a,B:b,slot:'A' as Arm,randomize:false,baseline:10,
 }),{name:'cymatyx-composer-v1'}));
@@ -23,7 +23,9 @@ export function instrumentSnapshot(){
     coach:s.coach_enabled,manual:useManualFrequency.getState(),pacing:useInstrumentSettings.getState(),
     feedback:useFeedback.getState(),light:useLight.getState(),mix:useMix.getState(),spectra:useComposition.getState().spectra});
 }
-export interface Run {protocol:Protocol; arm:Arm; randomized:boolean; baseline:number; start:number;instrument?:ReturnType<typeof instrumentSnapshot>}
+export interface Run {protocol:Protocol; arm:Arm; blinded?:boolean;blindCode?:string;revealed?:boolean; randomized:boolean; baseline:number; start:number;instrument?:ReturnType<typeof instrumentSnapshot>}
+export function masked(run:Run){return !!run.blinded&&!run.revealed;}
+export function runLabel(run:Run){return masked(run)?['Blinded condition',run.blindCode].filter(Boolean).join(' '):run.arm+' · '+run.protocol.name;}
 export const useComposition=create(() => ({armed:false,spectra:false,run:null as Run|null,notice:''}));
 export const displayClock={frame:null as RenderFrame|null,contextTime:()=>0, refreshMs:0, light:0, renderedAt:-Infinity,
   frames:[] as RenderFrame[],transitions:[] as {ms:number;index:number;segment:string|null}[]};
@@ -41,5 +43,7 @@ export function prepareRun(random=Math.random):Run|null {
     protocol.segments.unshift({id,name:'Baseline · instrument only',duration:settings.baseline,tracks:[]});
     protocol.sequence.unshift(id);
   }
-  return {arm,protocol,baseline:settings.baseline,randomized:settings.randomize,start:performance.now(),instrument:instrumentSnapshot()};
+  const blinded=!!settings.blind&&settings.randomize;
+  const blindCode=blinded?crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0').toUpperCase():undefined;
+  return {arm,protocol,blinded,blindCode,baseline:settings.baseline,randomized:settings.randomize,start:performance.now(),instrument:instrumentSnapshot()};
 }

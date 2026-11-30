@@ -125,7 +125,8 @@ export class ScorePlayer {
           const depth=clamp(p.depth);
           const env=1-depth+depth*(1+mod)*.5;
           if(l.track.kind==='visual') {
-            for(let c=0;c<6;c++) if(l.track.eye==='both' || (c<3?'left':'right')===l.track.eye)
+            // A display-qualified layer belongs to the measured screen, not an unmeasured LED decoder.
+            for(let c=0;!l.track.minDisplayHz && c<6;c++) if(l.track.eye==='both' || (c<3?'left':'right')===l.track.eye)
               this.lights[c]=clamp(this.lights[c]+env*p.gain*l.color[c%3]);
           } else {
             const rightMod=waveform(l.track.shape,l.phase+l.rightOffset+p.rightPhase/360);
@@ -142,7 +143,7 @@ export class ScorePlayer {
               const voices=spacing===0?1:2;
               for(let j=0;j<voices;j++) {
                 const hz=base+j*spacing, k=2*ch+j;
-                if(Math.abs(hz)<this.sampleRate/2) tone+=Math.sin(tau*l.tones[k])/voices;
+                if(Math.abs(hz)<this.sampleRate/2) tone+=Math.sin(tau*(l.tones[k]+(ch?(p.carrierPhaseR??0)/360:0)))/voices;
                 else this.outOfBand=true;
                 l.tones[k]=wrap(l.tones[k]+hz*dt);
               }

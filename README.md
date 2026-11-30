@@ -7,7 +7,7 @@
 <img src="https://img.shields.io/badge/voice-Kokoro%20%2B%20Whisper-ffa66b?style=for-the-badge&amp;labelColor=19161e" alt="voice: Kokoro + Whisper">
 <img src="https://img.shields.io/badge/unit%20tests-Vitest-b979f2?style=for-the-badge&amp;labelColor=19161e" alt="Unit tests with Vitest">
 </p>
-<p align="center"><a href="#open-the-instrument">Setup</a> · <a href="#choose-a-starting-point">Presets and experiments</a> · <a href="#multitrack-sessions">Composer</a> · <a href="#how-it-works">Signal path</a> · <a href="#your-first-session">First session</a> · <a href="#questions">Questions</a> · <a href="#for-tinkerers">Development</a></p>
+<p align="center"><a href="#open-the-instrument">Setup</a> · <a href="#choose-a-starting-point">Presets and experiments</a> · <a href="#frequency-and-effect-atlas">Atlas &amp; A/B</a> · <a href="#multitrack-sessions">Composer</a> · <a href="#how-it-works">Signal path</a> · <a href="#your-first-session">First session</a> · <a href="#questions">Questions</a> · <a href="#for-tinkerers">Development</a></p>
 
 <p align="center"><img src="docs/readme/divider.svg" alt="" width="100%"></p>
 
@@ -47,9 +47,49 @@ Set `CYMATYX_PYTHON` to your Python executable if setup cannot find it. Run `npm
 | Hear what a preset changes | Open **Session presets**, select **Pitch comparison · 432 / 440** and click **Apply preset**. In **Instrument → Frequency bank and manual routing**, route 440 Hz to **Audio carrier** to change pitch while the beat and visual rate stay steady. |
 | Use your pulse as an input | Apply **Pulse mirror**, enable visual output and start a session. Once the camera acquires a pulse, the optical waveform shapes the sound envelope and field brightness. |
 | Write a score | Open **Composer**. The opening segment pairs a Harmonic Box X voice with a cortical spiral. Add a track, draw a parameter change with keyframes and export the score as JSON. |
-| Compare two arrangements | Configure scores A and B and choose the assignment in the composer. After each run, open **Experiments**, add a rating and inspect signal quality alongside the biometric differences. |
+| Compare two arrangements | In **Research → Atlas composition concepts**, select **Theta Hypnagogic** and arm the blinded comparison. Run a session, record your impression in **Experiments**, then reveal which version played. |
 
 Use **Research** to search the built-in frequency banks and their source references. **Review frequency draft** opens an editable v1 proposal in Composer. Saving a proposal and arming its score are separate actions.
+
+<p align="center"><img src="docs/readme/divider.svg" alt="" width="100%"></p>
+
+## Frequency and effect atlas
+
+Open **Research** to explore **348 built-in findings**. The original collection contributes 129 and Atlas v2 contributes 219 unique records. The supplied file declares 472 in its metadata. Cymatyx counts the rows it actually loads and shows browser-local additions separately.
+
+![Cymatyx Research workspace with H001 selected, its 4.53 Hz beat, evidence grade, contradictory EEG finding and DOI source trail](docs/readme/hybrid/atlas-finding.webp)
+
+Try **H001** in the search box. The source reports a **4.53 Hz beat** and a **300 Hz carrier**. The same record gives the theta claim grade C and records a comparison that found no EEG power gain over pink noise. Expand **Source trail** to open the paper or **Complete source record** to see the supplied fields. Other entries use units such as nanometres, decibels and microtesla. The protocol author can retrieve these records, their quantities and their source notes while preparing an editable score.
+
+### Hear the same beat two ways
+
+**Theta Hypnagogic (TPL-03)** is a 20-minute headphone comparison. Its app mapping uses a 300 Hz carrier and a 5 Hz beat. In the binaural version, the ears receive different steady tones. In the monaural version, each ear receives both tones and their sum rises and falls five times per second. The figure shows the first 400 milliseconds of actual digital output at the same scale.
+
+![Stereo peak envelopes rendered from the two TPL-03 scores. Both binaural channels hold their amplitude. Both monaural channels have two amplitude minima in 400 milliseconds.](docs/readme/hybrid/atlas-stereo.svg)
+
+1. Open **Research → Atlas composition concepts** and choose **TPL-03 · Theta Hypnagogic**. Compare **Research parameters** with **Supplied app parameters**. **Review template score** opens one variant for editing.
+2. Choose the binaural and monaural variants, then select **Replace A/B and arm blinded comparison**. This replaces both working slots. Save any edits you want to keep in the composition library first.
+3. Press **START**, listen, then **STOP**. Under **Experiments**, enter your experience notes and rating and select **Save experience**. **Reveal recorded condition** identifies the score behind that run’s blind code.
+4. Use **Export experiment JSON** for the full run, including the assignment key. The biometric CSV includes timestamped observations and masks segment names while the run is blinded. Unavailable optical readings stay empty.
+
+<details>
+<summary><b>Inspect the template and its two score variants</b></summary>
+
+![Theta Hypnagogic template in the running instrument with the supplied research and app settings, linked atlas IDs and both comparison selectors](docs/readme/hybrid/atlas-template.webp)
+
+</details>
+
+### What the 30 templates can do
+
+| Availability | Templates | What you can operate |
+|---|---:|---|
+| Playable scores | 18 | 30 editable variants, including carrier sweeps, interaural phase shifts, chord tunings and rhythmic pulses |
+| Display diagnostic | 1 | Measures browser frame cadence without producing a light stimulus |
+| Hardware-dependent | 6 | Describes the equipment and exposure parameters required by the concept |
+| Research-only | 2 | Preserves the original protocols, including the clinical seizure-provocation record, for inspection |
+| Unsupported | 3 | Identifies the missing capability for notch filtering, the three-way noise comparison or month-long scheduling |
+
+**Take your work with you.** Use **Atlas JSON exchange** for findings and **Composition template JSON exchange** for research concepts. Importing merges new IDs into this browser and checks template references. Composer has separate score JSON controls for editable, playable arrangements. The original data files retain their supplied metadata. [Atlas source](src/research/assets/v2/atlas.json) · [Template source](src/research/assets/v2/compositions.json)
 
 <p align="center"><img src="docs/readme/divider.svg" alt="" width="100%"></p>
 
@@ -74,7 +114,7 @@ Static preview · visuals off
 | Instrument | Inspect the optical waveform, spectrum and stereo phase. Tune the carrier and beat, set feedback rules, route light and mix ambient channels. |
 | Composer | Edit either score slot, reuse segments, set conditional transitions and draw automation. The inspector shows an isolated stereo render or the visual modulation shape. |
 | Experiments | Select a current, partial, historical or scored run. Scrub the timeline, compare scored intervals, annotate and export. |
-| Research | Search built-in frequency references, inspect their evidentiary status and route a value into a review draft. |
+| Research | Search frequency banks and the effect atlas, follow source trails, inspect composition templates, exchange JSON, or send an editable score to Composer. |
 | Settings | Select and preview the camera, choose the optical method, configure voice and model providers, and test the connections. |
 
 ![Instrument workspace with an oscillator field, live stereo phase scope and test camera input](docs/readme/hybrid/instrument-live.webp)
@@ -144,15 +184,9 @@ The audio worklet generates three stereo layers with carrier multipliers of 1, 1
 
 On **Instrument → Session presets**, select a composition to preview its instructions and frequencies. **Apply preset** sets the sound, pacing, feedback and visual pattern. Start the session and toggle **Visuals on** for simultaneous output. The frequency bank can change just the carrier, beat or visual rate. Numeric controls accept intermediate values.
 
-**Composition library** in Experience and Composer adds 22 editable multitrack scores. Try **Phantom Root** for the missing fundamental, **Threshold of Lock** for oscillator synchronization, or **Pulse Engraver** to route the measured pulse to pitch and geometry. Select **Review editable copy** to inspect a score or **Replace slot and arm for next start** to prepare playback. **Save edited score as** keeps variations in this browser. The **Modulation matrix** adds layer waveforms or current optical measurements to a parameter on top of its keyframes.
-
-**Research → Frequency & effect atlas** combines the earlier 129 findings with the 219 supplied Atlas v2 rows. The browser counts actual records, including local imports. Search by ID, claim, source, contradiction or unit. Wavelength, sound level, acceleration and other exposure quantities retain their units. Inspect the reported parameters and source trail before adapting a finding into a score. A browser synthesis adaptation carries the research reference into Composer.
+**Composition library** in Experience and Composer includes the original 22 multitrack scores and 30 Atlas score variants. Try **Phantom Root** for the missing fundamental, **Threshold of Lock** for oscillator synchronization, or **Pulse Engraver** to route the measured pulse to pitch and geometry. Select **Review editable copy** to inspect a score or **Replace slot and arm for next start** to prepare playback. **Save edited score as** keeps variations in this browser. The **Modulation matrix** adds layer waveforms or current optical measurements to a parameter on top of its keyframes.
 
 ![Editable composition library and layer map](docs/readme/hybrid/score-library.webp)
-
-![Research workspace showing a sourced Harmonic Box X finding and its reported frequencies](docs/readme/hybrid/effect-atlas.webp)
-
-**Atlas composition concepts** in Research or Composer lists the 30 supplied templates with their research parameters, app parameters, evidence notes and implementation status. Review a score variant or load a pair into A/B for randomized playback with blinded condition labels. Record impressions and physiological observations in Experiments, then reveal the assignment. Raw experiment JSON retains the condition key. The atlas and template JSON exchange panels merge new IDs into this browser. Composer retains its separate score JSON import and export.
 
 **My presets** saves your settings locally under a name. Recall a saved combination after reopening the app, or save under the same name to update it. The hardware-output switch is independent of preset recall.
 
@@ -245,8 +279,8 @@ The browser processes camera frames. Local Whisper transcribes microphone turns 
 | Analysis window | Up to 240 frames; analysis starts at 90 samples and publication also requires a stable candidate |
 | Calibration | Default 30-second RSA baseline, or an optional seven-rate cue-response sweep |
 | Timing | Goal-based modulation updates every 500 ms. The audio worklet advances score segments and keyframes on the sample clock. Display updates follow the browser frame cadence. |
-| Signal tests | Vitest covers optical pulse estimation, cue-response calibration, stereo synthesis, light decoding, oscillator coupling and synthetic illumination contamination. |
-| Browser tests | Playwright covers preset recall, score editing and playback, experiment export, both light formats, session start and stop, and voice workflows. |
+| Signal tests | Vitest checks optical pulse estimation, oscillator coupling, stereo synthesis and light decoding. Atlas tests check source-file hashes, template references, units, JSON round trips, and rendered carrier offsets, phase, fades and pulse cadence. |
+| Browser tests | Playwright exercises preset recall, score editing and playback, both light formats and voice workflows. Atlas coverage includes import persistence, blinded playback through annotation and reveal, display cadence and an offscreen shader readback. |
 
 ```sh
 npm test
@@ -256,7 +290,7 @@ npm run preview
 
 For browser tests, run `npx playwright install chromium` and then `npm run test:e2e`. The Vite development and preview servers include the local speech and provider endpoints. A static-only deployment needs corresponding backend services for those features.
 
-Rebuild the README captures with `npm run build` followed by `node tools/capture-readme.mjs`. The script uses Chrome, Playwright and Python with Pillow. It captures the console directly from the production build.
+After `npm run build`, run `node tools/capture-atlas-readme.mjs` to regenerate the Atlas screenshots and stereo figure from this checkout. It uses Chrome, Playwright and Python with Pillow. The stereo figure renders both template variants through the score player at 48 kHz.
 
 [Session orchestration](src/session/orchestrate.ts) · [Synth processor](src/synth/worklet.ts) · [Visual methods](src/ui/instruments/VisualEntrainment.tsx) · [Original design notes](docs/superpowers/specs/2026-09-04-cymatyx-v2-design.md)
 
